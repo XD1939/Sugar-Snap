@@ -5,8 +5,8 @@ namespace MonoGameLibrary.Graphics;
 
 public class AnimatedSprite : Sprite 
 {
-    private int _currentFrame;
-    private TimeSpan _elapsed;
+    private int CurrentFrame;
+    private TimeSpan Elapsed;
     private Animation _animation;
     public Animation Animation
     {
@@ -24,19 +24,19 @@ public class AnimatedSprite : Sprite
     }
     public void Update(GameTime gameTime)
     {
-        _elapsed += gameTime.ElapsedGameTime;
+        Elapsed += gameTime.ElapsedGameTime;
 
-        if (_elapsed >= _animation.Delay)
+        if (Elapsed >= _animation.Delay)
         {
-            _elapsed -= _animation.Delay;
-            _currentFrame++;
+            Elapsed -= _animation.Delay;
+            CurrentFrame++;
 
-            if (_currentFrame >= _animation.Frames.Count)
+            if (CurrentFrame >= _animation.Frames.Count)
             {
-                _currentFrame = 0;
+                CurrentFrame = 0;
             }
 
-            Region = _animation.Frames[_currentFrame];
+            Region = _animation.Frames[CurrentFrame];
         }
     }
 

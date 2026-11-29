@@ -6,7 +6,7 @@ public class Grid
     private int Width;
     private int Height;
     private GridCell[,] GridArray;
-    public void Init(int width, int height)
+    public void Init(int width, int height, string[] csvData)
     {
         Width = width;
         Height = height;
@@ -15,7 +15,7 @@ public class Grid
         {
             for (int y = 0; y < Height; y++)
             {
-                GridArray[x, y] = new GridCell(new Point(x, y), TileTag.Empty);
+                GridArray[x, y] = new GridCell(new Point(x, y), TileType.Empty, TileVisual.Default);
             }
         }
     }
@@ -37,8 +37,8 @@ public class Grid
         return GridArray[position.X, position.Y];
     }
 
-    public void SetTile(Point position, TileTag tile)
+    public void SetTile(Point position, TileType tile)
     {
-        GetCell(position).Tile = tile;
+        GetCell(position).TileType = tile;
     }
 }

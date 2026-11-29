@@ -4,26 +4,12 @@ using Microsoft.Xna.Framework;
 public class GridCell
 {
     public Point Position { get; }
-
-    public TileTag Tile { get; set; }
-
-    public List<int> EntityIds { get; } = new();
-
-    public GridCell(Point position, TileTag tile)
+    public TileType TileType { get; set; }
+    public TileVisual TileVisual { get; set; }
+    public GridCell(Point position, TileType tileType, TileVisual tileVisual)
     {
         Position = position;
-        Tile = tile;
+        TileType = tileType;
+        TileVisual = tileVisual;
     }
-
-    public void AddEntity(int entityId)
-    {
-        if (!EntityIds.Contains(entityId))
-            EntityIds.Add(entityId);
-    }
-
-    public void RemoveEntity(int entityId)
-    {
-        EntityIds.Remove(entityId);
-    }
-
 }

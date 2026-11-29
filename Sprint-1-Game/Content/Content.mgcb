@@ -456,3 +456,6 @@
 #begin Levels/Level9.csv
 /copy:Levels/Level9.csv
 
+#begin Levels/RefactorLevel1.csv
+/copy:Levels/RefactorLevel1.csv
+

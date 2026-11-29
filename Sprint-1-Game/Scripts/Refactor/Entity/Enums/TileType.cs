@@ -1,4 +1,4 @@
-public enum TileTag
+public enum TileType
 {
     Empty,
     Dirt,

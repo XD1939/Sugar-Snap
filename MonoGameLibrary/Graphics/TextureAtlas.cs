@@ -11,48 +11,48 @@ namespace MonoGameLibrary.Graphics;
 
 public class TextureAtlas 
 {
-    private Dictionary<string, TextureRegion> _regions;
-    private Dictionary<string, Animation> _animations;
+    private Dictionary<string, TextureRegion> Regions;
+    private Dictionary<string, Animation> Animations;
     public Texture2D Texture { get; set; }
     public TextureAtlas()
     {
-        _regions = new Dictionary<string, TextureRegion>();
-        _animations = new Dictionary<string, Animation>();
+        Regions = new Dictionary<string, TextureRegion>();
+        Animations = new Dictionary<string, Animation>();
     }
     public TextureAtlas(Texture2D texture)
     {
         Texture = texture;
-        _regions = new Dictionary<string, TextureRegion>();
-        _animations = new Dictionary<string, Animation>();
+        Regions = new Dictionary<string, TextureRegion>();
+        Animations = new Dictionary<string, Animation>();
     }
     public void AddRegion(string name, int x, int y, int width, int height)
     {
         TextureRegion region = new TextureRegion(Texture, x, y, width, height);
-        _regions.Add(name, region);
+        Regions.Add(name, region);
     }
     public TextureRegion GetRegion(string name)
     {
-        return _regions[name];
+        return Regions[name];
     }
     public bool RemoveRegion(string name)
     {
-        return _regions.Remove(name);
+        return Regions.Remove(name);
     }
     public void AddAnimation(string animationName, Animation animation)
     {
-        _animations.Add(animationName, animation);
+        Animations.Add(animationName, animation);
     }
     public Animation GetAnimation(string animationName)
     {
-        return _animations[animationName];
+        return Animations[animationName];
     }
     public bool RemoveAnimation(string animationName)
     {
-        return _animations.Remove(animationName);
+        return Animations.Remove(animationName);
     }
     public void Clear()
     {
-        _regions.Clear();
+        Regions.Clear();
     }
     public Sprite CreateSprite(string regionName)
     {
