@@ -7,7 +7,17 @@ public class EntityManager
     private int Next = 0;
     private readonly Dictionary<int, Entity> Entities = new();
     private readonly Dictionary<Point, HashSet<int>> SpatialIndex = new();
-
+    public string toString()
+    {
+        string entitylist = "";
+        foreach (var entity in Entities.Values.ToList()){
+            entitylist += entity.EntityType.ToCsvToken() + ", ";
+        }
+        foreach (var entity in Entities.Values.ToList()){
+            entitylist += entity.Id + ", ";
+        }
+        return entitylist;
+    }
     public Entity CreateEntity()
     {
         Entity entity = new(Next++);

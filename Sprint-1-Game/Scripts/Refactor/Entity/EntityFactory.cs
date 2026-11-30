@@ -26,6 +26,7 @@ public class EntityFactory
 
     private void ConfigureEntity(Entity entity, EntityType entityType)
     {
+        entity.EntityType = entityType;
         switch (entityType)
         {
             case EntityType.Empty:

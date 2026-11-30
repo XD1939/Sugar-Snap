@@ -49,14 +49,8 @@ public class LevelFileParser
                 {
                     entities.Add(entityData);
                 }
-
-                if (entityData != null)
-                {
-                    entities.Add(entityData);
-                }
             }
         }
-
         return new LevelData(name, fogOfWar, tileGrid, entities);
     }
 
@@ -108,7 +102,7 @@ public class LevelFileParser
 
         EntityType entityType = EntityTypeExtensions.FromCsvToken(parts[0]);
 
-        Direction direction = Direction.North;
+        Direction direction = Direction.South;
 
         if (parts.Length > 1)
         

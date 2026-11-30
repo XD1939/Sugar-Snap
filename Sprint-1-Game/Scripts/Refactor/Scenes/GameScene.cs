@@ -33,11 +33,13 @@ public class GameScene : Scene
         LoadLevel("Content/levels/RefactorLevel1.csv");
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
-    
+                    Console.WriteLine($"{Level.EntityManager.toString()}");
+
     }
     public override void Update(GameTime gameTime)
     {
         CheckKeyboardInput();
+
     }
 
     private void CheckKeyboardInput()

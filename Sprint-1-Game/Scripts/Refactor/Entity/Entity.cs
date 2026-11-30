@@ -5,15 +5,7 @@ public class Entity
 {
     public int Id { get; }
     private readonly Dictionary<Type, object> Components = new();
-    private readonly HashSet<EntityType> Tags = new();
-    public void AddTag(EntityType tag)
-    {
-        Tags.Add(tag);
-    }
-    public bool HasTag(EntityType tag)
-    {
-        return Tags.Contains(tag);
-    }
+    public EntityType EntityType{get; set;}
     public Entity(int id)
     {
         Id = id;
