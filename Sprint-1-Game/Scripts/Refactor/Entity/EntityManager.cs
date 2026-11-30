@@ -84,8 +84,10 @@ public class EntityManager
     {
         Point oldCoord = entity.Get<Transform>().Coord;
 
-        if (oldCoord == newPosition)
-            return;
+        if (oldCoord == newPosition){
+        AddToSpatialIndex(entity);
+        return;
+        }
 
         RemoveFromSpatialIndex(entity.Id, oldCoord);
 

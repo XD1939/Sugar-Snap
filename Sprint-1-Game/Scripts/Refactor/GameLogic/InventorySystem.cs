@@ -14,30 +14,30 @@ public class InventorySystem
         EntityManager = level.EntityManager;
     }
 
-public bool TryPickUp(Entity entity, Entity player)
-{
-    Console.WriteLine($"Trying to pick up: {entity.EntityType}");
-
-    if (!entity.Has<Pickable>())
+    public bool TryPickUp(Entity player)
     {
-        return false;
+        Inventory inventory = player.Get<Inventory>();
+
+        if (inventory == null)
+        {
+            return false;
+        }
+
+        Transform playerTransform =player.Get<Transform>();
+        Point targetCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
+        foreach (Entity entity in EntityManager.GetEntitiesAt(targetCoord))
+        {
+            if (!entity.Has<Pickable>())
+                continue;
+            if (!inventory.AddItem(entity.Id))
+            {
+                return false;
+            }
+            EntityManager.RemoveFromSpatialIndex(entity);
+        }
+        
+        return true;
     }
-
-    Inventory inventory = player.Get<Inventory>();
-
-    if (inventory == null)
-    {
-        return false;
-    }
-
-    if (!inventory.AddItem(entity.Id))
-    {
-        return false;
-    }
-
-    EntityManager.RemoveFromSpatialIndex(entity);
-    return true;
-}
 
     public bool TryDrop(Entity player, int inventoryIdx)
     {
