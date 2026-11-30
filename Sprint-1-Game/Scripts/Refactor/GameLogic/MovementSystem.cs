@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Scripts.Game;
 
 public class MovementSystem
 {
@@ -6,12 +7,12 @@ public class MovementSystem
     private readonly EntityManager EntityManager;
     private readonly PushSystem PushSystem;
 
-    public MovementSystem(TileGrid tileGrid, EntityManager entityManager)
+    public MovementSystem(Level level)
     {
-        TileGrid = tileGrid;
-        EntityManager = entityManager;
+        TileGrid = level.TileGrid;
+        EntityManager = level.EntityManager;
 
-        PushSystem = new PushSystem(entityManager);
+        PushSystem = new PushSystem(level.EntityManager);
     }
 
     public bool TryMove(Entity entity, Direction facing)

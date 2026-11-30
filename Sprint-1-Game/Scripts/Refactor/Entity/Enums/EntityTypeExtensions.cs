@@ -23,6 +23,10 @@ public static class EntityTypeExtensions
             EntityType.Bomb => "Bomb",
             EntityType.Door => "Door",
             EntityType.Key => "Key",
+            EntityType.CornerWall =>"CornerWall",
+            EntityType.Pumpkin =>"Pumpkin",
+
+
             _ => throw new ArgumentOutOfRangeException(nameof(entityType))
         };
     }
@@ -48,6 +52,8 @@ public static class EntityTypeExtensions
             "Bomb" => EntityType.Bomb,
             "Door" => EntityType.Door,
             "Key" => EntityType.Key,
+            "CornerWall" => EntityType.CornerWall,
+            "Pumpkin" => EntityType.Pumpkin,
             _ => throw new FormatException($"Unknown entity type: {token}.")
         };
     }

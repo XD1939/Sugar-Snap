@@ -7,10 +7,21 @@ using MonoGameLibrary;
 using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
+using Scripts.Game;
 
 namespace Refactor.Scenes;
 public class GameScene : Scene
 {
+    private Level Level;
+    private MovementSystem MovementSystem;
+    public void LoadLevel(string filePath)
+    {
+        LevelFileParser parser = new();
+        LevelData levelData = parser.Parse(filePath);
+        Level = new Level(levelData);
+        MovementSystem = new MovementSystem(Level);
+    }
+
     public override void Initialize()
     {
         // LoadContent is called during base.Initialize().
@@ -19,9 +30,9 @@ public class GameScene : Scene
     }
     public override void LoadContent()
     {
+        LoadLevel("Content/levels/RefactorLevel1.csv");
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
-
     
     }
     public override void Update(GameTime gameTime)

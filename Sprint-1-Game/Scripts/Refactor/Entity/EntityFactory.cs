@@ -4,22 +4,22 @@ using Microsoft.Xna.Framework;
 
 public class EntityFactory
 {
-    private readonly EntityManager _entityManager;
+    private readonly EntityManager EntityManager;
 
     public EntityFactory(EntityManager entityManager)
     {
-        _entityManager = entityManager;
+        EntityManager = entityManager;
     }
 
     public Entity CreateEntity(EntityData entityData)
     {
-        Entity entity = _entityManager.CreateEntity();
+        Entity entity = EntityManager.CreateEntity();
 
         entity.Add(new Transform(entityData.Coord, entityData.Facing));
 
         ConfigureEntity(entity, entityData.EntityType);
 
-        _entityManager.AddToSpatialIndex(entity);
+        EntityManager.AddToSpatialIndex(entity);
 
         return entity;
     }

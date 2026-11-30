@@ -14,7 +14,9 @@ public enum EntityType
     Frog,
     Zombie,
     Wall,
+    CornerWall,
     Bomb,
     Door,
     Key,
+    Pumpkin,
 }
