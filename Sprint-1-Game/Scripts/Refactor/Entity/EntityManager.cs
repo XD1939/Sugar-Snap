@@ -115,24 +115,35 @@ public class EntityManager
 
         Entities.Remove(id);
     }
+    public void RemoveFromSpatialIndex(Entity entity)
+    {
+        if (entity.Get<Transform>() is Transform transform)
+        {
+            RemoveFromSpatialIndex(entity.Id, transform.Coord);
+        }
+    }
+
     public EntityManager Clone()
     {
         EntityManager clone = new();
-
         clone.Next = Next;
 
         foreach (Entity entity in Entities.Values)
         {
             Entity entityClone = entity.Clone();
-if (!entityClone.Has<Transform>())
-        {
-            Console.WriteLine(
-                $"Entity {entityClone.Id} ({entityClone.EntityType}) has no Transform."
-            );
-            continue;
-        }
             clone.Entities.Add(entityClone.Id, entityClone);
-            clone.AddToSpatialIndex(entityClone);
+        }
+
+        foreach (var entry in SpatialIndex)
+        {
+            Point coord = entry.Key;
+
+            foreach (int entityId in entry.Value)
+            {
+                Entity entityClone = clone.Entities[entityId];
+
+                clone.AddToSpatialIndex(entityClone);
+            }
         }
 
         return clone;

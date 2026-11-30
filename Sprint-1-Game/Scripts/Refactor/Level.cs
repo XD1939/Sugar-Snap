@@ -43,8 +43,6 @@ public class Level
         foreach (EntityData entityData in entityDataList)
         {
             Entity entity = entityFactory.CreateEntity(entityData);
-
-            EntityManager.AddToSpatialIndex(entity);
             if (entityData.EntityType == EntityType.Player)
             {
                 Player = entity;

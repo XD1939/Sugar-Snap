@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using Scripts.Game;
 
@@ -9,23 +10,23 @@ public class CommandHistory
     {
         Level snapshot = level.Clone();
 
+        if (!command.Execute())
+            return false;
 
-        if (command.Execute())
-        {
-            History.Push(snapshot);
-            return true;
-        }
-
-        return false;
+        History.Push(snapshot);
+        return true;
     }
 
     public Level Undo(Level currentLevel)
     {
         if (History.Count == 0)
-        {
             return currentLevel;
-        }
 
         return History.Pop();
+    }
+
+    public bool CanUndo()
+    {
+        return History.Count > 0;
     }
 }

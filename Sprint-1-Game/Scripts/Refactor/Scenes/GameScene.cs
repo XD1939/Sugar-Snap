@@ -13,14 +13,14 @@ namespace Refactor.Scenes;
 public class GameScene : Scene
 {
     private Level Level;
-    private MovementSystem MovementSystem;
+    private GameplayController GameplayController;
     private CommandHistory CommandHistory = new();
     public void LoadLevel(string filePath)
     {
         LevelFileParser parser = new();
         LevelData levelData = parser.Parse(filePath);
         Level = new Level(levelData);
-        MovementSystem = new MovementSystem(Level);
+        GameplayController = new GameplayController(Level,CommandHistory);
     }
 
     public override void Initialize()
@@ -34,7 +34,7 @@ public class GameScene : Scene
         LoadLevel("Content/levels/RefactorLevel1.csv");
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
-                    Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
+        Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
 
     }
     public override void Update(GameTime gameTime)
@@ -43,12 +43,7 @@ public class GameScene : Scene
 
         if (inputReceived)
         {
-            Console.WriteLine(
-                Level.EntityManager.ToString(
-                    Level.TileGrid.Width,
-                    Level.TileGrid.Height
-                )
-            );
+            Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width,Level.TileGrid.Height));
         }
     }
 
@@ -60,57 +55,44 @@ public class GameScene : Scene
             Core.ChangeScene(new TitleScene());
             return false;
         }
-
         if (keyboard.WasKeyJustPressed(Keys.W))
         {
-            MovePlayer(Direction.North);
-            return true;
+            return GameplayController.Move(Direction.North);
         }
-
         if (keyboard.WasKeyJustPressed(Keys.S))
         {
-            MovePlayer(Direction.South);
-            return true;
+            return GameplayController.Move(Direction.South);
         }
-
         if (keyboard.WasKeyJustPressed(Keys.A))
         {
-            MovePlayer(Direction.West);
-            return true;
+            return GameplayController.Move(Direction.West);
         }
-
         if (keyboard.WasKeyJustPressed(Keys.D))
         {
-            MovePlayer(Direction.East);
-            return true;
+            return GameplayController.Move(Direction.East);
+        }
+        if (keyboard.WasKeyJustPressed(Keys.G))
+        {
+            return GameplayController.PickUp();
+        }
+        if (keyboard.WasKeyJustPressed(Keys.D1))
+        {
+            return GameplayController.Drop(0);
+        }
+        if (keyboard.WasKeyJustPressed(Keys.D2))
+        {
+            return GameplayController.Drop(1);
+        }
+        if (keyboard.WasKeyJustPressed(Keys.D3))
+        {
+            return GameplayController.Drop(2);
         }
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
-            Undo();
+            Level = GameplayController.Undo();
             return true;
         }
         return false;
-
-
-    }
-    private void MovePlayer(Direction facing)
-    {
-        MoveCommand command = new(Level.Player,facing,MovementSystem);
-        if (CommandHistory.ExecuteCommand(command, Level))
-        {
-            Console.WriteLine("Movement successful");
-        }
-    }
-    private void Undo()
-    {
-        Level restoredLevel = CommandHistory.Undo(Level);
-
-        RestoreLevel(restoredLevel);
-    }
-    private void RestoreLevel(Level restoredLevel)
-    {
-        Level = restoredLevel;
-        MovementSystem = new MovementSystem(Level);
     }
     public override void Draw(GameTime gameTime)
     {

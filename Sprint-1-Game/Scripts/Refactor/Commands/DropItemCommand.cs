@@ -1,12 +1,19 @@
+
 public class DropItemCommand : ICommand
 {
-    public void Execute()
+    private readonly Entity Player;
+    private readonly int InventoryIdx;
+    private readonly InventorySystem InventorySystem;
+
+    public DropItemCommand(Entity player,int inventoryIdx,InventorySystem inventorySystem)
     {
-        throw new System.NotImplementedException();
+        Player = player;
+        InventoryIdx = inventoryIdx;
+        InventorySystem = inventorySystem;
     }
 
-    bool ICommand.Execute()
+    public bool Execute()
     {
-        throw new System.NotImplementedException();
+        return InventorySystem.TryDrop(Player, InventoryIdx);
     }
 }

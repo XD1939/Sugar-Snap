@@ -43,6 +43,7 @@ public static class EntityConfigs
         entity.Add(new Blocking());
         entity.Add(new Attack(100));
         entity.Add(new Pushable());
+        entity.Add(new Pickable());
     }
 
     public static void ConfigureDoor(Entity entity)
