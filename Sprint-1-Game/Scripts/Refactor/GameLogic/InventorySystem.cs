@@ -1,4 +1,5 @@
 
+using System;
 using Microsoft.Xna.Framework;
 using Scripts.Game;
 
@@ -13,20 +14,30 @@ public class InventorySystem
         EntityManager = level.EntityManager;
     }
 
-    public bool TryPickUp(Entity entity, Entity player)
+public bool TryPickUp(Entity entity, Entity player)
+{
+    Console.WriteLine($"Trying to pick up: {entity.EntityType}");
+
+    if (!entity.Has<Pickable>())
     {
-        if (!entity.Has<Pickable>())return false;
-
-        Inventory inventory = player.Get<Inventory>();
-
-        if (inventory == null)return false;
-
-        if (!inventory.AddItem(entity.Id))return false;
-
-        EntityManager.RemoveFromSpatialIndex(entity);
-
-        return true;
+        return false;
     }
+
+    Inventory inventory = player.Get<Inventory>();
+
+    if (inventory == null)
+    {
+        return false;
+    }
+
+    if (!inventory.AddItem(entity.Id))
+    {
+        return false;
+    }
+
+    EntityManager.RemoveFromSpatialIndex(entity);
+    return true;
+}
 
     public bool TryDrop(Entity player, int inventoryIdx)
     {

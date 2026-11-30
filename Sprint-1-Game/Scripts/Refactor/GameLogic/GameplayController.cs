@@ -36,12 +36,14 @@ public class GameplayController
 
     public bool PickUp()
     {
-        Point playerCoord = Level.Player.Get<Transform>().Coord;
+        Transform playerTransform = Level.Player.Get<Transform>();
 
-        foreach (Entity entity in Level.EntityManager.GetEntitiesAt(playerCoord))
+        Point targetCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
+
+        foreach (Entity entity in Level.EntityManager.GetEntitiesAt(targetCoord))
         {
-            if (entity.Has<Pickable>())
-            continue;
+            if (!entity.Has<Pickable>())
+                continue;
             PickUpItemCommand command = new(entity,Level.Player,InventorySystem);
             return Execute(command);
         }
