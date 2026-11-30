@@ -1,4 +1,4 @@
-public enum EntityTag
+public enum EntityType
 {
     Empty,
     Bugs,

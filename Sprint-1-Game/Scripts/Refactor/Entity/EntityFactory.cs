@@ -1,41 +1,88 @@
+
+using System;
 using Microsoft.Xna.Framework;
 
 public class EntityFactory
 {
-    private readonly EntityManager EntityManager;
+    private readonly EntityManager _entityManager;
 
-    // public EntityFactory(EntityManager entityManager)
-    // {
-    //     EntityManager = entityManager;
-    // }
+    public EntityFactory(EntityManager entityManager)
+    {
+        _entityManager = entityManager;
+    }
 
-    // public Entity CreatePlayer(Point coord)
-    // {
-    //     Entity player = EntityManager.CreateEntity();
+    public Entity CreateEntity(EntityData entityData)
+    {
+        Entity entity = _entityManager.CreateEntity();
 
-    //     EntityConfigs.ConfigurePlayer(player);
+        entity.Add(new Transform(entityData.Coord, entityData.Facing));
 
-    //     return player;
-    // }
-    // public Entity CreateSkeleton(Point coord)
-    // {
-    //     Entity skeleton = EntityManager.CreateEntity();
+        ConfigureEntity(entity, entityData.EntityType);
 
-    //     skeleton.AddTag(EntityTag.Skeleton);
-    //     skeleton.Add(new Movable { Coord = coord });
-    //     skeleton.Add(new Rotatable());
+        _entityManager.AddToSpatialIndex(entity);
 
-    //     return skeleton;
-    // }
+        return entity;
+    }
 
-    // public Entity CreateBomb(Point coord)
-    // {
-    //     Entity bomb = EntityManager.CreateEntity();
+    private void ConfigureEntity(Entity entity, EntityType entityType)
+    {
+        switch (entityType)
+        {
+            case EntityType.Empty:
+                break;
 
-    //     bomb.AddTag(EntityTag.Bomb);
-    //     bomb.Add(new Movable { Coord = coord });
-    //     bomb.Add(new Rotatable());
+            case EntityType.Player:
+                EntityConfigs.ConfigurePlayer(entity);
+                break;
 
-    //     return bomb;
-    // }
+            case EntityType.Skeleton:
+            case EntityType.BlueLizard:
+            case EntityType.RedLizard:
+            case EntityType.Bat:
+            case EntityType.Frog:
+            case EntityType.Zombie:
+                EntityConfigs.ConfigureEnemy(entity);
+                break;
+
+            case EntityType.Warlock:
+                EntityConfigs.ConfigureWarlock(entity);
+                break;
+
+            case EntityType.Wall:
+                EntityConfigs.ConfigureWall(entity);
+                break;
+
+            case EntityType.Bomb:
+                EntityConfigs.ConfigureBomb(entity);
+                break;
+
+            case EntityType.Door:
+                EntityConfigs.ConfigureDoor(entity);
+                break;
+
+            case EntityType.Key:
+                EntityConfigs.ConfigureKey(entity);
+                break;
+
+            case EntityType.Rock:
+                EntityConfigs.ConfigureRock(entity);
+                break;
+
+            case EntityType.PumpkinSeed:
+            case EntityType.VineSeed:
+                EntityConfigs.ConfigureSeed(entity);
+                break;
+
+            case EntityType.Bugs:
+                EntityConfigs.ConfigureBugs(entity);
+                break;
+
+            default:
+                throw new ArgumentOutOfRangeException(
+                    nameof(entityType),
+                    entityType,
+                    "Unsupported entity type."
+                );
+        }
+    }
 }

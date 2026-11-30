@@ -16,4 +16,16 @@ public static class DirectionExtensions
         Direction.West  => West,
         _ => throw new ArgumentOutOfRangeException(nameof(direction))
     };
+    public static string ToCsvToken(this Direction direction)
+    {
+        return ((int)direction).ToString();
+    }
+
+    public static Direction FromCsvToken(string token)
+    {
+        if (!int.TryParse(token, out int direction))
+            throw new FormatException($"Invalid direction: {token}.");
+
+        return (Direction)(((direction % 4) + 4) % 4);
+    }
 }
