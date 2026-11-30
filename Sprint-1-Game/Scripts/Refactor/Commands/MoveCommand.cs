@@ -11,8 +11,8 @@ public class MoveCommand : ICommand
         MovementSystem = movementSystem;
     }
 
-    public void Execute()
+    public bool Execute()
     {
-         MovementSystem.TryMove(Entity, Facing);
+        return MovementSystem.TryMove(Entity, Facing);
     }
 }

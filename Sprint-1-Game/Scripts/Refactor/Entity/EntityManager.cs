@@ -69,12 +69,12 @@ public class EntityManager
 
     public void AddToSpatialIndex(Entity entity)
     {
-        Point position = entity.Get<Transform>().Coord;
+        Point Coord = entity.Get<Transform>().Coord;
 
-        if (!SpatialIndex.TryGetValue(position, out var entityIds))
+        if (!SpatialIndex.TryGetValue(Coord, out var entityIds))
         {
             entityIds = new HashSet<int>();
-            SpatialIndex.Add(position, entityIds);
+            SpatialIndex.Add(Coord, entityIds);
         }
 
         entityIds.Add(entity.Id);
@@ -82,12 +82,12 @@ public class EntityManager
 
     public void UpdateCoord(Entity entity, Point newPosition)
     {
-        Point oldPosition = entity.Get<Transform>().Coord;
+        Point oldCoord = entity.Get<Transform>().Coord;
 
-        if (oldPosition == newPosition)
+        if (oldCoord == newPosition)
             return;
 
-        RemoveFromSpatialIndex(entity.Id, oldPosition);
+        RemoveFromSpatialIndex(entity.Id, oldCoord);
 
         entity.Get<Transform>().Coord = newPosition;
 
@@ -114,5 +114,27 @@ public class EntityManager
             RemoveFromSpatialIndex(id, transform.Coord);
 
         Entities.Remove(id);
+    }
+    public EntityManager Clone()
+    {
+        EntityManager clone = new();
+
+        clone.Next = Next;
+
+        foreach (Entity entity in Entities.Values)
+        {
+            Entity entityClone = entity.Clone();
+if (!entityClone.Has<Transform>())
+        {
+            Console.WriteLine(
+                $"Entity {entityClone.Id} ({entityClone.EntityType}) has no Transform."
+            );
+            continue;
+        }
+            clone.Entities.Add(entityClone.Id, entityClone);
+            clone.AddToSpatialIndex(entityClone);
+        }
+
+        return clone;
     }
 }

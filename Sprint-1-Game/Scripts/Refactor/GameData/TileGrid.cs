@@ -56,4 +56,19 @@ public class TileGrid
     {
         GetCell(coord).TileVisual = tileVisual;
     }
+    public TileGrid Clone()
+    {
+        TileGrid clone = new(Width, Height);
+
+        for (int x = 0; x < Width; x++)
+        {
+            for (int y = 0; y < Height; y++)
+            {
+                clone._tileGridArray[x, y] =
+                    _tileGridArray[x, y].Clone();
+            }
+        }
+
+        return clone;
+    }
 }

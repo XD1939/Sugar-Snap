@@ -14,6 +14,7 @@ public class GameScene : Scene
 {
     private Level Level;
     private MovementSystem MovementSystem;
+    private CommandHistory CommandHistory = new();
     public void LoadLevel(string filePath)
     {
         LevelFileParser parser = new();
@@ -83,21 +84,34 @@ public class GameScene : Scene
             MovePlayer(Direction.East);
             return true;
         }
+        if (keyboard.WasKeyJustPressed(Keys.Z))
+        {
+            Undo();
+            return true;
+        }
         return false;
 
 
     }
     private void MovePlayer(Direction facing)
     {
-        MoveCommand command = new(
-            Level.Player,
-            facing,
-            MovementSystem
-        );
-
-        command.Execute();
+        MoveCommand command = new(Level.Player,facing,MovementSystem);
+        if (CommandHistory.ExecuteCommand(command, Level))
+        {
+            Console.WriteLine("Movement successful");
+        }
     }
+    private void Undo()
+    {
+        Level restoredLevel = CommandHistory.Undo(Level);
 
+        RestoreLevel(restoredLevel);
+    }
+    private void RestoreLevel(Level restoredLevel)
+    {
+        Level = restoredLevel;
+        MovementSystem = new MovementSystem(Level);
+    }
     public override void Draw(GameTime gameTime)
     {
         // Clear the back buffer.

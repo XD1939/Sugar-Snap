@@ -1,6 +1,7 @@
 public class PickUpItemCommand : ICommand
 {
-    public void Execute()
+
+    bool ICommand.Execute()
     {
         throw new System.NotImplementedException();
     }

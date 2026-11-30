@@ -1,6 +1,6 @@
 public class SnapCommand : ICommand
 {
-    public void Execute()
+    bool ICommand.Execute()
     {
         throw new System.NotImplementedException();
     }

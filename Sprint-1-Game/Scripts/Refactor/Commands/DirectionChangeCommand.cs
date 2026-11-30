@@ -4,4 +4,9 @@ public class DirectionChangeCommand : ICommand
     {
         throw new System.NotImplementedException();
     }
+
+    bool ICommand.Execute()
+    {
+        throw new System.NotImplementedException();
+    }
 }

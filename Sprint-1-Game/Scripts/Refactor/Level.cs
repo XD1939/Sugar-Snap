@@ -22,7 +22,21 @@ public class Level
 
         LoadEntities(levelData.Entities);
     }
-
+    private Level(string name,bool fogOfWar,TileGrid tileGrid,EntityManager entityManager)
+    {
+        Name = name;
+        FogOfWar = fogOfWar;
+        TileGrid = tileGrid;
+        EntityManager = entityManager;
+        foreach (Entity entity in EntityManager.GetAllEntities())
+        {
+            if (entity.EntityType == EntityType.Player)
+            {
+                Player = entity;
+                break;
+            }
+        }
+    }
     private void LoadEntities(List<EntityData> entityDataList)
     {
         EntityFactory entityFactory = new(EntityManager);
@@ -36,5 +50,14 @@ public class Level
                 Player = entity;
             }
         }
+    }
+    public Level Clone()
+    {
+        return new Level(
+        Name,
+        FogOfWar,
+        TileGrid.Clone(),
+        EntityManager.Clone()
+        );
     }
 }
