@@ -49,7 +49,7 @@ public class EntityManager
         entityIds.Add(entity.Id);
     }
 
-    public void UpdatePosition(Entity entity, Point newPosition)
+    public void UpdateCoord(Entity entity, Point newPosition)
     {
         Point oldPosition = entity.Get<Transform>().Coord;
 

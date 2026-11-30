@@ -111,6 +111,7 @@ public class LevelFileParser
         Direction direction = Direction.North;
 
         if (parts.Length > 1)
+        
         {
             direction = DirectionExtensions.FromCsvToken(parts[1]);
         }
