@@ -12,4 +12,8 @@ public class Transform:IComponent
         Coord = coord;
         Facing = facing;
     }
+    public IComponent Clone()
+    {
+        return new Transform(Coord, Facing);
+    }
 }

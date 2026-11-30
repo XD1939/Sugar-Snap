@@ -33,28 +33,70 @@ public class GameScene : Scene
         LoadLevel("Content/levels/RefactorLevel1.csv");
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
-                    Console.WriteLine($"{Level.EntityManager.toString()}");
+                    Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
 
     }
     public override void Update(GameTime gameTime)
     {
-        CheckKeyboardInput();
+        bool inputReceived = CheckKeyboardInput();
 
+        if (inputReceived)
+        {
+            Console.WriteLine(
+                Level.EntityManager.ToString(
+                    Level.TileGrid.Width,
+                    Level.TileGrid.Height
+                )
+            );
+        }
     }
 
-    private void CheckKeyboardInput()
+    private bool CheckKeyboardInput()
     {
-        // Get a reference to the keyboard inof
         KeyboardInfo keyboard = Core.Input.Keyboard;
-
-        // If the escape key is pressed, return to the title screen.
-        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape))
+        if (keyboard.WasKeyJustPressed(Keys.Escape))
         {
             Core.ChangeScene(new TitleScene());
+            return false;
         }
 
-    }
+        if (keyboard.WasKeyJustPressed(Keys.W))
+        {
+            MovePlayer(Direction.North);
+            return true;
+        }
 
+        if (keyboard.WasKeyJustPressed(Keys.S))
+        {
+            MovePlayer(Direction.South);
+            return true;
+        }
+
+        if (keyboard.WasKeyJustPressed(Keys.A))
+        {
+            MovePlayer(Direction.West);
+            return true;
+        }
+
+        if (keyboard.WasKeyJustPressed(Keys.D))
+        {
+            MovePlayer(Direction.East);
+            return true;
+        }
+        return false;
+
+
+    }
+    private void MovePlayer(Direction facing)
+    {
+        MoveCommand command = new(
+            Level.Player,
+            facing,
+            MovementSystem
+        );
+
+        command.Execute();
+    }
 
     public override void Draw(GameTime gameTime)
     {

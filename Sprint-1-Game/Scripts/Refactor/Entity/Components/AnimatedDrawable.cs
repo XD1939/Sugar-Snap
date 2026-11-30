@@ -8,4 +8,9 @@ public class AnimatedDrawable:IComponent
         AtlasName = atlasName;
         AnimationName = animationName;
     }
+
+    public IComponent Clone()
+    {
+        return new AnimatedDrawable(AtlasName, AnimationName);
+    }
 }

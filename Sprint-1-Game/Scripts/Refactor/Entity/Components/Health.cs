@@ -1,3 +1,5 @@
+using System;
+
 public class Health:IComponent
 {
     public int Current { get; set; }
@@ -7,5 +9,11 @@ public class Health:IComponent
     {
         Maximum = maximum;
         Current = maximum;
+    }
+    public IComponent Clone()
+    {
+        Health healthClone = new Health(Maximum);
+        healthClone.Current = Current;
+        return healthClone;
     }
 }

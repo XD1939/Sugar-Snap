@@ -8,4 +8,8 @@ public class Attack:IComponent
         Damage = damage;
         Range = range;
     }
+    public IComponent Clone()
+    {
+        return new Attack(Damage, Range);
+    }
 }

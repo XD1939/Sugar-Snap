@@ -42,6 +42,7 @@ public static class EntityConfigs
         entity.Add(new Movable());
         entity.Add(new Blocking());
         entity.Add(new Attack(100));
+        entity.Add(new Pushable());
     }
 
     public static void ConfigureDoor(Entity entity)
@@ -61,6 +62,8 @@ public static class EntityConfigs
         entity.Add(new Movable());
         entity.Add(new Blocking());
         entity.Add(new Health(100));
+        entity.Add(new Pushable());
+
         entity.Add(new Destructible());
     }
 

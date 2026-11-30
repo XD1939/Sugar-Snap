@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
@@ -7,17 +8,37 @@ public class EntityManager
     private int Next = 0;
     private readonly Dictionary<int, Entity> Entities = new();
     private readonly Dictionary<Point, HashSet<int>> SpatialIndex = new();
-    public string toString()
+    public string ToString(int width, int height)
     {
-        string entitylist = "";
-        foreach (var entity in Entities.Values.ToList()){
-            entitylist += entity.EntityType.ToCsvToken() + ", ";
+    string entityList = "";
+
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            Point coord = new(x, y);
+
+            if (SpatialIndex.TryGetValue(coord, out HashSet<int> entityIds))
+            {
+                foreach (int id in entityIds)
+                {
+                    Entity entity = Entities[id];
+                    entityList += entity.EntityType.ToCsvToken();
+                }
+            }
+            else
+            {
+                entityList += "_";
+            }
+
+            entityList += ", ";
         }
-        foreach (var entity in Entities.Values.ToList()){
-            entitylist += entity.Id + ", ";
-        }
-        return entitylist;
+
+        entityList += "\n";
     }
+
+    return entityList;
+}
     public Entity CreateEntity()
     {
         Entity entity = new(Next++);

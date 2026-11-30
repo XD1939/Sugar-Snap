@@ -8,4 +8,8 @@ public class Drawable:IComponent
         AtlasName = atlasName;
         SpriteName = spriteName;
     }
+    public IComponent Clone()
+    {
+        return new Drawable(AtlasName, SpriteName);
+    }
 }
