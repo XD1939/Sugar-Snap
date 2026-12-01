@@ -7,7 +7,8 @@ public class GameplayController
     private Level Level;
     private MovementSystem MovementSystem;
     private InventorySystem InventorySystem;
-
+    private SnapSystem SnapSystem;
+    private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
 
     public GameplayController(Level level,CommandHistory commandHistory)
@@ -19,13 +20,21 @@ public class GameplayController
     public void SetLevel(Level level)
     {
         Level = level;
+
         MovementSystem = new MovementSystem(Level);
         InventorySystem = new InventorySystem(Level);
+        SnapSystem = new SnapSystem(Level);
+        EnemyTurnSystem = new EnemyTurnSystem(Level);
     }
 
-    public bool Execute(ICommand command)
+    public bool Execute(ICommand command, bool wasSnap = false)
     {
-        return CommandHistory.ExecuteCommand(command, Level);
+        if (!CommandHistory.ExecuteCommand(command, Level))
+            return false;
+
+        EnemyTurnSystem.TakeTurn(Level.Player, wasSnap);
+
+        return true;
     }
 
     public bool Move(Direction facing)
@@ -46,7 +55,11 @@ public class GameplayController
         DropItemCommand command = new(Level.Player,inventoryIdx,InventorySystem);
         return Execute(command);
     }
-
+    public bool Snap()
+    {
+        SnapCommand command = new(Level.Player, SnapSystem);
+        return Execute(command, true);
+    }
     public Level Undo()
     {
         Level = CommandHistory.Undo(Level);

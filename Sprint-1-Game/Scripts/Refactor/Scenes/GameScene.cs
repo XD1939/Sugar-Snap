@@ -87,6 +87,10 @@ public class GameScene : Scene
         {
             return GameplayController.Drop(2);
         }
+        if (keyboard.WasKeyJustPressed(Keys.F))
+        {
+            return GameplayController.Snap();
+        }
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();

@@ -37,12 +37,20 @@ public class EntityFactory
                 break;
 
             case EntityType.Skeleton:
+                EntityConfigs.ConfigureSkeleton(entity);
+                break;
             case EntityType.BlueLizard:
+                EntityConfigs.ConfigureBlueLizard(entity);
+                break;
             case EntityType.RedLizard:
             case EntityType.Bat:
+                EntityConfigs.ConfigureBat(entity);
+                break;
             case EntityType.Frog:
+                EntityConfigs.ConfigureFrog(entity);
+                break;
             case EntityType.Zombie:
-                EntityConfigs.ConfigureEnemy(entity);
+                EntityConfigs.ConfigureZombie(entity);
                 break;
 
             case EntityType.Warlock:
@@ -70,8 +78,10 @@ public class EntityFactory
                 break;
 
             case EntityType.PumpkinSeed:
+                EntityConfigs.ConfigurePumpkinSeed(entity);
+                break;
             case EntityType.VineSeed:
-                EntityConfigs.ConfigureSeed(entity);
+                EntityConfigs.ConfigureVineSeed(entity);
                 break;
 
             case EntityType.Bugs:

@@ -1,0 +1,107 @@
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Scripts.Game;
+
+public class SnapSystem
+{
+    private readonly TileGrid TileGrid;
+    private readonly EntityManager EntityManager;
+
+    private readonly BombSystem BombSystem;
+    private readonly WarlockSystem WarlockSystem;
+    private readonly VineGrowthSystem VineGrowthSystem;
+    private readonly PumpkinGrowthSystem PumpkinGrowthSystem;
+    private readonly BeamSystem BeamSystem;
+    private readonly BugRotationSystem BugRotationSystem;
+
+    public SnapSystem(Level level)
+    {
+        TileGrid = level.TileGrid;
+        EntityManager = level.EntityManager;
+
+        EntityFactory entityFactory = new(EntityManager);
+
+        BombSystem = new BombSystem(TileGrid, EntityManager);
+
+        BeamSystem = new BeamSystem(TileGrid, EntityManager);
+
+        VineGrowthSystem = new VineGrowthSystem(TileGrid, EntityManager, entityFactory);
+
+        PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory, EntityManager);
+
+        BeamSystem = new BeamSystem(TileGrid, EntityManager);
+        BugRotationSystem = new BugRotationSystem(EntityManager);
+    }
+
+    public bool TrySnap(Entity player)
+    {
+        if (!player.Has<Snapable>())
+            return false;
+
+        Entity[] warlocks = EntityManager.GetAllEntities()
+            .Where(entity => entity.Has<SwapOnSnap>())
+            .ToArray();
+
+        foreach (Entity warlock in warlocks)
+        {
+            if (EntityManager.GetEntity(warlock.Id) != null)
+                WarlockSystem.TrySwap(warlock, player);
+        }
+
+        // 3. Bugs rotate.
+        Entity[] bugs = EntityManager.GetAllEntities()
+            .Where(entity => entity.Has<SnapRotation>())
+            .ToArray();
+
+        foreach (Entity bug in bugs)
+        {
+            if (EntityManager.GetEntity(bug.Id) != null)
+                BugRotationSystem.TryRotate(bug);
+        }
+
+        // 4. Seeds grow.
+        Entity[] vineSeeds = EntityManager.GetAllEntities()
+            .Where(entity => entity.Has<VineGrowth>())
+            .ToArray();
+
+        foreach (Entity seed in vineSeeds)
+        {
+            if (EntityManager.GetEntity(seed.Id) != null)
+                VineGrowthSystem.TryGrow(seed);
+        }
+
+        Entity[] pumpkinSeeds = EntityManager.GetAllEntities()
+            .Where(entity => entity.Has<PumpkinGrowth>())
+            .ToArray();
+
+        foreach (Entity seed in pumpkinSeeds)
+        {
+            if (EntityManager.GetEntity(seed.Id) != null)
+                PumpkinGrowthSystem.TryGrow(seed);
+        }
+        
+        Entity[] bombs = EntityManager.GetAllEntities()
+            .Where(entity =>
+                entity.Has<Explosive>())
+            .ToArray();
+
+        foreach (Entity bomb in bombs)
+        {
+            if (EntityManager.GetEntity(bomb.Id) != null)
+                BombSystem.TryExplode(bomb);
+        }
+
+        // 8. Blue lizards attack.
+        Entity[] blueLizards = EntityManager.GetAllEntities()
+            .Where(entity => entity.Has<BeamShooter>())
+            .ToArray();
+
+        foreach (Entity lizard in blueLizards)
+        {
+            if (EntityManager.GetEntity(lizard.Id) != null)
+                BeamSystem.TryShoot(lizard);
+        }
+
+        return true;
+    }
+}

@@ -1,7 +1,16 @@
 public class SnapCommand : ICommand
 {
-    bool ICommand.Execute()
+    private readonly Entity _player;
+    private readonly SnapSystem _snapSystem;
+
+    public SnapCommand(Entity player, SnapSystem snapSystem)
     {
-        throw new System.NotImplementedException();
+        _player = player;
+        _snapSystem = snapSystem;
+    }
+
+    public bool Execute()
+    {
+        return _snapSystem.TrySnap(_player);
     }
 }
