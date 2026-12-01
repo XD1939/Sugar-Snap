@@ -6,7 +6,7 @@ public class EntityData
     public Point Coord { get; }
     public Direction Facing { get; }
 
-    public EntityData(EntityType entityType,Point coord,Direction direction)
+    public EntityData(EntityType entityType, Point coord, Direction direction)
     {
         EntityType = entityType;
         Coord = coord;

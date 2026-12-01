@@ -10,35 +10,35 @@ public class EntityManager
     private readonly Dictionary<Point, HashSet<int>> SpatialIndex = new();
     public string ToString(int width, int height)
     {
-    string entityList = "";
+        string entityList = "";
 
-    for (int y = 0; y < height; y++)
-    {
-        for (int x = 0; x < width; x++)
+        for (int y = 0; y < height; y++)
         {
-            Point coord = new(x, y);
-
-            if (SpatialIndex.TryGetValue(coord, out HashSet<int> entityIds))
+            for (int x = 0; x < width; x++)
             {
-                foreach (int id in entityIds)
+                Point coord = new(x, y);
+
+                if (SpatialIndex.TryGetValue(coord, out HashSet<int> entityIds))
                 {
-                    Entity entity = Entities[id];
-                    entityList += entity.EntityType.ToCsvToken();
+                    foreach (int id in entityIds)
+                    {
+                        Entity entity = Entities[id];
+                        entityList += entity.EntityType.ToCsvToken();
+                    }
                 }
-            }
-            else
-            {
-                entityList += "_";
+                else
+                {
+                    entityList += "_";
+                }
+
+                entityList += ", ";
             }
 
-            entityList += ", ";
+            entityList += "\n";
         }
 
-        entityList += "\n";
+        return entityList;
     }
-
-    return entityList;
-}
     public Entity CreateEntity()
     {
         Entity entity = new(Next++);
@@ -84,9 +84,10 @@ public class EntityManager
     {
         Point oldCoord = entity.Get<Transform>().Coord;
 
-        if (oldCoord == newPosition){
-        AddToSpatialIndex(entity);
-        return;
+        if (oldCoord == newPosition)
+        {
+            AddToSpatialIndex(entity);
+            return;
         }
 
         RemoveFromSpatialIndex(entity.Id, oldCoord);

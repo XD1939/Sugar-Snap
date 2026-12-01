@@ -1,8 +1,9 @@
 using Microsoft.Xna.Framework;
 
-public enum Direction { 
-    North, 
-    East, 
-    South, 
-    West 
+public enum Direction
+{
+    North,
+    East,
+    South,
+    West
 }

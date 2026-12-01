@@ -1,4 +1,4 @@
-public class Snapable:IComponent
+public class Snapable : IComponent
 {
     public IComponent Clone()
     {

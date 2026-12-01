@@ -25,9 +25,9 @@ public class SnapSystem
         BombSystem = new BombSystem(TileGrid, EntityManager);
 
         BeamSystem = new BeamSystem(TileGrid, EntityManager);
-        
+
         WarlockSystem = new WarlockSystem(EntityManager);
-        
+
         VineGrowthSystem = new VineGrowthSystem(TileGrid, EntityManager, entityFactory);
 
         PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory, EntityManager);
@@ -82,7 +82,7 @@ public class SnapSystem
             if (EntityManager.GetEntity(seed.Id) != null)
                 PumpkinGrowthSystem.TryGrow(seed);
         }
-        
+
         Entity[] bombs = EntityManager.GetAllEntities()
             .Where(entity =>
                 entity.Has<Explosive>())

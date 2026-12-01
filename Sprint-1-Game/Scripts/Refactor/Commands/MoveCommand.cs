@@ -4,7 +4,7 @@ public class MoveCommand : ICommand
     private readonly Direction Facing;
     private readonly MovementSystem MovementSystem;
 
-    public MoveCommand(Entity entity,Direction facing,MovementSystem movementSystem)
+    public MoveCommand(Entity entity, Direction facing, MovementSystem movementSystem)
     {
         Entity = entity;
         Facing = facing;

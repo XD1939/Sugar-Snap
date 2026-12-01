@@ -110,7 +110,7 @@ public class Core : Game
 
         // Create a new input manager.
         Input = new InputManager();
-        
+
     }
     protected override void Update(GameTime gameTime)
     {

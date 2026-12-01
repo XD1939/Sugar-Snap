@@ -1,4 +1,4 @@
-public class Pushable:IComponent
+public class Pushable : IComponent
 {
     public IComponent Clone()
     {

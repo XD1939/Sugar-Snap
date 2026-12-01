@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace MonoGameLibrary.Graphics;
 
-public class Sprite 
+public class Sprite
 {
     public TextureRegion Region { get; set; }
     public Color Color { get; set; } = Color.White;

@@ -5,7 +5,7 @@ public class DropItemCommand : ICommand
     private readonly int InventoryIdx;
     private readonly InventorySystem InventorySystem;
 
-    public DropItemCommand(Entity player,int inventoryIdx,InventorySystem inventorySystem)
+    public DropItemCommand(Entity player, int inventoryIdx, InventorySystem inventorySystem)
     {
         Player = player;
         InventoryIdx = inventoryIdx;

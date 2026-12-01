@@ -12,7 +12,7 @@ public class EffectManager
     private readonly int TileHeight;
     private readonly Vector2 Offset;
 
-    public EffectManager(SpriteFactory spriteFactory,int tileWidth,int tileHeight,Vector2 offset)
+    public EffectManager(SpriteFactory spriteFactory, int tileWidth, int tileHeight, Vector2 offset)
     {
         SpriteFactory = spriteFactory;
         TileWidth = tileWidth;
@@ -20,7 +20,7 @@ public class EffectManager
         Offset = offset;
     }
 
-    public void AddAnimatedEffect(string animationKey,Point coord,float duration)
+    public void AddAnimatedEffect(string animationKey, Point coord, float duration)
     {
         AnimatedSprite sprite =
             SpriteFactory.CreateAnimatedSprite(animationKey);
@@ -35,7 +35,7 @@ public class EffectManager
             duration));
     }
 
-    public void AddSpriteEffect(string spriteKey,Point coord,float duration)
+    public void AddSpriteEffect(string spriteKey, Point coord, float duration)
     {
         Sprite sprite = SpriteFactory.CreateSprite(spriteKey);
         sprite.CenterOrigin();

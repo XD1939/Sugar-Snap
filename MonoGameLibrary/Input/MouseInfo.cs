@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace MonoGameLibrary.Input;
 
-public class MouseInfo 
+public class MouseInfo
 {
     public MouseState PreviousState { get; private set; }
     public MouseState CurrentState { get; private set; }

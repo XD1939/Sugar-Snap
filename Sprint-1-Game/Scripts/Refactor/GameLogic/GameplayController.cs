@@ -11,7 +11,7 @@ public class GameplayController
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
 
-    public GameplayController(Level level,CommandHistory commandHistory)
+    public GameplayController(Level level, CommandHistory commandHistory)
     {
         CommandHistory = commandHistory;
         SetLevel(level);
@@ -39,20 +39,20 @@ public class GameplayController
 
     public bool Move(Direction facing)
     {
-        MoveCommand command = new(Level.Player,facing,MovementSystem);
+        MoveCommand command = new(Level.Player, facing, MovementSystem);
         return Execute(command);
     }
 
     public bool PickUp()
     {
-        
-        PickUpItemCommand command = new(Level.Player,InventorySystem);
+
+        PickUpItemCommand command = new(Level.Player, InventorySystem);
         return Execute(command);
     }
 
     public bool Drop(int inventoryIdx)
     {
-        DropItemCommand command = new(Level.Player,inventoryIdx,InventorySystem);
+        DropItemCommand command = new(Level.Player, inventoryIdx, InventorySystem);
         return Execute(command);
     }
     public bool Snap()

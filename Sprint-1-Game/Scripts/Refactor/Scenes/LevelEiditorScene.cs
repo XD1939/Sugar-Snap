@@ -9,6 +9,7 @@ using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
 
 namespace Refactor.Scenes;
+
 public class LevelEiditorScene : Scene
 {
     public override void Initialize()
@@ -22,7 +23,7 @@ public class LevelEiditorScene : Scene
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
 
-    
+
     }
     public override void Update(GameTime gameTime)
     {
@@ -51,7 +52,7 @@ public class LevelEiditorScene : Scene
         // Begin the sprite batch to prepare for rendering.
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-        
+
         Core.SpriteBatch.End();
     }
 

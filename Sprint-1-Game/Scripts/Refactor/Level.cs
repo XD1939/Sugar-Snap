@@ -22,7 +22,7 @@ public class Level
 
         LoadEntities(levelData.Entities);
     }
-    private Level(string name,bool fogOfWar,TileGrid tileGrid,EntityManager entityManager)
+    private Level(string name, bool fogOfWar, TileGrid tileGrid, EntityManager entityManager)
     {
         Name = name;
         FogOfWar = fogOfWar;

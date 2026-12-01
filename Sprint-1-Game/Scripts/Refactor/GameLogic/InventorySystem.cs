@@ -23,7 +23,7 @@ public class InventorySystem
             return false;
         }
 
-        Transform playerTransform =player.Get<Transform>();
+        Transform playerTransform = player.Get<Transform>();
         Point targetCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
         foreach (Entity entity in EntityManager.GetEntitiesAt(targetCoord))
         {
@@ -35,7 +35,7 @@ public class InventorySystem
             }
             EntityManager.RemoveFromSpatialIndex(entity);
         }
-        
+
         return true;
     }
 
@@ -43,22 +43,22 @@ public class InventorySystem
     {
         Inventory inventory = player.Get<Inventory>();
 
-        if (inventory == null)return false;
+        if (inventory == null) return false;
 
         int itemId = inventory.GetItem(inventoryIdx);
 
-        if (itemId == -1)return false;
+        if (itemId == -1) return false;
 
         Entity item = EntityManager.GetEntity(itemId);
 
-        if (item == null)return false;
+        if (item == null) return false;
 
         Transform playerTransform = player.Get<Transform>();
         Transform itemTransform = item.Get<Transform>();
 
         Point dropCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
 
-        if (!TileGrid.IsValidCoord(dropCoord))return false;
+        if (!TileGrid.IsValidCoord(dropCoord)) return false;
 
         inventory.EmptySlot(inventoryIdx);
 

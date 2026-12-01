@@ -1,4 +1,4 @@
-public class Destructible:IComponent
+public class Destructible : IComponent
 {
     public IComponent Clone()
     {

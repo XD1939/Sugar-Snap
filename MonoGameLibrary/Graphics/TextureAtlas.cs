@@ -9,7 +9,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace MonoGameLibrary.Graphics;
 
-public class TextureAtlas 
+public class TextureAtlas
 {
     private Dictionary<string, TextureRegion> Regions;
     private Dictionary<string, Animation> Animations;

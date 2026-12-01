@@ -1,4 +1,4 @@
-public class Blocking:IComponent
+public class Blocking : IComponent
 {
     public IComponent Clone()
     {

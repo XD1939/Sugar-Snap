@@ -1,6 +1,6 @@
 using System;
 
-public class Health:IComponent
+public class Health : IComponent
 {
     public int Current { get; set; }
     public int Maximum { get; set; }

@@ -10,6 +10,7 @@ using MonoGameLibrary.Scenes;
 using Scripts.Game;
 
 namespace Refactor.Scenes;
+
 public class GameScene : Scene
 {
     private Level Level;
@@ -21,8 +22,8 @@ public class GameScene : Scene
         LevelFileParser parser = new();
         LevelData levelData = parser.Parse(filePath);
         Level = new Level(levelData);
-        GameplayController = new GameplayController(Level,CommandHistory);
-        
+        GameplayController = new GameplayController(Level, CommandHistory);
+
     }
     // public void LoadSpriteFromFile(string filePath)
     // {
@@ -56,7 +57,7 @@ public class GameScene : Scene
 
         if (inputReceived)
         {
-            Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width,Level.TileGrid.Height));
+            Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height));
         }
     }
 
@@ -120,7 +121,7 @@ public class GameScene : Scene
         //RenderController.Draw(Core.SpriteBatch);
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-        
+
         Core.SpriteBatch.End();
     }
 

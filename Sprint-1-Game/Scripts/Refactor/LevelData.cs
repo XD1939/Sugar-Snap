@@ -7,12 +7,12 @@ public class LevelData
     public TileGrid TileGrid { get; }
     public List<EntityData> Entities { get; }
 
-    public LevelData(string name,bool fogOfWar,TileGrid tileGrid,List<EntityData> entities)
+    public LevelData(string name, bool fogOfWar, TileGrid tileGrid, List<EntityData> entities)
     {
         Name = name;
         FogOfWar = fogOfWar;
         TileGrid = tileGrid;
         Entities = entities;
     }
-    
+
 }

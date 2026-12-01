@@ -23,9 +23,9 @@ public static class EntityTypeExtensions
             EntityType.Bomb => "Bomb",
             EntityType.Door => "Door",
             EntityType.Key => "Key",
-            EntityType.CornerWall =>"CornerWall",
-            EntityType.Pumpkin =>"Pumpkin",
-            EntityType.Vine =>"Vine",
+            EntityType.CornerWall => "CornerWall",
+            EntityType.Pumpkin => "Pumpkin",
+            EntityType.Vine => "Vine",
 
 
             _ => throw new ArgumentOutOfRangeException(nameof(entityType))

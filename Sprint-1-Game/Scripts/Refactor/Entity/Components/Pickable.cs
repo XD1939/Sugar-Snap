@@ -1,4 +1,4 @@
-public class Pickable:IComponent
+public class Pickable : IComponent
 {
     public IComponent Clone()
     {
