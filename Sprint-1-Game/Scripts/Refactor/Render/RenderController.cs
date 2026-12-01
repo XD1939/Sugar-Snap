@@ -15,7 +15,7 @@ public class RenderController
 
     private TileRenderSystem TileRenderSystem;
     private EntityRenderSystem EntityRenderSystem;
-
+    private EffectManager EffectManager;
     public event Action<int, AnimationState> AnimationFinished;
     public bool IsMoving => EntityRenderSystem.IsMoving;
     public RenderController(Level level, TextureAtlas atlas, int tileWidth, int tileHeight, Vector2 offset, float movementDuration = 0.15f)
@@ -34,16 +34,19 @@ public class RenderController
         TileRenderSystem = new TileRenderSystem(level.TileGrid, SpriteFactory, TileWidth, TileHeight, Offset);
         EntityRenderSystem = new EntityRenderSystem(level.EntityManager, SpriteFactory, TileWidth, TileHeight, Offset, MovementDuration);
         EntityRenderSystem.AnimationFinished += ForwardAnimationFinished;
+        EffectManager = new EffectManager(SpriteFactory, TileWidth, TileHeight, Offset);
     }
 
     public void Update(GameTime gameTime)
     {
         EntityRenderSystem.Update(gameTime);
+        EffectManager.Update(gameTime);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
         TileRenderSystem.Draw(spriteBatch);
+        EntityRenderSystem.Draw(spriteBatch);
         EntityRenderSystem.Draw(spriteBatch);
     }
 
