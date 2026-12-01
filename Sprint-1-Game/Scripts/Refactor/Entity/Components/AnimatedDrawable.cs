@@ -1,16 +1,42 @@
-public class AnimatedDrawable:IComponent
+public class AnimatedDrawable : IComponent
 {
-    public string AtlasName { get; }
-    public string AnimationName { get; }
+    public string IdleAnimationKey { get; }
+    public string MoveAnimationKey { get; }
+    public string GrowthAnimationKey { get; }
 
-    public AnimatedDrawable(string atlasName, string animationName)
+    public AnimationState CurrentState { get; set; }
+
+    public AnimatedDrawable(
+        string idleAnimationKey,
+        string moveAnimationKey = null,
+        string growthAnimationKey = null)
     {
-        AtlasName = atlasName;
-        AnimationName = animationName;
+        IdleAnimationKey = idleAnimationKey;
+        MoveAnimationKey = moveAnimationKey;
+        GrowthAnimationKey = growthAnimationKey;
+
+        CurrentState = AnimationState.Idle;
+    }
+
+    public string GetCurrentAnimationKey()
+    {
+        return CurrentState switch
+        {
+            AnimationState.Idle => IdleAnimationKey,
+            AnimationState.Move => MoveAnimationKey ?? IdleAnimationKey,
+            AnimationState.Growth => GrowthAnimationKey ?? IdleAnimationKey,
+            _ => IdleAnimationKey
+        };
     }
 
     public IComponent Clone()
     {
-        return new AnimatedDrawable(AtlasName, AnimationName);
+        return new AnimatedDrawable(
+            IdleAnimationKey,
+            MoveAnimationKey,
+            GrowthAnimationKey)
+        {
+            CurrentState = CurrentState
+        };
     }
 }

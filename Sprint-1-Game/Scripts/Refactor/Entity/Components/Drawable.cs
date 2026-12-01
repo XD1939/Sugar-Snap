@@ -1,15 +1,14 @@
-public class Drawable:IComponent
+public class Drawable : IComponent
 {
-    public string AtlasName { get; }
-    public string SpriteName { get; }
+    public string SpriteKey { get; }
 
-    public Drawable(string atlasName, string spriteName)
+    public Drawable(string spriteKey)
     {
-        AtlasName = atlasName;
-        SpriteName = spriteName;
+        SpriteKey = spriteKey;
     }
+
     public IComponent Clone()
     {
-        return new Drawable(AtlasName, SpriteName);
+        return new Drawable(SpriteKey);
     }
 }

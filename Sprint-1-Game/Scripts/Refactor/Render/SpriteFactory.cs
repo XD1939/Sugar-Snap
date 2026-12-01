@@ -1,24 +1,26 @@
-using System.Collections.Generic;
 using MonoGameLibrary.Graphics;
 
 public class SpriteFactory
 {
-    private readonly Dictionary<string, TextureAtlas> Atlases;
+    private readonly TextureAtlas _atlas;
 
-    public SpriteFactory(Dictionary<string, TextureAtlas> atlases)
+    public SpriteFactory(TextureAtlas atlas)
     {
-        Atlases = atlases;
+        _atlas = atlas;
     }
 
-    public Sprite Create(Drawable drawable)
+    public Sprite CreateSprite(string spriteKey)
     {
-        return Atlases[drawable.AtlasName]
-            .CreateSprite(drawable.SpriteName);
+        return _atlas.CreateSprite(spriteKey);
     }
 
-    public AnimatedSprite Create(AnimatedDrawable drawable)
+    public AnimatedSprite CreateAnimatedSprite(string animationKey)
     {
-        return Atlases[drawable.AtlasName]
-            .CreateAnimatedSprite(drawable.AnimationName);
+        return _atlas.CreateAnimatedSprite(animationKey);
+    }
+
+    public Animation GetAnimation(string animationKey)
+    {
+        return _atlas.GetAnimation(animationKey);
     }
 }

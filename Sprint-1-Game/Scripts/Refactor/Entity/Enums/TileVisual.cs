@@ -1,4 +1,8 @@
 public enum TileVisual
 {
-    Default
+    Default,
+    WaterFilledRock,
+    LavaFilledRock,
+    WaterFilledPumpkin,
+    LavaFilledPumpkin
 }

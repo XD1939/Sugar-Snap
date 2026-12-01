@@ -2,14 +2,6 @@ using System;
 
 public static class TileVisualExtensions
 {
-    public static string ToCsvToken(this TileVisual visual)
-    {
-        return visual switch
-        {
-            TileVisual.Default => "Default",
-            _ => throw new ArgumentOutOfRangeException(nameof(visual))
-        };
-    }
 
     public static TileVisual FromCsvToken(string value)
     {
@@ -18,6 +10,19 @@ public static class TileVisualExtensions
             "Default" => TileVisual.Default,
             _ => throw new ArgumentException(
                 $"Unknown tile visual: {value}", nameof(value))
+        };
+    }
+    public static string ToSpriteKey(this TileVisual tileVisual)
+    {
+        return tileVisual switch
+        {
+            TileVisual.Default => "DefaultTile",
+            TileVisual.WaterFilledRock => "WaterFilledRock",
+            TileVisual.LavaFilledRock => "LavaFilledRock",
+            TileVisual.WaterFilledPumpkin => "WaterFilledPumpkin",
+            TileVisual.LavaFilledPumpkin => "LavaFilledPumpkin",
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(tileVisual), tileVisual, null)
         };
     }
 }

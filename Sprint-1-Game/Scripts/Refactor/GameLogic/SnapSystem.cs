@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Net.Http.Headers;
 using Microsoft.Xna.Framework;
 using Scripts.Game;
 
@@ -24,7 +25,9 @@ public class SnapSystem
         BombSystem = new BombSystem(TileGrid, EntityManager);
 
         BeamSystem = new BeamSystem(TileGrid, EntityManager);
-
+        
+        WarlockSystem = new WarlockSystem(EntityManager);
+        
         VineGrowthSystem = new VineGrowthSystem(TileGrid, EntityManager, entityFactory);
 
         PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory, EntityManager);

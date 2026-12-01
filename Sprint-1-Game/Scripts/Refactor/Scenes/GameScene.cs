@@ -14,14 +14,25 @@ public class GameScene : Scene
 {
     private Level Level;
     private GameplayController GameplayController;
+    private RenderController RenderController;
     private CommandHistory CommandHistory = new();
-    public void LoadLevel(string filePath)
+    public void LoadLevelFromCsv(string filePath)
     {
         LevelFileParser parser = new();
         LevelData levelData = parser.Parse(filePath);
         Level = new Level(levelData);
         GameplayController = new GameplayController(Level,CommandHistory);
+        
     }
+    // public void LoadSpriteFromFile(string filePath)
+    // {
+    //     RenderController = new RenderController(
+    //         Level,
+    //         _atlas,
+    //         TileWidth,
+    //         TileHeight,
+    //         RenderOffset);
+    // }
 
     public override void Initialize()
     {
@@ -31,7 +42,7 @@ public class GameScene : Scene
     }
     public override void LoadContent()
     {
-        LoadLevel("Content/levels/RefactorLevel1.csv");
+        LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
         Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
@@ -40,6 +51,8 @@ public class GameScene : Scene
     public override void Update(GameTime gameTime)
     {
         bool inputReceived = CheckKeyboardInput();
+
+        //RenderController.Update(gameTime);
 
         if (inputReceived)
         {
@@ -55,6 +68,8 @@ public class GameScene : Scene
             Core.ChangeScene(new TitleScene());
             return false;
         }
+        // if (RenderController.IsMoving)
+        // return false;
         if (keyboard.WasKeyJustPressed(Keys.W))
         {
             return GameplayController.Move(Direction.North);
@@ -94,16 +109,15 @@ public class GameScene : Scene
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();
+            RenderController.SetLevel(Level);
             return true;
         }
         return false;
     }
     public override void Draw(GameTime gameTime)
     {
-        // Clear the back buffer.
         Core.GraphicsDevice.Clear(Color.CornflowerBlue);
-
-        // Begin the sprite batch to prepare for rendering.
+        //RenderController.Draw(Core.SpriteBatch);
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
         
