@@ -6,15 +6,15 @@ using MonoGameLibrary.Graphics;
 
 public class EntitySpriteRenderSystem
 {
-    private readonly SpriteFactory _spriteFactory;
-    private readonly Dictionary<int, SpriteEntry> _spriteCache = new();
-    private readonly List<(int, AnimationState)> _finishedAnimations = new();
+    private readonly SpriteFactory SpriteFactory;
+    private readonly Dictionary<int, SpriteEntry> SpriteCache = new();
+    private readonly List<(int, AnimationState)> FinishedAnimations = new();
 
     public event Action<int, AnimationState> AnimationFinished;
 
     public EntitySpriteRenderSystem(SpriteFactory spriteFactory)
     {
-        _spriteFactory = spriteFactory;
+        SpriteFactory = spriteFactory;
     }
 
     public void Update(Entity entity, GameTime gameTime)
@@ -22,32 +22,44 @@ public class EntitySpriteRenderSystem
         Transform transform = entity.Get<Transform>();
 
         if (transform == null)
+        {
             return;
 
-        if (entity.Has<AnimatedDrawable>())
-            UpdateAnimatedSprite(entity, gameTime);
-        else if (entity.Has<Drawable>())
-            UpdateStaticSprite(entity);
+        }
 
-        if (_spriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
+        if (entity.Has<AnimatedDrawable>())
+        {
+            UpdateAnimatedSprite(entity, gameTime);
+        }
+
+        else if (entity.Has<Drawable>())
+        {
+            UpdateStaticSprite(entity);
+        }
+
+
+        if (SpriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
+        {
             entry.Sprite.Rotation = GetRotation(transform.Facing);
+        }
+
     }
 
     private void UpdateStaticSprite(Entity entity)
     {
-        if (_spriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
+        if (SpriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
         {
             if (entry.Sprite is Sprite && entry.Sprite is not AnimatedSprite)
                 return;
 
-            _spriteCache.Remove(entity.Id);
+            SpriteCache.Remove(entity.Id);
         }
 
         Drawable drawable = entity.Get<Drawable>();
-        Sprite sprite = _spriteFactory.CreateSprite(drawable.SpriteKey);
+        Sprite sprite = SpriteFactory.CreateSprite(drawable.SpriteKey);
         sprite.CenterOrigin();
 
-        _spriteCache.Add(entity.Id, new SpriteEntry(sprite));
+        SpriteCache.Add(entity.Id, new SpriteEntry(sprite));
     }
 
     private void UpdateAnimatedSprite(Entity entity, GameTime gameTime)
@@ -55,20 +67,19 @@ public class EntitySpriteRenderSystem
         AnimatedDrawable drawable = entity.Get<AnimatedDrawable>();
         string animationKey = drawable.GetCurrentAnimationKey();
 
-        if (!_spriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
+        if (!SpriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
         {
-            AnimatedSprite sprite =
-                _spriteFactory.CreateAnimatedSprite(animationKey);
+            AnimatedSprite sprite = SpriteFactory.CreateAnimatedSprite(animationKey);
 
             sprite.CenterOrigin();
 
             entry = new SpriteEntry(sprite, animationKey);
-            _spriteCache.Add(entity.Id, entry);
+            SpriteCache.Add(entity.Id, entry);
         }
         else if (entry.AnimationKey != animationKey)
         {
             AnimatedSprite sprite = (AnimatedSprite)entry.Sprite;
-            sprite.Animation = _spriteFactory.GetAnimation(animationKey);
+            sprite.Animation = SpriteFactory.GetAnimation(animationKey);
 
             entry.AnimationKey = animationKey;
             entry.CompletionReported = false;
@@ -80,13 +91,13 @@ public class EntitySpriteRenderSystem
         if (animatedSprite.IsFinished && !entry.CompletionReported)
         {
             entry.CompletionReported = true;
-            _finishedAnimations.Add((entity.Id, drawable.CurrentState));
+            FinishedAnimations.Add((entity.Id, drawable.CurrentState));
         }
     }
 
     public void Draw(Entity entity, SpriteBatch spriteBatch)
     {
-        if (!_spriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
+        if (!SpriteCache.TryGetValue(entity.Id, out SpriteEntry entry))
             return;
 
         SpriteTransform transform = entity.Get<SpriteTransform>();
@@ -101,35 +112,40 @@ public class EntitySpriteRenderSystem
     {
         List<int> removedIds = new();
 
-        foreach (int id in _spriteCache.Keys)
+        foreach (int id in SpriteCache.Keys)
         {
             if (!activeIds.Contains(id))
+            {
                 removedIds.Add(id);
+            }
+
         }
 
         foreach (int id in removedIds)
-            _spriteCache.Remove(id);
+        {
+            SpriteCache.Remove(id);
+        }
+
     }
 
     public void PublishAnimationFinished()
     {
-        foreach (var animation in _finishedAnimations)
+        foreach (var animation in FinishedAnimations)
         {
             AnimationFinished?.Invoke(animation.Item1, animation.Item2);
         }
 
-        _finishedAnimations.Clear();
+        FinishedAnimations.Clear();
     }
 
     public void Clear()
     {
-        _spriteCache.Clear();
-        _finishedAnimations.Clear();
+        SpriteCache.Clear();
+        FinishedAnimations.Clear();
     }
 
     private float GetRotation(Direction facing)
     {
-        return ((int)facing - (int)Direction.South) *
-               MathHelper.PiOver2;
+        return ((int)facing - (int)Direction.South) * MathHelper.PiOver2;
     }
 }

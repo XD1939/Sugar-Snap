@@ -9,10 +9,7 @@ public class VisualEffect
     public float Duration { get; }
     public float Elapsed { get; set; }
 
-    public VisualEffect(
-        Vector2 position,
-        Sprite sprite,
-        float duration)
+    public VisualEffect(Vector2 position, Sprite sprite, float duration)
     {
         Position = position;
         Sprite = sprite;

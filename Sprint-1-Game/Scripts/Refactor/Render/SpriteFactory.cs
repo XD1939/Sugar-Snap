@@ -2,25 +2,25 @@ using MonoGameLibrary.Graphics;
 
 public class SpriteFactory
 {
-    private readonly TextureAtlas _atlas;
+    private readonly TextureAtlas Atlas;
 
     public SpriteFactory(TextureAtlas atlas)
     {
-        _atlas = atlas;
+        Atlas = atlas;
     }
 
     public Sprite CreateSprite(string spriteKey)
     {
-        return _atlas.CreateSprite(spriteKey);
+        return Atlas.CreateSprite(spriteKey);
     }
 
     public AnimatedSprite CreateAnimatedSprite(string animationKey)
     {
-        return _atlas.CreateAnimatedSprite(animationKey);
+        return Atlas.CreateAnimatedSprite(animationKey);
     }
 
     public Animation GetAnimation(string animationKey)
     {
-        return _atlas.GetAnimation(animationKey);
+        return Atlas.GetAnimation(animationKey);
     }
 }

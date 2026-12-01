@@ -22,21 +22,10 @@ public class EntityRenderSystem
         remove => SpriteSystem.AnimationFinished -= value;
     }
 
-    public EntityRenderSystem(
-        EntityManager entityManager,
-        SpriteFactory spriteFactory,
-        int tileWidth,
-        int tileHeight,
-        Vector2 offset,
-        float movementDuration = 0.15f)
+    public EntityRenderSystem(EntityManager entityManager, SpriteFactory spriteFactory, int tileWidth, int tileHeight, Vector2 offset, float movementDuration = 0.15f)
     {
         EntityManager = entityManager;
-
-        MovementSystem = new EntityMovementRenderSystem(
-            tileWidth,
-            tileHeight,
-            offset,
-            movementDuration);
+        MovementSystem = new EntityMovementRenderSystem(tileWidth, tileHeight, offset, movementDuration);
 
         SpriteSystem = new EntitySpriteRenderSystem(spriteFactory);
     }
@@ -51,8 +40,7 @@ public class EntityRenderSystem
 
         foreach (Entity entity in entities)
         {
-            if (!entity.Has<Drawable>() &&
-                !entity.Has<AnimatedDrawable>())
+            if (!entity.Has<Drawable>() && !entity.Has<AnimatedDrawable>())
                 continue;
 
             activeIds.Add(entity.Id);
@@ -69,8 +57,7 @@ public class EntityRenderSystem
     {
         foreach (Entity entity in EntityManager.GetAllEntities())
         {
-            if (!entity.Has<Drawable>() &&
-                !entity.Has<AnimatedDrawable>())
+            if (!entity.Has<Drawable>() && !entity.Has<AnimatedDrawable>())
                 continue;
 
             SpriteSystem.Draw(entity, spriteBatch);
@@ -81,8 +68,7 @@ public class EntityRenderSystem
     {
         foreach (Entity entity in EntityManager.GetAllEntities())
         {
-            if (entity.Has<Drawable>() ||
-                entity.Has<AnimatedDrawable>())
+            if (entity.Has<Drawable>() || entity.Has<AnimatedDrawable>())
             {
                 MovementSystem.Synchronize(entity);
             }

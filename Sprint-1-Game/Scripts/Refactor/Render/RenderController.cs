@@ -18,16 +18,9 @@ public class RenderController
 
     public event Action<int, AnimationState> AnimationFinished;
     public bool IsMoving => EntityRenderSystem.IsMoving;
-    public RenderController(
-        Level level,
-        TextureAtlas atlas,
-        int tileWidth,
-        int tileHeight,
-        Vector2 offset,
-        float movementDuration = 0.15f)
+    public RenderController(Level level, TextureAtlas atlas, int tileWidth, int tileHeight, Vector2 offset, float movementDuration = 0.15f)
     {
         SpriteFactory = new SpriteFactory(atlas);
-
         TileWidth = tileWidth;
         TileHeight = tileHeight;
         Offset = offset;
@@ -38,23 +31,9 @@ public class RenderController
 
     public void SetLevel(Level level)
     {
-        TileRenderSystem = new TileRenderSystem(
-            level.TileGrid,
-            SpriteFactory,
-            TileWidth,
-            TileHeight,
-            Offset);
-
-        EntityRenderSystem = new EntityRenderSystem(
-            level.EntityManager,
-            SpriteFactory,
-            TileWidth,
-            TileHeight,
-            Offset,
-            MovementDuration);
-
-        EntityRenderSystem.AnimationFinished +=
-            ForwardAnimationFinished;
+        TileRenderSystem = new TileRenderSystem(level.TileGrid, SpriteFactory, TileWidth, TileHeight, Offset);
+        EntityRenderSystem = new EntityRenderSystem(level.EntityManager, SpriteFactory, TileWidth, TileHeight, Offset, MovementDuration);
+        EntityRenderSystem.AnimationFinished += ForwardAnimationFinished;
     }
 
     public void Update(GameTime gameTime)
@@ -73,9 +52,7 @@ public class RenderController
         EntityRenderSystem.Clear();
     }
 
-    private void ForwardAnimationFinished(
-        int entityId,
-        AnimationState animationState)
+    private void ForwardAnimationFinished(int entityId, AnimationState animationState)
     {
         AnimationFinished?.Invoke(entityId, animationState);
     }

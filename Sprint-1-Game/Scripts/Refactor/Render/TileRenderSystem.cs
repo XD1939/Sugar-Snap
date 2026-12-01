@@ -14,12 +14,7 @@ public class TileRenderSystem
     private readonly int TileHeight;
     private readonly Vector2 Offset;
 
-    public TileRenderSystem(
-        TileGrid tileGrid,
-        SpriteFactory spriteFactory,
-        int tileWidth,
-        int tileHeight,
-        Vector2 offset)
+    public TileRenderSystem(TileGrid tileGrid, SpriteFactory spriteFactory, int tileWidth, int tileHeight, Vector2 offset)
     {
         TileGrid = tileGrid;
         SpriteFactory = spriteFactory;
@@ -34,20 +29,15 @@ public class TileRenderSystem
         {
             for (int x = 0; x < TileGrid.Width; x++)
             {
-                TileGridCell cell =
-                    TileGrid.GetCell(new Point(x, y));
+                TileGridCell cell = TileGrid.GetCell(new Point(x, y));
 
                 if (!Sprites.TryGetValue(cell.TileVisual, out Sprite sprite))
                 {
-                    sprite = SpriteFactory.CreateSprite(
-                        cell.TileVisual.ToSpriteKey());
-
+                    sprite = SpriteFactory.CreateSprite(cell.TileVisual.ToSpriteKey());
                     Sprites.Add(cell.TileVisual, sprite);
                 }
 
-                Vector2 position = Offset + new Vector2(
-                    x * TileWidth,
-                    y * TileHeight);
+                Vector2 position = Offset + new Vector2(x * TileWidth, y * TileHeight);
 
                 sprite.Draw(spriteBatch, position);
             }
