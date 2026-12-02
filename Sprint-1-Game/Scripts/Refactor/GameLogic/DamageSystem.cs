@@ -1,27 +1,19 @@
 public class DamageSystem
 {
-    private readonly EntityManager EntityManager;
+    private readonly HealthSystem _healthSystem;
 
-    public DamageSystem(EntityManager entityManager)
+    public DamageSystem(HealthSystem healthSystem)
     {
-        EntityManager = entityManager;
+        _healthSystem = healthSystem;
     }
 
     public bool ApplyDamage(Entity attacker, Entity target)
     {
         Attack attack = attacker.Get<Attack>();
-        Health health = target.Get<Health>();
 
-        if (attack == null || health == null)
+        if (attack == null)
             return false;
 
-        health.Current -= attack.Damage;
-
-        if (health.Current <= 0 && target.Has<Destructible>())
-        {
-            EntityManager.RemoveEntity(target.Id);
-        }
-
-        return true;
+        return _healthSystem.ApplyDamage(target, attack.Damage);
     }
 }

@@ -12,6 +12,8 @@ public class GameplayController
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
     public event Action PlayerDied;
+    private HealthSystem _healthSystem;
+    private DamageSystem _damageSystem;
     public GameplayController(Level level, CommandHistory commandHistory)
     {
         CommandHistory = commandHistory;
@@ -20,17 +22,23 @@ public class GameplayController
 
     public void SetLevel(Level level)
     {
-        Level = level;
+         if (_healthSystem != null)
+        _healthSystem.EntityDied -= OnEntityDied;
 
-        MovementSystem = new MovementSystem(Level);
-        MovementSystem.PlayerDied += OnPlayerDied;
+        Level = level;
+        _healthSystem = new HealthSystem(Level.EntityManager);
+        _healthSystem.EntityDied += OnEntityDied;
+
+        _damageSystem = new DamageSystem(_healthSystem);
+        MovementSystem = new MovementSystem(Level, _healthSystem);
         InventorySystem = new InventorySystem(Level);
         SnapSystem = new SnapSystem(Level);
         EnemyTurnSystem = new EnemyTurnSystem(Level);
     }
-    private void OnPlayerDied()
+    private void OnEntityDied(Entity entity)
     {
-        PlayerDied?.Invoke();
+        if (entity.EntityType == EntityType.Player)
+            PlayerDied?.Invoke();
     }
     public bool Execute(ICommand command, bool wasSnap = false)
     {

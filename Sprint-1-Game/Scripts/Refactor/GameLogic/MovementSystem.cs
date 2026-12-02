@@ -1,82 +1,70 @@
-using System;
 using Microsoft.Xna.Framework;
 using Scripts.Game;
 
 public class MovementSystem
 {
-    private readonly TileGrid _tileGrid;
-    private readonly EntityManager _entityManager;
-    private readonly PushSystem _pushSystem;
     private readonly TileInteractionSystem _tileInteractionSystem;
+    private readonly MovementStepSystem _movementStepSystem;
+    private readonly SlidingSystem _slidingSystem;
+    private readonly HealthSystem _healthSystem;
 
-    public event Action PlayerDied;
-
-    public MovementSystem(Level level)
+    public MovementSystem(Level level, HealthSystem healthSystem)
     {
-        _tileGrid = level.TileGrid;
-        _entityManager = level.EntityManager;
+        EntityManager entityManager = level.EntityManager;
 
-        _tileInteractionSystem = new TileInteractionSystem(_tileGrid);
-        _pushSystem = new PushSystem(
-            _entityManager,
+        _healthSystem = healthSystem;
+        _tileInteractionSystem = new TileInteractionSystem(level.TileGrid);
+
+        PushSystem pushSystem = new PushSystem(
+            entityManager,
             _tileInteractionSystem);
+
+        _movementStepSystem = new MovementStepSystem(
+            entityManager,
+            _tileInteractionSystem,
+            pushSystem);
+
+        _slidingSystem = new SlidingSystem(
+            _movementStepSystem,
+            _tileInteractionSystem,
+            _healthSystem);
     }
 
     public bool TryMove(Entity entity, Direction facing)
     {
-        if (!entity.Has<Movable>())
+        if (!entity.Has<Movable>() || entity.Has<Dead>())
             return false;
-
-        // A dead player cannot move.
-        if (entity.EntityType == EntityType.Player &&
-            IsDead(entity))
-        {
-            return false;
-        }
 
         Transform transform = entity.Get<Transform>();
         transform.Facing = facing;
 
         Point destination = transform.Coord + facing.ToVector();
 
-        if (!TryMoveStep(entity, destination, facing, true))
+        if (!_movementStepSystem.TryMoveStep(
+            entity,
+            destination,
+            facing,
+            true,
+            out Entity pushedEntity))
+        {
             return false;
+        }
 
+        // Resolve the pushed entity first.
+        if (pushedEntity != null)
+            ResolveTileInteraction(pushedEntity, facing);
+
+        // Then resolve the entity that initiated movement.
         ResolveTileInteraction(entity, facing);
 
         return true;
     }
 
-    private bool TryMoveStep(
-        Entity entity,
-        Point destination,
-        Direction facing,
-        bool allowPush)
-    {
-        if (!_tileInteractionSystem.CanEnter(entity, destination))
-            return false;
-
-        foreach (Entity other in _entityManager.GetEntitiesAt(destination))
-        {
-            if (other.Id == entity.Id || !other.Has<Blocking>())
-                continue;
-
-            if (!allowPush || !other.Has<Pushable>())
-                return false;
-
-            if (!_pushSystem.TryPush(other, facing))
-                return false;
-
-            // The pushed entity may itself slide on ice.
-            ResolveTileInteraction(other, facing);
-        }
-
-        _entityManager.UpdateCoord(entity, destination);
-        return true;
-    }
-
     private void ResolveTileInteraction(Entity entity, Direction facing)
     {
+        if (entity.Has<Dead>())
+            return;
+
         Transform transform = entity.Get<Transform>();
 
         TileInteractionResult interaction =
@@ -85,60 +73,12 @@ public class MovementSystem
         switch (interaction)
         {
             case TileInteractionResult.Death:
-                KillPlayer(entity);
+                _healthSystem.Kill(entity);
                 break;
 
             case TileInteractionResult.Slide:
-                Slide(entity, facing);
+                _slidingSystem.Slide(entity, facing);
                 break;
         }
-    }
-
-    private void Slide(Entity entity, Direction facing)
-    {
-        while (true)
-        {
-            if (entity.EntityType == EntityType.Player && IsDead(entity))
-                return;
-
-            Transform transform = entity.Get<Transform>();
-            Point destination = transform.Coord + facing.ToVector();
-
-            // Sliding stops before an impassable tile or blocking entity.
-            if (!TryMoveStep(entity, destination, facing, false))
-                return;
-
-            TileInteractionResult interaction =
-                _tileInteractionSystem.GetInteraction(entity, destination);
-
-            if (interaction == TileInteractionResult.Death)
-            {
-                KillPlayer(entity);
-                return;
-            }
-
-            if (interaction != TileInteractionResult.Slide)
-                return;
-        }
-    }
-
-    private void KillPlayer(Entity entity)
-    {
-        if (entity.EntityType != EntityType.Player || IsDead(entity))
-            return;
-
-        Health health = entity.Get<Health>();
-
-        if (health != null)
-            health.Current = 0;
-
-        entity.Add(new Dead());
-
-        PlayerDied?.Invoke();
-    }
-
-    private bool IsDead(Entity entity)
-    {
-        return entity.Has<Dead>();
     }
 }
