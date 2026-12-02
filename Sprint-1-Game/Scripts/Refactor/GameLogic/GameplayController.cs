@@ -1,4 +1,5 @@
 
+using System;
 using Microsoft.Xna.Framework;
 using Scripts.Game;
 
@@ -10,7 +11,7 @@ public class GameplayController
     private SnapSystem SnapSystem;
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
-
+    public event Action PlayerDied;
     public GameplayController(Level level, CommandHistory commandHistory)
     {
         CommandHistory = commandHistory;
@@ -22,11 +23,15 @@ public class GameplayController
         Level = level;
 
         MovementSystem = new MovementSystem(Level);
+        MovementSystem.PlayerDied += OnPlayerDied;
         InventorySystem = new InventorySystem(Level);
         SnapSystem = new SnapSystem(Level);
         EnemyTurnSystem = new EnemyTurnSystem(Level);
     }
-
+    private void OnPlayerDied()
+    {
+        PlayerDied?.Invoke();
+    }
     public bool Execute(ICommand command, bool wasSnap = false)
     {
         if (!CommandHistory.ExecuteCommand(command, Level))

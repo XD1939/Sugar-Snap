@@ -8,7 +8,7 @@ public static class EntityConfigs
         entity.Add(new Blocking());
         entity.Add(new Health(100));
         entity.Add(new Snapable());
-        entity.Add(new Destructible());
+        //entity.Add(new Destructible());
         entity.Add(new Inventory());
     }
 
@@ -48,7 +48,6 @@ public static class EntityConfigs
         entity.Add(new Blocking());
         entity.Add(new Health(100));
         entity.Add(new Pushable());
-
         entity.Add(new Destructible());
     }
 

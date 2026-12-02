@@ -1,8 +1,16 @@
 public enum TileVisual
 {
     Default,
+    Dirt,
+    Grass,
+    Brick,
+    MossyBrick,
+    Pit,
+    Lava,
+    Water,
+    Ice,
     WaterFilledRock,
-    LavaFilledRock,
     WaterFilledPumpkin,
+    LavaFilledRock,
     LavaFilledPumpkin
 }

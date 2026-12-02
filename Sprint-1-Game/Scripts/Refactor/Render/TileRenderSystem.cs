@@ -8,7 +8,7 @@ public class TileRenderSystem
     private readonly TileGrid TileGrid;
     private readonly SpriteFactory SpriteFactory;
 
-    private readonly Dictionary<TileVisual, Sprite> Sprites = new();
+    private readonly Dictionary<TileVisual, Sprite> SpriteCache = new();
 
     private readonly int TileWidth;
     private readonly int TileHeight;
@@ -31,16 +31,23 @@ public class TileRenderSystem
             {
                 TileGridCell cell = TileGrid.GetCell(new Point(x, y));
 
-                if (!Sprites.TryGetValue(cell.TileVisual, out Sprite sprite))
-                {
-                    sprite = SpriteFactory.CreateSprite(cell.TileVisual.ToSpriteKey());
-                    Sprites.Add(cell.TileVisual, sprite);
-                }
+                Sprite sprite = GetSprite(cell.TileVisual);
 
                 Vector2 position = Offset + new Vector2(x * TileWidth, y * TileHeight);
 
                 sprite.Draw(spriteBatch, position);
             }
         }
+    }
+
+    private Sprite GetSprite(TileVisual tileVisual)
+    {
+        if (!SpriteCache.TryGetValue(tileVisual, out Sprite sprite))
+        {
+            sprite = SpriteFactory.CreateSprite(tileVisual.ToSpriteKey());
+            SpriteCache.Add(tileVisual, sprite);
+        }
+
+        return sprite;
     }
 }

@@ -14,6 +14,7 @@ namespace Refactor.Scenes;
 public class GameScene : Scene
 {
     private Level Level;
+    private GameState _gameState = GameState.Playing;
     private GameplayController GameplayController;
     private RenderController RenderController;
     private CommandHistory CommandHistory = new();
@@ -110,7 +111,7 @@ public class GameScene : Scene
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();
-            RenderController.SetLevel(Level);
+            //RenderController.SetLevel(Level);
             return true;
         }
         return false;

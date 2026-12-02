@@ -9,4 +9,6 @@ public enum TileType
     Lava,
     Water,
     Ice,
+    WaterFilled,
+    LavaFilled
 }

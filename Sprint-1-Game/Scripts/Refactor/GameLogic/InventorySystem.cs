@@ -7,7 +7,7 @@ public class InventorySystem
 {
     private readonly TileGrid TileGrid;
     private readonly EntityManager EntityManager;
-
+    private readonly TileInteractionSystem _tileInteractionSystem;
     public InventorySystem(Level level)
     {
         TileGrid = level.TileGrid;
@@ -59,7 +59,8 @@ public class InventorySystem
         Point dropCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
 
         if (!TileGrid.IsValidCoord(dropCoord)) return false;
-
+        if (!_tileInteractionSystem.CanEnter(item, dropCoord))
+            return false;
         inventory.EmptySlot(inventoryIdx);
 
         itemTransform.Facing = playerTransform.Facing;
