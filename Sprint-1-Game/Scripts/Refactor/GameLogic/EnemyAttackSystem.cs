@@ -5,9 +5,9 @@ public class EnemyAttackSystem
 {
     private readonly DamageSystem DamageSystem;
 
-    public EnemyAttackSystem(EntityManager entityManager)
+    public EnemyAttackSystem(EntityManager entityManager, HealthSystem healthSystem)
     {
-        DamageSystem = new DamageSystem(entityManager);
+        DamageSystem = new DamageSystem(healthSystem);
     }
 
     public bool TryAttack(Entity enemy, Entity player)

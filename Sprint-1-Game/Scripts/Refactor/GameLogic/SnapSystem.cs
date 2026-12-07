@@ -15,16 +15,16 @@ public class SnapSystem
     private readonly BeamSystem BeamSystem;
     private readonly BugRotationSystem BugRotationSystem;
 
-    public SnapSystem(Level level)
+    public SnapSystem(Level level, HealthSystem healthSystem)
     {
         TileGrid = level.TileGrid;
         EntityManager = level.EntityManager;
 
         EntityFactory entityFactory = new(EntityManager);
 
-        BombSystem = new BombSystem(TileGrid, EntityManager);
+        BombSystem = new BombSystem(TileGrid, EntityManager, healthSystem);
 
-        BeamSystem = new BeamSystem(TileGrid, EntityManager);
+        BeamSystem = new BeamSystem(TileGrid, EntityManager, healthSystem);
 
         WarlockSystem = new WarlockSystem(EntityManager);
 
@@ -32,7 +32,7 @@ public class SnapSystem
 
         PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory, EntityManager);
 
-        BeamSystem = new BeamSystem(TileGrid, EntityManager);
+        BeamSystem = new BeamSystem(TileGrid, EntityManager, healthSystem);
         BugRotationSystem = new BugRotationSystem(EntityManager);
     }
 

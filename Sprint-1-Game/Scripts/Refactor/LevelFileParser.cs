@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -29,28 +30,9 @@ public class LevelFileParser
         int height = int.Parse(header[HeightIdx]);
         bool fogOfWar = header[FogOfWarIdx] == "Dark";
 
-        TileGrid tileGrid = new(width, height);
-        List<EntityData> entities = new();
+        TileGrid tileGrid = ParseTiles(rows, width, height);
+        List<EntityData> entities = ParseEntities(rows, width, height);
 
-        int entityStartRow = TileStartRow + height + SeparatorRowCount;
-
-        for (int y = 0; y < height; y++)
-        {
-            string[] tileTokens = rows[TileStartRow + y];
-            string[] entityTokens = rows[entityStartRow + y];
-
-            for (int x = 0; x < width; x++)
-            {
-                Point coord = new(x, y);
-
-                ParseTile(tileTokens[x], coord, tileGrid);
-
-                if (TryParseEntity(entityTokens[x], coord, out EntityData entityData))
-                {
-                    entities.Add(entityData);
-                }
-            }
-        }
         return new LevelData(name, fogOfWar, tileGrid, entities);
     }
 
@@ -63,11 +45,52 @@ public class LevelFileParser
         {
             rows[i] = lines[i].Split(
                 Delimiter,
-                StringSplitOptions.TrimEntries
-            );
+                StringSplitOptions.TrimEntries);
         }
 
         return rows;
+    }
+
+    private TileGrid ParseTiles(string[][] rows, int width, int height)
+    {
+        TileGrid tileGrid = new(width, height);
+
+        for (int y = 0; y < height; y++)
+        {
+            string[] tileTokens = rows[TileStartRow + y];
+
+            for (int x = 0; x < width; x++)
+            {
+                Point coord = new(x, y);
+                ParseTile(tileTokens[x], coord, tileGrid);
+            }
+        }
+
+        return tileGrid;
+    }
+
+    private List<EntityData> ParseEntities(string[][] rows, int width, int height)
+    {
+        List<EntityData> entities = new();
+
+        int entityStartRow = TileStartRow + height + SeparatorRowCount;
+
+        for (int y = 0; y < height; y++)
+        {
+            string[] entityTokens = rows[entityStartRow + y];
+
+            for (int x = 0; x < width; x++)
+            {
+                Point coord = new(x, y);
+
+                if (TryParseEntity(entityTokens[x], coord, out EntityData entityData))
+                {
+                    entities.Add(entityData);
+                }
+            }
+        }
+
+        return entities;
     }
 
     private void ParseTile(string token, Point coord, TileGrid tileGrid)
@@ -89,7 +112,10 @@ public class LevelFileParser
         cell.TileVisual = tileVisual;
     }
 
-    private bool TryParseEntity(string token, Point coord, out EntityData entityData)
+    private bool TryParseEntity(
+        string token,
+        Point coord,
+        out EntityData entityData)
     {
         entityData = null;
 
@@ -105,7 +131,6 @@ public class LevelFileParser
         Direction direction = Direction.South;
 
         if (parts.Length > 1)
-
         {
             direction = DirectionExtensions.FromCsvToken(parts[1]);
         }
@@ -114,30 +139,4 @@ public class LevelFileParser
 
         return true;
     }
-
-
-    // private void ValidateRows(string[][] rows, int width, int height)
-    // {
-    //     int requiredRows = TileStartRow + height
-    //         + SeparatorRowCount + height;
-
-    //     if (rows.Length < requiredRows)
-    //         throw new FormatException("Level file does not contain enough rows.");
-
-    //     if (width <= 0 || height <= 0)
-    //         throw new FormatException("Invalid level dimensions.");
-
-    //     for (int y = 0; y < height; y++)
-    //     {
-    //         int tileRow = TileStartRow + y;
-    //         int entityRow = TileStartRow + height
-    //             + SeparatorRowCount + y;
-
-    //         if (rows[tileRow].Length < width)
-    //             throw new FormatException($"Terrain row {tileRow} is too short.");
-
-    //         if (rows[entityRow].Length < width)
-    //             throw new FormatException($"Entity row {entityRow} is too short.");
-    //     }
-    // }
 }

@@ -44,7 +44,15 @@ public class GameScene : Scene
     }
     public override void LoadContent()
     {
-        LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
+                LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
+
+        TextureAtlas atlas = TextureAtlas.FromFile(Content,"Images/image-def.xml");
+        RenderController = new RenderController(
+            Level,
+            atlas,
+            64,
+            64,
+            Vector2.One);
         // Create the texture atlas from the XML configuration file.
         //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
         Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
@@ -53,7 +61,7 @@ public class GameScene : Scene
     public override void Update(GameTime gameTime)
     {
         bool inputReceived = CheckKeyboardInput();
-
+RenderController.Update(gameTime);
         //RenderController.Update(gameTime);
 
         if (inputReceived)
@@ -121,7 +129,7 @@ public class GameScene : Scene
         Core.GraphicsDevice.Clear(Color.CornflowerBlue);
         //RenderController.Draw(Core.SpriteBatch);
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
-
+RenderController.Draw(Core.SpriteBatch);
 
         Core.SpriteBatch.End();
     }

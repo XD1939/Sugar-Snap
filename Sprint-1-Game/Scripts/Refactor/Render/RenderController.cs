@@ -8,55 +8,107 @@ public class RenderController
 {
     private readonly SpriteFactory SpriteFactory;
 
-    private readonly int TileWidth;
-    private readonly int TileHeight;
-    private readonly Vector2 Offset;
-    private readonly float MovementDuration;
+    private TileRenderSystem TileSystem;
+    private EntityRenderSystem EntitySystem;
 
-    private TileRenderSystem TileRenderSystem;
-    private EntityRenderSystem EntityRenderSystem;
-    private EffectManager EffectManager;
-    public event Action<int, AnimationState> AnimationFinished;
-    public bool IsMoving => EntityRenderSystem.IsMoving;
-    public RenderController(Level level, TextureAtlas atlas, int tileWidth, int tileHeight, Vector2 offset, float movementDuration = 0.15f)
+    public bool IsMoving
     {
-        SpriteFactory = new SpriteFactory(atlas);
-        TileWidth = tileWidth;
-        TileHeight = tileHeight;
-        Offset = offset;
-        MovementDuration = movementDuration;
-
-        SetLevel(level);
+        get
+        {
+            return EntitySystem.IsMoving;
+        }
     }
 
-    public void SetLevel(Level level)
+    public event Action<int, AnimationState> AnimationFinished;
+
+    public RenderController(
+        Level level,
+        TextureAtlas atlas,
+        int tileWidth,
+        int tileHeight,
+        Vector2 offset,
+        float movementDuration = 0.15f)
     {
-        TileRenderSystem = new TileRenderSystem(level.TileGrid, SpriteFactory, TileWidth, TileHeight, Offset);
-        EntityRenderSystem = new EntityRenderSystem(level.EntityManager, SpriteFactory, TileWidth, TileHeight, Offset, MovementDuration);
-        EntityRenderSystem.AnimationFinished += ForwardAnimationFinished;
-        EffectManager = new EffectManager(SpriteFactory, TileWidth, TileHeight, Offset);
+        SpriteFactory = new SpriteFactory(atlas);
+if (level == null)
+    throw new Exception("Level is null.");
+
+if (level.TileGrid == null)
+    throw new Exception("Level.TileGrid is null.");
+
+if (level.EntityManager == null)
+    throw new Exception("Level.EntityManager is null.");
+    if (atlas == null)
+    throw new Exception("TextureAtlas is null.");
+        SetLevel(
+            level,
+            tileWidth,
+            tileHeight,
+            offset,
+            movementDuration);
+    }
+
+    public void SetLevel(
+        Level level,
+        int tileWidth,
+        int tileHeight,
+        Vector2 offset,
+        float movementDuration = 0.15f)
+    {
+        if (EntitySystem != null)
+        {
+            EntitySystem.AnimationFinished -= OnAnimationFinished;
+            EntitySystem.Clear();
+        }
+
+        if (TileSystem != null)
+        {
+            TileSystem.Clear();
+        }
+
+        TileSystem = new TileRenderSystem(
+            level.TileGrid,
+            SpriteFactory,
+            tileWidth,
+            tileHeight,
+            offset);
+
+        EntitySystem = new EntityRenderSystem(
+            level.EntityManager,
+            SpriteFactory,
+            tileWidth,
+            tileHeight,
+            offset,
+            movementDuration);
+
+        EntitySystem.AnimationFinished += OnAnimationFinished;
     }
 
     public void Update(GameTime gameTime)
     {
-        EntityRenderSystem.Update(gameTime);
-        EffectManager.Update(gameTime);
+        TileSystem.Update(gameTime);
+        EntitySystem.Update(gameTime);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        TileRenderSystem.Draw(spriteBatch);
-        EntityRenderSystem.Draw(spriteBatch);
-        EntityRenderSystem.Draw(spriteBatch);
+        TileSystem.Draw(spriteBatch);
+        EntitySystem.Draw(spriteBatch);
+    }
+
+    public void SynchronizePositions()
+    {
+        EntitySystem.SynchronizePositions();
     }
 
     public void Clear()
     {
-        EntityRenderSystem.Clear();
+        TileSystem.Clear();
+        EntitySystem.Clear();
     }
 
-    private void ForwardAnimationFinished(int entityId, AnimationState animationState)
+    private void OnAnimationFinished(int entityId, AnimationState state)
     {
-        AnimationFinished?.Invoke(entityId, animationState);
+        AnimationFinished?.Invoke(entityId, state);
     }
 }

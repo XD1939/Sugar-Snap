@@ -9,18 +9,32 @@ public class TileRenderSystem
     private readonly SpriteFactory SpriteFactory;
 
     private readonly Dictionary<TileVisual, Sprite> SpriteCache = new();
+    private readonly Dictionary<TileVisual, AnimatedSprite> AnimatedSpriteCache = new();
 
     private readonly int TileWidth;
     private readonly int TileHeight;
     private readonly Vector2 Offset;
 
-    public TileRenderSystem(TileGrid tileGrid, SpriteFactory spriteFactory, int tileWidth, int tileHeight, Vector2 offset)
+    public TileRenderSystem(
+        TileGrid tileGrid,
+        SpriteFactory spriteFactory,
+        int tileWidth,
+        int tileHeight,
+        Vector2 offset)
     {
         TileGrid = tileGrid;
         SpriteFactory = spriteFactory;
         TileWidth = tileWidth;
         TileHeight = tileHeight;
         Offset = offset;
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        foreach (AnimatedSprite sprite in AnimatedSpriteCache.Values)
+        {
+            sprite.Update(gameTime);
+        }
     }
 
     public void Draw(SpriteBatch spriteBatch)
@@ -33,21 +47,45 @@ public class TileRenderSystem
 
                 Sprite sprite = GetSprite(cell.TileVisual);
 
-                Vector2 position = Offset + new Vector2(x * TileWidth, y * TileHeight);
+                Vector2 position = Offset + new Vector2(
+                    x * TileWidth,
+                    y * TileHeight);
 
                 sprite.Draw(spriteBatch, position);
             }
         }
     }
 
-    private Sprite GetSprite(TileVisual tileVisual)
+    private Sprite GetSprite(TileVisual visual)
     {
-        if (!SpriteCache.TryGetValue(tileVisual, out Sprite sprite))
+        if (SpriteCache.TryGetValue(visual, out Sprite sprite))
         {
-            sprite = SpriteFactory.CreateSprite(tileVisual.ToSpriteKey());
-            SpriteCache.Add(tileVisual, sprite);
+            return sprite;
         }
 
+        string animationKey = visual.ToAnimationKey();
+
+        if (animationKey != null)
+        {
+            AnimatedSprite animatedSprite =
+                SpriteFactory.CreateAnimatedSprite(animationKey);
+
+            AnimatedSpriteCache.Add(visual, animatedSprite);
+            SpriteCache.Add(visual, animatedSprite);
+
+            return animatedSprite;
+        }
+
+        sprite = SpriteFactory.CreateSprite(visual.ToSpriteKey());
+
+        SpriteCache.Add(visual, sprite);
+
         return sprite;
+    }
+
+    public void Clear()
+    {
+        SpriteCache.Clear();
+        AnimatedSpriteCache.Clear();
     }
 }

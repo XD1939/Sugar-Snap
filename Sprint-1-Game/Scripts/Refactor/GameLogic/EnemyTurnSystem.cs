@@ -7,12 +7,12 @@ public class EnemyTurnSystem
     private readonly EnemyAttackSystem AttackSystem;
     private readonly EnemyMovementSystem MovementSystem;
 
-    public EnemyTurnSystem(Level level)
+    public EnemyTurnSystem(Level level, HealthSystem healthSystem)
     {
         EntityManager = level.EntityManager;
 
-        AttackSystem = new EnemyAttackSystem(EntityManager);
-        MovementSystem = new EnemyMovementSystem(level);
+        AttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
+        MovementSystem = new EnemyMovementSystem(level, healthSystem);
     }
 
     public void TakeTurn(Entity player, bool wasSnap)

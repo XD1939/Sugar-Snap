@@ -30,10 +30,15 @@ public class TextureAtlas
         TextureRegion region = new TextureRegion(Texture, x, y, width, height);
         Regions.Add(name, region);
     }
-    public TextureRegion GetRegion(string name)
+public TextureRegion GetRegion(string name)
+{
+    if (!Regions.ContainsKey(name))
     {
-        return Regions[name];
+        throw new Exception($"Region '{name}' not found in atlas.");
     }
+
+    return Regions[name];
+}
     public bool RemoveRegion(string name)
     {
         return Regions.Remove(name);

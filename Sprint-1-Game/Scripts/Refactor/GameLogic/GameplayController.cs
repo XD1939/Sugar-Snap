@@ -32,8 +32,8 @@ public class GameplayController
         _damageSystem = new DamageSystem(_healthSystem);
         MovementSystem = new MovementSystem(Level, _healthSystem);
         InventorySystem = new InventorySystem(Level);
-        SnapSystem = new SnapSystem(Level);
-        EnemyTurnSystem = new EnemyTurnSystem(Level);
+        SnapSystem = new SnapSystem(Level, _healthSystem);
+        EnemyTurnSystem = new EnemyTurnSystem(Level, _healthSystem);
     }
     private void OnEntityDied(Entity entity)
     {

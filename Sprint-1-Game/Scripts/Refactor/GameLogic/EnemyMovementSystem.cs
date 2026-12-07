@@ -14,9 +14,9 @@ public class EnemyMovementSystem
         Direction.West
     };
 
-    public EnemyMovementSystem(Level level)
+    public EnemyMovementSystem(Level level, HealthSystem healthSystem)
     {
-        MovementSystem = new MovementSystem(level);
+        MovementSystem = new MovementSystem(level, healthSystem);
     }
 
     public bool TryMoveRandom(Entity enemy)

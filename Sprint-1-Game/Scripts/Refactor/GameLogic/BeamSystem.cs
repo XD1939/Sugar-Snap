@@ -10,11 +10,11 @@ public class BeamSystem
 
     public IReadOnlyList<Point> LastBeamPath { get; private set; } = new List<Point>();
 
-    public BeamSystem(TileGrid tileGrid, EntityManager entityManager)
+    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthSystem healthSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;
-        DamageSystem = new DamageSystem(entityManager);
+        DamageSystem = new DamageSystem(healthSystem);
     }
 
     public bool TryShoot(Entity shooter)

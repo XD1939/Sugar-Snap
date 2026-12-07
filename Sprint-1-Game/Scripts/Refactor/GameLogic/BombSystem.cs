@@ -8,11 +8,11 @@ public class BombSystem
     private readonly EntityManager EntityManager;
     private readonly DamageSystem DamageSystem;
 
-    public BombSystem(TileGrid tileGrid, EntityManager entityManager)
+    public BombSystem(TileGrid tileGrid, EntityManager entityManager, HealthSystem healthSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;
-        DamageSystem = new DamageSystem(entityManager);
+        DamageSystem = new DamageSystem(healthSystem);
     }
 
     public bool TryExplode(Entity bomb)
