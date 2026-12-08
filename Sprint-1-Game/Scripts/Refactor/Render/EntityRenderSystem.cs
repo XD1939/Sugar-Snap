@@ -60,7 +60,6 @@ public class EntityRenderSystem
             if (!entity.Has<Drawable>() && !entity.Has<AnimatedDrawable>())
                 continue;
 
-            SpriteSystem.Draw(entity, spriteBatch);
         }
     }
 

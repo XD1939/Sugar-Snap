@@ -1,4 +1,6 @@
 
+using TexturePackerMonoGameDefinitions;
+
 public static class EntityConfigs
 {
     public static void ConfigurePlayer(Entity entity)
@@ -10,6 +12,9 @@ public static class EntityConfigs
         entity.Add(new Snapable());
         //entity.Add(new Destructible());
         entity.Add(new Inventory());
+        entity.Add(new Drawable(RegionName.Player_playerSouth));
+        //entity.Add(new AnimatedDrawable(RegionName.Player_PlayerMoveEast_player_32));
+
     }
 
     public static void ConfigureEnemy(Entity entity)
@@ -23,11 +28,13 @@ public static class EntityConfigs
     }
 
 
-    public static void ConfigureWall(Entity entity)
-    {
-        entity.Add(new Rotatable());
-        entity.Add(new Blocking());
-    }
+public static void ConfigureWall(Entity entity)
+{
+    entity.Add(new Rotatable());
+    entity.Add(new Blocking());
+
+    entity.Add(new Drawable(RegionName.Wall_wallCenter));
+}
 
 
     public static void ConfigureDoor(Entity entity)
@@ -57,15 +64,16 @@ public static class EntityConfigs
         entity.Add(new Movable());
         entity.Add(new Rotatable());
     }
-    public static void ConfigureBomb(Entity entity)
-    {
-        entity.Add(new Movable());
-        entity.Add(new Blocking());
-        entity.Add(new Attack(100));
-        entity.Add(new Explosive());
-        entity.Add(new Pickable());
+public static void ConfigureBomb(Entity entity)
+{
+    entity.Add(new Movable());
+    entity.Add(new Blocking());
+    entity.Add(new Attack(100));
+    entity.Add(new Explosive());
+    entity.Add(new Pickable());
 
-    }
+    //entity.Add(new Drawable(RegionName.Bom));
+}
 
     public static void ConfigureWarlock(Entity entity)
     {

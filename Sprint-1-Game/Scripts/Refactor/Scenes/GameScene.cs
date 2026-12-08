@@ -45,7 +45,8 @@ public class GameScene : Scene
     public override void LoadContent()
     {
                 LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
-
+System.Diagnostics.Debug.WriteLine(
+    $"Entities in EntityManager: {Level.EntityManager.Entities.Count}");
         TextureAtlas atlas = TextureAtlas.FromFile(Content,"Images/image-def.xml");
         RenderController = new RenderController(
             Level,

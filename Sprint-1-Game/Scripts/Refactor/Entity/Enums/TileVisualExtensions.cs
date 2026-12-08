@@ -1,3 +1,4 @@
+
 using System;
 using TexturePackerMonoGameDefinitions;
 
@@ -9,40 +10,28 @@ public static class TileVisualExtensions
         {
             case "Default":
                 return TileVisual.Default;
-
             case "Dirt":
                 return TileVisual.Dirt;
-
             case "Grass":
                 return TileVisual.Grass;
-
             case "Brick":
                 return TileVisual.Brick;
-
             case "MossyBrick":
                 return TileVisual.MossyBrick;
-
             case "Pit":
                 return TileVisual.Pit;
-
             case "Lava":
                 return TileVisual.Lava;
-
             case "Water":
                 return TileVisual.Water;
-
             case "Ice":
                 return TileVisual.Ice;
-
             case "WaterFilledRock":
                 return TileVisual.WaterFilledRock;
-
             case "WaterFilledPumpkin":
                 return TileVisual.WaterFilledPumpkin;
-
             case "LavaFilledRock":
                 return TileVisual.LavaFilledRock;
-
             case "LavaFilledPumpkin":
                 return TileVisual.LavaFilledPumpkin;
 
@@ -72,14 +61,8 @@ public static class TileVisualExtensions
             case TileVisual.Ice:
                 return RegionName.Tile_ice;
 
-            case TileVisual.LavaFilledRock:
-            case TileVisual.LavaFilledPumpkin:
-                throw new NotSupportedException(
-                    $"No atlas region is assigned to {visual}.");
-
             default:
-                throw new NotSupportedException(
-                    $"{visual} uses an animation, not a static sprite.");
+                return null;
         }
     }
 

@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework;
 public class EntityManager
 {
     private int Next = 0;
-    private readonly Dictionary<int, Entity> Entities = new();
+    public readonly Dictionary<int, Entity> Entities = new();
     private readonly Dictionary<Point, HashSet<int>> SpatialIndex = new();
     public string ToString(int width, int height)
     {

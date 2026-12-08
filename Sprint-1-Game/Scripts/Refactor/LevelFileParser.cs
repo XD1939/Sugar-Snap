@@ -86,7 +86,9 @@ public class LevelFileParser
                 if (TryParseEntity(entityTokens[x], coord, out EntityData entityData))
                 {
                     entities.Add(entityData);
+
                 }
+
             }
         }
 
