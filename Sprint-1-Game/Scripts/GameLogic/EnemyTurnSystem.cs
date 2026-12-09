@@ -1,3 +1,4 @@
+
 using System.Linq;
 using Scripts.Game;
 
@@ -12,8 +13,9 @@ public class EnemyTurnSystem
     {
         EntityManager = level.EntityManager;
 
-        EnemyAttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
+        EnemyAttackSystem = new EnemyAttackSystem(healthSystem);
         EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
+
         BeamSystem = new BeamSystem(
             level.TileGrid,
             EntityManager,
@@ -24,6 +26,8 @@ public class EnemyTurnSystem
     {
         if (player.Has<Dead>())
             return;
+
+        // Red lizards have their own beam attack.
         Entity[] redLizards = EntityManager.GetAllEntities()
             .Where(entity => entity.EntityType == EntityType.RedLizard)
             .ToArray();
@@ -33,9 +37,13 @@ public class EnemyTurnSystem
             if (EntityManager.GetEntity(lizard.Id) != null)
                 BeamSystem.TryShootRedLizard(lizard);
         }
-        Entity[] enemies = EntityManager
-            .GetAllEntities()
-            .Where(entity => entity.Has<EnemyMoveAI>())
+
+        // Select enemies that can attack.
+        Entity[] enemies = EntityManager.GetAllEntities()
+            .Where(entity =>
+                entity.Has<Attack>() &&
+                entity.EntityType != EntityType.RedLizard &&
+                entity.EntityType != EntityType.BlueLizard)
             .ToArray();
 
         foreach (Entity enemy in enemies)
@@ -43,8 +51,12 @@ public class EnemyTurnSystem
             if (EntityManager.GetEntity(enemy.Id) == null)
                 continue;
 
-            // Attack if the player is within range.
+            // Attack first.
             if (EnemyAttackSystem.TryAttack(enemy, player))
+                continue;
+
+            // Enemies without movement AI can still attack.
+            if (!enemy.Has<EnemyMoveAI>())
                 continue;
 
             EnemyMoveAI ai = enemy.Get<EnemyMoveAI>();

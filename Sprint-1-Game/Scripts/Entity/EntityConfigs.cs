@@ -41,6 +41,8 @@ public static class EntityConfigs
         entity.Add(new Destructible());
         entity.Add(new Hostile());
         entity.Add(new SwapOnSnap());
+        entity.Add(new Hostile());
+
     }
 
     public static void ConfigureRock(Entity entity)
@@ -108,6 +110,8 @@ public static class EntityConfigs
         entity.Add(new Destructible());
         entity.Add(new Pushable());
         entity.Add(new BeamShooter());
+        entity.Add(new Hostile());
+
     }
     public static void ConfigureRedLizard(Entity entity)
     {
@@ -118,6 +122,7 @@ public static class EntityConfigs
         entity.Add(new Destructible());
         entity.Add(new Pushable());
         entity.Add(new BeamShooter());
+        entity.Add(new Hostile());
     }
     public static void ConfigureBat(Entity entity)
     {
@@ -127,6 +132,7 @@ public static class EntityConfigs
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
         entity.Add(new EnemyMoveAI(EnemyMovementBehavior.ChaseTarget));
+        entity.Add(new Hostile());
     }
 
     public static void ConfigureFrog(Entity entity)
@@ -138,6 +144,7 @@ public static class EntityConfigs
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
         entity.Add(new EnemyMoveAI(EnemyMovementBehavior.RandomAfterSnap));
+        entity.Add(new Hostile());
     }
 
     public static void ConfigureZombie(Entity entity)
@@ -149,6 +156,7 @@ public static class EntityConfigs
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
         entity.Add(new EnemyMoveAI(EnemyMovementBehavior.Random));
+        entity.Add(new Hostile());
     }
 
     public static void ConfigureSkeleton(Entity entity)
@@ -157,5 +165,6 @@ public static class EntityConfigs
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
+        entity.Add(new Hostile());
     }
 }

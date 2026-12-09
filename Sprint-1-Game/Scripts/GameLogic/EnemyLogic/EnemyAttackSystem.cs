@@ -5,7 +5,7 @@ public class EnemyAttackSystem
 {
     private readonly HealthDamageSystem HealthDamageSystem;
 
-    public EnemyAttackSystem(EntityManager entityManager, HealthDamageSystem healthDamageSystem)
+    public EnemyAttackSystem(HealthDamageSystem healthDamageSystem)
     {
         HealthDamageSystem = healthDamageSystem;
     }
