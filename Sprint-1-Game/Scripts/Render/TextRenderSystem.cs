@@ -172,7 +172,7 @@ public class TextRenderSystem
         if (entity.EntityType == EntityType.Frog)
             return Color.Azure;
         if (entity.EntityType == EntityType.Zombie)
-            return Color.Olive;
+            return Color.DarkGreen;
         if (entity.EntityType == EntityType.Wall)
             return Color.DarkRed;
         if (entity.EntityType == EntityType.Bomb)
