@@ -67,7 +67,7 @@ public class SnapSystem
                 BugRotationSystem.TryRotate(bug);
         }
 
-        Entity[] vineSeeds = EntityManager.GetAllEntities()
+        Entity[] vineSeeds = EntityManager.GetEntitiesInWorld()
             .Where(entity => entity.Has<VineGrowth>())
             .ToArray();
 
@@ -77,7 +77,7 @@ public class SnapSystem
                 VineGrowthSystem.TryGrow(seed);
         }
 
-        Entity[] pumpkinSeeds = EntityManager.GetAllEntities()
+        Entity[] pumpkinSeeds = EntityManager.GetEntitiesInWorld()
             .Where(entity => entity.Has<PumpkinGrowth>())
             .ToArray();
 
@@ -87,7 +87,7 @@ public class SnapSystem
                 PumpkinGrowthSystem.TryGrow(seed);
         }
 
-        Entity[] bombs = EntityManager.GetAllEntities()
+        Entity[] bombs = EntityManager.GetEntitiesInWorld()
             .Where(entity =>
                 entity.Has<Explosive>())
             .ToArray();

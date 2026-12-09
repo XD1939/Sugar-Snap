@@ -58,7 +58,17 @@ public class EntityManager
     {
         return Entities.Values;
     }
-
+    public IEnumerable<Entity> GetEntitiesInWorld()
+    {
+        foreach (HashSet<int> entityIds in SpatialIndex.Values)
+        {
+            foreach (int id in entityIds)
+            {
+                if (Entities.TryGetValue(id, out Entity entity))
+                    yield return entity;
+            }
+        }
+    }
     public IEnumerable<Entity> GetEntitiesAt(Point position)
     {
         if (!SpatialIndex.TryGetValue(position, out var entityIds))
