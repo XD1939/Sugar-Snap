@@ -25,11 +25,15 @@ public class EnemyTurnSystem
         foreach (Entity enemy in enemies)
         {
             if (EntityManager.GetEntity(enemy.Id) == null)
+            {    
                 continue;
+            }
 
             // Attack if the player is within range.
             if (EnemyAttackSystem.TryAttack(enemy, player))
+            {    
                 continue;
+            }
 
             EnemyMoveAI ai = enemy.Get<EnemyMoveAI>();
 

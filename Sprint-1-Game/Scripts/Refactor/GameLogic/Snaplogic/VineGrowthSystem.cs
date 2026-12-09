@@ -18,49 +18,53 @@ public class VineGrowthSystem
     }
 
     public bool TryGrow(Entity seed)
+{
+    Transform transform = seed.Get<Transform>();
+
+    Point coord = transform.Coord;
+    Point offset = transform.Facing.ToVector();
+
+    EntityManager.RemoveEntity(seed.Id);
+
+    // Create vine at the seed's original position.
+    CreateVine(coord, transform.Facing);
+
+    Point nextCoord = coord + offset;
+    bool grew = false;
+
+    while (TileGrid.IsValidCoord(nextCoord))
     {
-        Transform transform = seed.Get<Transform>();
+        bool blocked = false;
 
-        Point coord = transform.Coord;
-        Point offset = transform.Facing.ToVector();
-
-        Point nextCoord = coord + offset;
-
-        bool grew = false;
-
-        while (TileGrid.IsValidCoord(nextCoord))
+        foreach (Entity entity in EntityManager.GetEntitiesAt(nextCoord))
         {
-            bool blocked = false;
-
-            foreach (Entity entity in EntityManager.GetEntitiesAt(nextCoord))
+            if (entity.Has<Blocking>())
             {
-                if (entity.Has<Blocking>())
-                {
-                    blocked = true;
-                    break;
-                }
-            }
-
-            if (blocked)
+                blocked = true;
                 break;
-
-            EntityData vineData = new(
-                EntityType.Vine,
-                nextCoord,
-                transform.Facing
-            );
-
-            EntityFactory.CreateEntity(vineData);
-
-            grew = true;
-            nextCoord += offset;
+            }
         }
 
-        if (grew)
-        {
-            EntityManager.RemoveEntity(seed.Id);
-        }
+        if (blocked)
+            break;
 
-        return grew;
+        CreateVine(nextCoord, transform.Facing);
+
+        grew = true;
+        nextCoord += offset;
+    }
+
+    return grew;
+}
+
+    private void CreateVine(Point coord, Direction facing)
+    {
+        EntityData vineData = new(
+            EntityType.Vine,
+            coord,
+            facing
+        );
+
+        EntityFactory.CreateEntity(vineData);
     }
 }

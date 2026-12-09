@@ -40,7 +40,10 @@ public static class EntityConfigs
         entity.Add(new Pushable());
         entity.Add(new Destructible());
     }
-
+    public static void ConfigureVine(Entity entity)
+    {
+        
+    }
 
     public static void ConfigureBugs(Entity entity)
     {

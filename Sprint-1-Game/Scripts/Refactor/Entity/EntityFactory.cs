@@ -89,7 +89,12 @@ public class EntityFactory
             case EntityType.Bugs:
                 EntityConfigs.ConfigureBugs(entity);
                 break;
-
+            case EntityType.Pumpkin:
+                EntityConfigs.ConfigureRock(entity);
+                break;
+            case EntityType.Vine:
+                EntityConfigs.ConfigureVine(entity);
+                break;
             default:
                 throw new ArgumentOutOfRangeException(
                     nameof(entityType),
