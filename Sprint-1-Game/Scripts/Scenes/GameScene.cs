@@ -20,6 +20,8 @@ public class GameScene : Scene
     private RenderController RenderController;
     private CommandHistory CommandHistory = new();
     private Point GridSize = new Point(64,64);
+    private int CurrentLevelIndex = 1;
+    private const int TotalLevels = 11;
     public void LoadLevelFromCsv(string filePath)
     {
         LevelFileParser parser = new();
@@ -39,7 +41,7 @@ public class GameScene : Scene
     {
         UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
 
-        LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
+        LoadLevelFromCsv("Content/levels/Level1.csv");
         TextureAtlas atlas = TextureAtlas.FromFile(Content, "Images/image-def.xml");
         RenderController = new RenderController(
             Level,
@@ -49,6 +51,26 @@ public class GameScene : Scene
             GridSize.Y,
             Vector2.Zero);
 
+    }
+    private void SwitchLevel()
+    {
+        CurrentLevelIndex++;
+
+        if (CurrentLevelIndex > TotalLevels)
+        {
+            CurrentLevelIndex = 1;
+        }
+
+        string filePath = $"Content/levels/Level{CurrentLevelIndex}.csv";
+
+        LoadLevelFromCsv(filePath);
+        CommandHistory.Clear();
+        RenderController.SetLevel(
+            Level,
+            GridSize.X,
+            GridSize.Y,
+            Vector2.Zero
+        );
     }
     public override void Update(GameTime gameTime)
     {
@@ -65,6 +87,11 @@ public class GameScene : Scene
         {
             Core.ChangeScene(new TitleScene());
             return false;
+        }
+        if (keyboard.WasKeyJustPressed(Keys.B))
+        {
+            SwitchLevel();
+            return true;
         }
          if (keyboard.WasKeyJustPressed(Keys.W))
         {

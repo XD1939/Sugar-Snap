@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using Scripts.Game;
 
@@ -28,5 +27,10 @@ public class CommandHistory
     public bool CanUndo()
     {
         return History.Count > 0;
+    }
+
+    public void Clear()
+    {
+        History.Clear();
     }
 }
