@@ -47,6 +47,7 @@ public class VineGrowthSystem
             {
                 cell.TileType = TileType.Dirt;
                 cell.TileVisual = TileVisual.Dirt;
+                CreateVine(nextCoord, facing);
                 break;
             }
 
@@ -55,7 +56,6 @@ public class VineGrowthSystem
 
             nextCoord += offset;
         }
-        CreateVine(nextCoord, facing);
 
         return true;
     }
