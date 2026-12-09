@@ -64,27 +64,44 @@ public class GameScene : Scene
     private bool CheckKeyboardInput()
     {
         KeyboardInfo keyboard = Core.Input.Keyboard;
+        bool shiftHeld = keyboard.IsKeyDown(Keys.LeftShift) || keyboard.IsKeyDown(Keys.RightShift);
         if (keyboard.WasKeyJustPressed(Keys.Escape))
         {
             Core.ChangeScene(new TitleScene());
             return false;
         }
-        if (keyboard.WasKeyJustPressed(Keys.W))
+         if (keyboard.WasKeyJustPressed(Keys.W))
         {
+            if (shiftHeld)
+                return GameplayController.SetFacing(Direction.North);
+
             return GameplayController.Move(Direction.North);
         }
+
         if (keyboard.WasKeyJustPressed(Keys.S))
         {
+            if (shiftHeld)
+                return GameplayController.SetFacing(Direction.South);
+
             return GameplayController.Move(Direction.South);
         }
+
         if (keyboard.WasKeyJustPressed(Keys.A))
         {
+            if (shiftHeld)
+                return GameplayController.SetFacing(Direction.West);
+
             return GameplayController.Move(Direction.West);
         }
+
         if (keyboard.WasKeyJustPressed(Keys.D))
         {
+            if (shiftHeld)
+                return GameplayController.SetFacing(Direction.East);
+
             return GameplayController.Move(Direction.East);
         }
+
         if (keyboard.WasKeyJustPressed(Keys.G))
         {
             return GameplayController.PickUp();

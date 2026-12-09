@@ -53,7 +53,11 @@ public class GameplayController
         MoveCommand command = new(Level.Player, facing, MovementSystem);
         return Execute(command);
     }
-
+    public bool SetFacing(Direction facing)
+    {
+        FacingCommand command = new(Level.Player, facing, PlayerTurnSystem);
+        return CommandHistory.ExecuteCommand(command, Level);
+    }
     public bool PickUp()
     {
 
