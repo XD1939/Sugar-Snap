@@ -11,7 +11,7 @@ public class WarlockSystem
 
     public bool TrySwap(Entity warlock, Entity player)
     {
-        if (player.Has<Dead>()) 
+        if (player.Has<Dead>())
         {
             return false;
         }

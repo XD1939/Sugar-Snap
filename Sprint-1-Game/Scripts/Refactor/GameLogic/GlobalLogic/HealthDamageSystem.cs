@@ -16,7 +16,7 @@ public class HealthDamageSystem
         Attack attack = attacker.Get<Attack>();
 
         if (attack == null)
-        {    
+        {
             return false;
         }
 
@@ -24,7 +24,7 @@ public class HealthDamageSystem
         {
             return false;
         }
-        
+
         Health health = target.Get<Health>();
 
         if (health == null)
@@ -52,10 +52,10 @@ public class HealthDamageSystem
         Health health = entity.Get<Health>();
 
         if (health != null)
-        {    
+        {
             health.Current = 0;
         }
-        
+
         if (entity.Has<Destructible>())
         {
             EntityManager.RemoveEntity(entity.Id);

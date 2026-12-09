@@ -42,7 +42,7 @@ public static class EntityConfigs
     }
     public static void ConfigureVine(Entity entity)
     {
-        
+
     }
 
     public static void ConfigureBugs(Entity entity)

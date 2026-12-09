@@ -8,8 +8,8 @@ public class BombSystem
     private readonly EntityManager EntityManager;
     private readonly HealthDamageSystem HealthDamageSystem;
 
-    public BombSystem(TileGrid tileGrid, 
-    EntityManager entityManager, 
+    public BombSystem(TileGrid tileGrid,
+    EntityManager entityManager,
     HealthDamageSystem healthDamageSystem)
     {
         TileGrid = tileGrid;

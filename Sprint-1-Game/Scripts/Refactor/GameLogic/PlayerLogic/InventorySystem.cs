@@ -58,11 +58,11 @@ public class InventorySystem
         Transform itemTransform = item.Get<Transform>();
 
         Point dropCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
-        if(EntityManager.HasComponentAt<Blocking>(dropCoord)) return false;
+        if (EntityManager.HasComponentAt<Blocking>(dropCoord)) return false;
         if (!TileGrid.IsValidCoord(dropCoord)) return false;
         if (!TileInteractionSystem.CanEnter(item, dropCoord))
             return false;
-        
+
         inventory.EmptySlot(inventoryIdx);
 
         itemTransform.Facing = playerTransform.Facing;

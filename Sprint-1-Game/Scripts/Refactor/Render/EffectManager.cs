@@ -29,31 +29,31 @@ public class EffectManager
 
         Vector2 position = CoordToScreen(coord);
 
-        Effects.Add(new VisualEffect(position,sprite,duration));
+        Effects.Add(new VisualEffect(position, sprite, duration));
     }
 
-    public void AddSpriteEffect(string spriteKey,Point coord,float duration)
+    public void AddSpriteEffect(string spriteKey, Point coord, float duration)
     {
         Sprite sprite = SpriteFactory.CreateSprite(spriteKey);
         sprite.CenterOrigin();
 
         Vector2 position = CoordToScreen(coord);
 
-        Effects.Add(new VisualEffect(position,sprite,duration));
+        Effects.Add(new VisualEffect(position, sprite, duration));
     }
 
     public void Update(GameTime gameTime)
     {
         foreach (VisualEffect effect in Effects)
         {
-            effect.Elapsed +=(float)gameTime.ElapsedGameTime.TotalSeconds;
+            effect.Elapsed += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             if (effect.Sprite is AnimatedSprite animatedSprite)
             {
                 animatedSprite.Update(gameTime);
             }
         }
-        Effects.RemoveAll(effect =>effect.Elapsed >= effect.Duration);
+        Effects.RemoveAll(effect => effect.Elapsed >= effect.Duration);
     }
 
     public void Draw(SpriteBatch spriteBatch)

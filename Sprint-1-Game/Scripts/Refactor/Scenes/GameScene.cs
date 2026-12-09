@@ -39,7 +39,7 @@ public class GameScene : Scene
         UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
 
         LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
-        TextureAtlas atlas = TextureAtlas.FromFile(Content,"Images/image-def.xml");
+        TextureAtlas atlas = TextureAtlas.FromFile(Content, "Images/image-def.xml");
         RenderController = new RenderController(
             Level,
             atlas,
@@ -108,7 +108,7 @@ public class GameScene : Scene
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();
-            RenderController.SetLevel(Level,64,
+            RenderController.SetLevel(Level, 64,
             64,
             Vector2.Zero);
             return true;

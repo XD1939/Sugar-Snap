@@ -29,75 +29,75 @@ public class TextRenderSystem
     }
 
 
-public void Draw(SpriteBatch spriteBatch)
-{
-    foreach (Entity entity in EntityManager.GetAllEntities())
+    public void Draw(SpriteBatch spriteBatch)
     {
-        Transform transform = entity.Get<Transform>();
-        Point coord = transform.Coord;
-
-        List<Entity> entities = EntityManager
-            .GetEntitiesAt(coord)
-            .ToList();
-
-        float totalHeight = 0;
-
-        foreach (Entity currentEntity in entities)
+        foreach (Entity entity in EntityManager.GetAllEntities())
         {
-            string text = GetEntityType(currentEntity);
-            Vector2 textSize = Font.MeasureString(text);
-            Vector2 scale = ScaleText(textSize);
+            Transform transform = entity.Get<Transform>();
+            Point coord = transform.Coord;
 
-            totalHeight += textSize.Y * scale.Y;
-        }
+            List<Entity> entities = EntityManager
+                .GetEntitiesAt(coord)
+                .ToList();
 
-        float currentY = coord.Y * tileHeight + offset.Y
-            + (tileHeight - totalHeight) / 2;
+            float totalHeight = 0;
 
-        foreach (Entity currentEntity in entities)
-        {
-            string text = GetEntityType(currentEntity);
-            Color color = GetEntityColor(currentEntity);
+            foreach (Entity currentEntity in entities)
+            {
+                string text = GetEntityType(currentEntity);
+                Vector2 textSize = Font.MeasureString(text);
+                Vector2 scale = ScaleText(textSize);
 
-            Vector2 textSize = Font.MeasureString(text);
-            Vector2 scale = ScaleText(textSize);
+                totalHeight += textSize.Y * scale.Y;
+            }
 
-            float scaledWidth = textSize.X * scale.X;
-            float scaledHeight = textSize.Y * scale.Y;
+            float currentY = coord.Y * tileHeight + offset.Y
+                + (tileHeight - totalHeight) / 2;
 
-            Vector2 position = new Vector2(
-                coord.X * tileWidth + offset.X
-                    + (tileWidth - scaledWidth) / 2,
-                currentY
-            );
+            foreach (Entity currentEntity in entities)
+            {
+                string text = GetEntityType(currentEntity);
+                Color color = GetEntityColor(currentEntity);
 
-            spriteBatch.DrawString(
-                Font,
-                text,
-                position,
-                color,
-                0f,
-                Vector2.Zero,
-                scale,
-                SpriteEffects.None,
-                1.0f
-            );
+                Vector2 textSize = Font.MeasureString(text);
+                Vector2 scale = ScaleText(textSize);
 
-            currentY += scaledHeight;
+                float scaledWidth = textSize.X * scale.X;
+                float scaledHeight = textSize.Y * scale.Y;
+
+                Vector2 position = new Vector2(
+                    coord.X * tileWidth + offset.X
+                        + (tileWidth - scaledWidth) / 2,
+                    currentY
+                );
+
+                spriteBatch.DrawString(
+                    Font,
+                    text,
+                    position,
+                    color,
+                    0f,
+                    Vector2.Zero,
+                    scale,
+                    SpriteEffects.None,
+                    1.0f
+                );
+
+                currentY += scaledHeight;
+            }
         }
     }
-}
 
     private Vector2 ScaleText(Vector2 textSize)
     {
         float scale;
-        if(tileWidth/textSize.X<=tileHeight/textSize.Y)
+        if (tileWidth / textSize.X <= tileHeight / textSize.Y)
         {
-            scale = tileWidth/textSize.X;
+            scale = tileWidth / textSize.X;
         }
         else
         {
-            scale = tileHeight/textSize.Y;
+            scale = tileHeight / textSize.Y;
         }
         return new Vector2(scale, scale);
     }

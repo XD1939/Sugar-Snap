@@ -15,7 +15,7 @@ public class EnemyTurnSystem
         EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
     }
 
-   public void TakeTurn(Entity player, bool wasSnap)
+    public void TakeTurn(Entity player, bool wasSnap)
     {
         if (player.Has<Dead>())
             return;

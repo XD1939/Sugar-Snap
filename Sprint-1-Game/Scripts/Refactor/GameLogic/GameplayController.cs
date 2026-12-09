@@ -21,12 +21,13 @@ public class GameplayController
 
     public void SetLevel(Level level)
     {
-         if (HealthDamageSystem != null)
-        HealthDamageSystem.EntityDied -= OnEntityDied;
+        if (HealthDamageSystem != null)
+            HealthDamageSystem.EntityDied -= OnEntityDied;
 
         Level = level;
         HealthDamageSystem = new HealthDamageSystem(Level.EntityManager);
         HealthDamageSystem.EntityDied += OnEntityDied;
+
         TileInteractionSystem = new TileInteractionSystem(Level.TileGrid);
         MovementSystem = new MovementSystem(Level, HealthDamageSystem);
         PlayerTurnSystem = new PlayerTurnSystem(Level, HealthDamageSystem, TileInteractionSystem);

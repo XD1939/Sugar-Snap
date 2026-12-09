@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
 using System;
 namespace Scripts.GameComponents;
+
 public class UIFontAtlas
 {
     private Dictionary<string, SpriteFont> FontMap;
@@ -13,7 +14,7 @@ public class UIFontAtlas
     public static UIFontAtlas FromFile(ContentManager content, string fontName, string fileName)
     {
         UIFontAtlas atlas = new UIFontAtlas();
-        if(!atlas.AddFont(fontName, content.Load<SpriteFont>(fileName)))
+        if (!atlas.AddFont(fontName, content.Load<SpriteFont>(fileName)))
         {
             atlas.FontMap[fontName] = content.Load<SpriteFont>(fileName);
         }

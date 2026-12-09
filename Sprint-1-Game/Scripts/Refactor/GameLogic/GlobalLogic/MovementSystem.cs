@@ -15,11 +15,11 @@ public class MovementSystem
         HealthDamageSystem = healthDamageSystem;
         TileInteractionSystem = new TileInteractionSystem(level.TileGrid);
 
-        PushSystem pushSystem = new PushSystem(entityManager,TileInteractionSystem);
+        PushSystem pushSystem = new PushSystem(entityManager, TileInteractionSystem);
 
-        MovementStepSystem = new MovementStepSystem(entityManager,TileInteractionSystem,pushSystem);
+        MovementStepSystem = new MovementStepSystem(entityManager, TileInteractionSystem, pushSystem);
 
-        SlidingSystem = new SlidingSystem(MovementStepSystem,TileInteractionSystem,HealthDamageSystem);
+        SlidingSystem = new SlidingSystem(MovementStepSystem, TileInteractionSystem, HealthDamageSystem);
     }
     public bool FrontTileIsNotDeath(Entity entity, Direction facing)
     {

@@ -44,9 +44,9 @@ public class SnapSystem
         }
         if (!player.Has<Snapable>())
         {
-             return false;
+            return false;
         }
-        
+
         Entity[] warlocks = EntityManager.GetAllEntities()
             .Where(entity => entity.Has<SwapOnSnap>())
             .ToArray();

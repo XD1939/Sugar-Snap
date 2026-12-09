@@ -2,7 +2,7 @@ using System.Linq;
 using Scripts.Game;
 
 public class PlayerTurnSystem
-{   
+{
     private readonly InventorySystem InventorySystem;
     private readonly SnapSystem SnapSystem;
 
