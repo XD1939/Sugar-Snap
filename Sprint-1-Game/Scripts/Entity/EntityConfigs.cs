@@ -22,14 +22,25 @@ public static class EntityConfigs
     }
 
     public static void ConfigureDoor(Entity entity)
-    {
-        entity.Add(new Portal());
-    }
+{
+    entity.Add(new Door());
+    entity.Add(new Blocking());
+}
 
     public static void ConfigureKey(Entity entity)
     {
         entity.Add(new Blocking());
+        entity.Add(new Key());
         entity.Add(new Pickable());
+    }
+
+    public static void ConfigureWarlock(Entity entity)
+    {
+        entity.Add(new Blocking());
+        entity.Add(new Health(100));
+        entity.Add(new Destructible());
+        entity.Add(new Hostile());
+        entity.Add(new SwapOnSnap());
     }
 
     public static void ConfigureRock(Entity entity)
@@ -73,12 +84,6 @@ public static class EntityConfigs
         entity.Add(new Explosive());
         entity.Add(new Pushable());
         entity.Add(new Pickable());
-    }
-
-    public static void ConfigureWarlock(Entity entity)
-    {
-        entity.Add(new Blocking());
-        entity.Add(new SwapOnSnap());
     }
 
     public static void ConfigureVineSeed(Entity entity)
