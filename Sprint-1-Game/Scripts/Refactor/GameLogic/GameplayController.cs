@@ -29,7 +29,6 @@ public class GameplayController
         _healthSystem = new HealthSystem(Level.EntityManager);
         _healthSystem.EntityDied += OnEntityDied;
 
-        _damageSystem = new DamageSystem(_healthSystem);
         MovementSystem = new MovementSystem(Level, _healthSystem);
         InventorySystem = new InventorySystem(Level);
         SnapSystem = new SnapSystem(Level, _healthSystem);

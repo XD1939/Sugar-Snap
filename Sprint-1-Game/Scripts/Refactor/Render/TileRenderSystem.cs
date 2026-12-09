@@ -39,59 +39,59 @@ public class TileRenderSystem
     }
 
     public void Draw(SpriteBatch spriteBatch)
-{
-    for (int y = 0; y < TileGrid.Height; y++)
     {
-        for (int x = 0; x < TileGrid.Width; x++)
+        for (int y = 0; y < TileGrid.Height; y++)
         {
-            TileGridCell cell = TileGrid.GetCell(new Point(x, y));
+            for (int x = 0; x < TileGrid.Width; x++)
+            {
+                TileGridCell cell = TileGrid.GetCell(new Point(x, y));
 
-            TileVisual visual = cell.TileVisual;
+                TileVisual visual = cell.TileVisual;
 
-            Sprite sprite = GetSprite(visual);
+                Sprite sprite = GetSprite(visual);
 
-            Vector2 position = Offset + new Vector2(
-                x * TileWidth,
-                y * TileHeight);
+                Vector2 position = Offset + new Vector2(
+                    x * TileWidth,
+                    y * TileHeight);
 
-            sprite.Draw(spriteBatch, position);
+                sprite.Draw(spriteBatch, position);
+            }
         }
     }
-}
 
-private Sprite GetSprite(TileVisual visual)
-{
-    if (SpriteCache.TryGetValue(visual, out Sprite sprite))
+    private Sprite GetSprite(TileVisual visual)
     {
+        if (SpriteCache.TryGetValue(visual, out Sprite sprite))
+        {
+            return sprite;
+        }
+
+        string animationKey = visual.ToAnimationKey();
+
+        if (animationKey != null)
+        {
+            AnimatedSprite animatedSprite =
+                SpriteFactory.CreateAnimatedSprite(animationKey);
+
+            AnimatedSpriteCache.Add(visual, animatedSprite);
+            SpriteCache.Add(visual, animatedSprite);
+
+            return animatedSprite;
+        }
+
+        string spriteKey = visual.ToSpriteKey();
+
+        if (spriteKey == null)
+        {
+            throw new NotSupportedException(
+                $"No sprite or animation defined for {visual}.");
+        }
+
+        sprite = SpriteFactory.CreateSprite(spriteKey);
+        SpriteCache.Add(visual, sprite);
+
         return sprite;
     }
-
-    string animationKey = visual.ToAnimationKey();
-
-    if (animationKey != null)
-    {
-        AnimatedSprite animatedSprite =
-            SpriteFactory.CreateAnimatedSprite(animationKey);
-
-        AnimatedSpriteCache.Add(visual, animatedSprite);
-        SpriteCache.Add(visual, animatedSprite);
-
-        return animatedSprite;
-    }
-
-    string spriteKey = visual.ToSpriteKey();
-
-    if (spriteKey == null)
-    {
-        throw new NotSupportedException(
-            $"No sprite or animation defined for {visual}.");
-    }
-
-    sprite = SpriteFactory.CreateSprite(spriteKey);
-    SpriteCache.Add(visual, sprite);
-
-    return sprite;
-}
 
     public void Clear()
     {

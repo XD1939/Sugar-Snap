@@ -8,6 +8,7 @@ using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
 using Scripts.Game;
+using Scripts.GameComponents;
 
 namespace Refactor.Scenes;
 
@@ -26,15 +27,6 @@ public class GameScene : Scene
         GameplayController = new GameplayController(Level, CommandHistory);
 
     }
-    // public void LoadSpriteFromFile(string filePath)
-    // {
-    //     RenderController = new RenderController(
-    //         Level,
-    //         _atlas,
-    //         TileWidth,
-    //         TileHeight,
-    //         RenderOffset);
-    // }
 
     public override void Initialize()
     {
@@ -44,26 +36,24 @@ public class GameScene : Scene
     }
     public override void LoadContent()
     {
-                LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
-System.Diagnostics.Debug.WriteLine(
-    $"Entities in EntityManager: {Level.EntityManager.Entities.Count}");
+        UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
+
+        LoadLevelFromCsv("Content/levels/RefactorLevel1.csv");
         TextureAtlas atlas = TextureAtlas.FromFile(Content,"Images/image-def.xml");
         RenderController = new RenderController(
             Level,
             atlas,
+            fontAtlas,
             64,
             64,
-            Vector2.One);
-        // Create the texture atlas from the XML configuration file.
-        //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
+            Vector2.Zero);
         Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
 
     }
     public override void Update(GameTime gameTime)
     {
         bool inputReceived = CheckKeyboardInput();
-RenderController.Update(gameTime);
-        //RenderController.Update(gameTime);
+        RenderController.Update(gameTime);
 
         if (inputReceived)
         {
@@ -79,8 +69,6 @@ RenderController.Update(gameTime);
             Core.ChangeScene(new TitleScene());
             return false;
         }
-        // if (RenderController.IsMoving)
-        // return false;
         if (keyboard.WasKeyJustPressed(Keys.W))
         {
             return GameplayController.Move(Direction.North);
@@ -120,7 +108,9 @@ RenderController.Update(gameTime);
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();
-            //RenderController.SetLevel(Level);
+            RenderController.SetLevel(Level,64,
+            64,
+            Vector2.Zero);
             return true;
         }
         return false;
@@ -128,9 +118,8 @@ RenderController.Update(gameTime);
     public override void Draw(GameTime gameTime)
     {
         Core.GraphicsDevice.Clear(Color.CornflowerBlue);
-        //RenderController.Draw(Core.SpriteBatch);
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
-RenderController.Draw(Core.SpriteBatch);
+        RenderController.Draw(Core.SpriteBatch);
 
         Core.SpriteBatch.End();
     }

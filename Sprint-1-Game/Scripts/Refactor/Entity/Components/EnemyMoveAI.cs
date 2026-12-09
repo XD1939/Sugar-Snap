@@ -1,14 +1,14 @@
-public class EnemyAI : IComponent
+public class EnemyMoveAI : IComponent
 {
     public EnemyMovementBehavior MovementBehavior { get; }
 
-    public EnemyAI(EnemyMovementBehavior movementBehavior)
+    public EnemyMoveAI(EnemyMovementBehavior movementBehavior)
     {
         MovementBehavior = movementBehavior;
     }
 
     public IComponent Clone()
     {
-        return new EnemyAI(MovementBehavior);
+        return new EnemyMoveAI(MovementBehavior);
     }
 }

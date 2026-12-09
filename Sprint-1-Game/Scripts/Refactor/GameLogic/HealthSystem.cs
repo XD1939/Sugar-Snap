@@ -39,19 +39,14 @@ public class HealthSystem
         if (health != null)
             health.Current = 0;
 
-        // Keep the player entity so Level.Player remains valid.
-        if (entity.EntityType == EntityType.Player)
+
+        if (entity.Has<Destructible>())
         {
+            _entityManager.RemoveEntity(entity.Id);
             entity.Add(new Dead());
         }
-        else
-        {
-            // Non-player entities are removed if they are destructible.
-            if (entity.Has<Destructible>())
-                _entityManager.RemoveEntity(entity.Id);
-            else
-                entity.Add(new Dead());
-        }
+            
+        
 
         EntityDied?.Invoke(entity);
     }

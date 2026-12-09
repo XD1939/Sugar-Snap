@@ -1,66 +1,41 @@
+
 using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary.Graphics;
 using Scripts.Game;
+using Scripts.GameComponents;
 
 public class RenderController
 {
     private readonly SpriteFactory SpriteFactory;
-
+    private readonly UIFontAtlas UIFontAtlas;
     private TileRenderSystem TileSystem;
-    private EntityRenderSystem EntitySystem;
-
-    public bool IsMoving
-    {
-        get
-        {
-            return EntitySystem.IsMoving;
-        }
-    }
-
-    public event Action<int, AnimationState> AnimationFinished;
+    private TextRenderSystem TextSystem;
 
     public RenderController(
         Level level,
         TextureAtlas atlas,
+        UIFontAtlas fontAtlas,
         int tileWidth,
         int tileHeight,
-        Vector2 offset,
-        float movementDuration = 0.15f)
+        Vector2 offset)
     {
         SpriteFactory = new SpriteFactory(atlas);
-if (level == null)
-    throw new Exception("Level is null.");
-
-if (level.TileGrid == null)
-    throw new Exception("Level.TileGrid is null.");
-
-if (level.EntityManager == null)
-    throw new Exception("Level.EntityManager is null.");
-    if (atlas == null)
-    throw new Exception("TextureAtlas is null.");
+        UIFontAtlas = fontAtlas;
         SetLevel(
             level,
             tileWidth,
             tileHeight,
-            offset,
-            movementDuration);
+            offset);
     }
 
     public void SetLevel(
         Level level,
         int tileWidth,
         int tileHeight,
-        Vector2 offset,
-        float movementDuration = 0.15f)
+        Vector2 offset)
     {
-        if (EntitySystem != null)
-        {
-            EntitySystem.AnimationFinished -= OnAnimationFinished;
-            EntitySystem.Clear();
-        }
-
         if (TileSystem != null)
         {
             TileSystem.Clear();
@@ -73,42 +48,27 @@ if (level.EntityManager == null)
             tileHeight,
             offset);
 
-        EntitySystem = new EntityRenderSystem(
+        TextSystem = new TextRenderSystem(
             level.EntityManager,
-            SpriteFactory,
+            UIFontAtlas,
             tileWidth,
             tileHeight,
-            offset,
-            movementDuration);
-
-        EntitySystem.AnimationFinished += OnAnimationFinished;
+            offset);
     }
 
     public void Update(GameTime gameTime)
     {
         TileSystem.Update(gameTime);
-        EntitySystem.Update(gameTime);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
         TileSystem.Draw(spriteBatch);
-        EntitySystem.Draw(spriteBatch);
-    }
-
-    public void SynchronizePositions()
-    {
-        EntitySystem.SynchronizePositions();
+        TextSystem.Draw(spriteBatch);
     }
 
     public void Clear()
     {
         TileSystem.Clear();
-        EntitySystem.Clear();
-    }
-
-    private void OnAnimationFinished(int entityId, AnimationState state)
-    {
-        AnimationFinished?.Invoke(entityId, state);
     }
 }

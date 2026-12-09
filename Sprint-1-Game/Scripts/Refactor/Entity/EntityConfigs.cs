@@ -10,41 +10,24 @@ public static class EntityConfigs
         entity.Add(new Blocking());
         entity.Add(new Health(100));
         entity.Add(new Snapable());
-        //entity.Add(new Destructible());
-        entity.Add(new Inventory());
-        entity.Add(new Drawable(RegionName.Player_playerSouth));
-        //entity.Add(new AnimatedDrawable(RegionName.Player_PlayerMoveEast_player_32));
-
-    }
-
-    public static void ConfigureEnemy(Entity entity)
-    {
-        entity.Add(new Movable());
-        entity.Add(new Rotatable());
-        entity.Add(new Blocking());
-        entity.Add(new Health(100));
-        entity.Add(new Attack(100));
         entity.Add(new Destructible());
+        entity.Add(new Inventory());
+
     }
 
 
-public static void ConfigureWall(Entity entity)
-{
-    entity.Add(new Rotatable());
-    entity.Add(new Blocking());
-
-    entity.Add(new Drawable(RegionName.Wall_wallCenter));
-}
-
+    public static void ConfigureWall(Entity entity)
+    {
+        entity.Add(new Blocking());
+    }
 
     public static void ConfigureDoor(Entity entity)
     {
-        entity.Add(new Rotatable());
+        entity.Add(new Portal());
     }
 
     public static void ConfigureKey(Entity entity)
     {
-        entity.Add(new Movable());
         entity.Add(new Blocking());
         entity.Add(new Pickable());
     }
@@ -61,30 +44,25 @@ public static void ConfigureWall(Entity entity)
 
     public static void ConfigureBugs(Entity entity)
     {
-        entity.Add(new Movable());
         entity.Add(new Rotatable());
     }
-public static void ConfigureBomb(Entity entity)
-{
-    entity.Add(new Movable());
-    entity.Add(new Blocking());
-    entity.Add(new Attack(100));
-    entity.Add(new Explosive());
-    entity.Add(new Pickable());
-
-    //entity.Add(new Drawable(RegionName.Bom));
-}
+    public static void ConfigureBomb(Entity entity)
+    {
+        entity.Add(new Movable());
+        entity.Add(new Blocking());
+        entity.Add(new Attack(100));
+        entity.Add(new Explosive());
+        entity.Add(new Pickable());
+    }
 
     public static void ConfigureWarlock(Entity entity)
     {
-        entity.Add(new Movable());
         entity.Add(new Blocking());
         entity.Add(new SwapOnSnap());
     }
 
     public static void ConfigureVineSeed(Entity entity)
     {
-        entity.Add(new Movable());
         entity.Add(new Rotatable());
         entity.Add(new Pickable());
         entity.Add(new VineGrowth());
@@ -92,29 +70,36 @@ public static void ConfigureBomb(Entity entity)
 
     public static void ConfigurePumpkinSeed(Entity entity)
     {
-        entity.Add(new Movable());
-        entity.Add(new Rotatable());
         entity.Add(new Pickable());
         entity.Add(new PumpkinGrowth());
     }
 
     public static void ConfigureBlueLizard(Entity entity)
     {
-        entity.Add(new Movable());
         entity.Add(new Rotatable());
         entity.Add(new Blocking());
         entity.Add(new Attack(100));
+        entity.Add(new Health(100));
+        entity.Add(new Destructible());
+        entity.Add(new BeamShooter());
+    }
+    public static void ConfigureRedLizard(Entity entity)
+    {
+        entity.Add(new Rotatable());
+        entity.Add(new Blocking());
+        entity.Add(new Attack(100));
+        entity.Add(new Health(100));
+        entity.Add(new Destructible());
         entity.Add(new BeamShooter());
     }
     public static void ConfigureBat(Entity entity)
     {
         entity.Add(new Movable());
-        entity.Add(new Rotatable());
         entity.Add(new Blocking());
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
-        entity.Add(new EnemyAI(EnemyMovementBehavior.Random));
+        entity.Add(new EnemyMoveAI(EnemyMovementBehavior.Random));
     }
 
     public static void ConfigureFrog(Entity entity)
@@ -125,7 +110,7 @@ public static void ConfigureBomb(Entity entity)
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
-        entity.Add(new EnemyAI(EnemyMovementBehavior.RandomAfterSnap));
+        entity.Add(new EnemyMoveAI(EnemyMovementBehavior.RandomAfterSnap));
     }
 
     public static void ConfigureZombie(Entity entity)
@@ -136,17 +121,14 @@ public static void ConfigureBomb(Entity entity)
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
-        entity.Add(new EnemyAI(EnemyMovementBehavior.Random));
+        entity.Add(new EnemyMoveAI(EnemyMovementBehavior.Random));
     }
 
     public static void ConfigureSkeleton(Entity entity)
     {
-        entity.Add(new Movable());
-        entity.Add(new Rotatable());
         entity.Add(new Blocking());
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
-        entity.Add(new EnemyAI(EnemyMovementBehavior.Stationary));
     }
 }

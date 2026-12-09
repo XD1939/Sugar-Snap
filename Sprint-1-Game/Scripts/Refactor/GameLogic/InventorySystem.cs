@@ -12,6 +12,7 @@ public class InventorySystem
     {
         TileGrid = level.TileGrid;
         EntityManager = level.EntityManager;
+       // _tileInteractionSystem = tileInteractionSystem;
     }
 
     public bool TryPickUp(Entity player)

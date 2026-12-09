@@ -30,10 +30,10 @@ public class TileInteractionSystem
         if (tileType == TileType.Ice)
             return TileInteractionResult.Slide;
 
-        if (entity.EntityType == EntityType.Player &&
-            (tileType == TileType.Water ||
+        if (
+            tileType == TileType.Water ||
              tileType == TileType.Lava ||
-             tileType == TileType.Pit))
+             tileType == TileType.Pit)
         {
             return TileInteractionResult.Death;
         }

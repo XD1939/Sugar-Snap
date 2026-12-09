@@ -4,22 +4,22 @@ using Scripts.Game;
 public class EnemyTurnSystem
 {
     private readonly EntityManager EntityManager;
-    private readonly EnemyAttackSystem AttackSystem;
-    private readonly EnemyMovementSystem MovementSystem;
+    private readonly EnemyAttackSystem EnemyAttackSystem;
+    private readonly EnemyMovementSystem EnemyMovementSystem;
 
     public EnemyTurnSystem(Level level, HealthSystem healthSystem)
     {
         EntityManager = level.EntityManager;
 
-        AttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
-        MovementSystem = new EnemyMovementSystem(level, healthSystem);
+        EnemyAttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
+        EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
     }
 
     public void TakeTurn(Entity player, bool wasSnap)
     {
         Entity[] enemies = EntityManager
             .GetAllEntities()
-            .Where(entity => entity.Has<EnemyAI>())
+            .Where(entity => entity.Has<EnemyMoveAI>())
             .ToArray();
 
         foreach (Entity enemy in enemies)
@@ -28,18 +28,15 @@ public class EnemyTurnSystem
                 continue;
 
             // Attack if the player is within range.
-            if (AttackSystem.TryAttack(enemy, player))
+            if (EnemyAttackSystem.TryAttack(enemy, player))
                 continue;
 
-            EnemyAI ai = enemy.Get<EnemyAI>();
+            EnemyMoveAI ai = enemy.Get<EnemyMoveAI>();
 
             bool canMove = false;
 
             switch (ai.MovementBehavior)
             {
-                case EnemyMovementBehavior.Stationary:
-                    canMove = false;
-                    break;
 
                 case EnemyMovementBehavior.Random:
                     canMove = true;
@@ -52,7 +49,7 @@ public class EnemyTurnSystem
 
             if (canMove)
             {
-                MovementSystem.TryMoveRandom(enemy);
+                EnemyMovementSystem.TryMoveRandom(enemy);
             }
         }
     }

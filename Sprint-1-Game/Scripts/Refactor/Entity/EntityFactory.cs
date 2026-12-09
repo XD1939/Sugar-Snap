@@ -43,6 +43,8 @@ public class EntityFactory
                 EntityConfigs.ConfigureBlueLizard(entity);
                 break;
             case EntityType.RedLizard:
+                EntityConfigs.ConfigureBlueLizard(entity);
+                break;
             case EntityType.Bat:
                 EntityConfigs.ConfigureBat(entity);
                 break;

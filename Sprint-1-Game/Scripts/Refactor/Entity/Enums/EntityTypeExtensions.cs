@@ -23,7 +23,6 @@ public static class EntityTypeExtensions
             EntityType.Bomb => "Bomb",
             EntityType.Door => "Door",
             EntityType.Key => "Key",
-            EntityType.CornerWall => "CornerWall",
             EntityType.Pumpkin => "Pumpkin",
             EntityType.Vine => "Vine",
 
@@ -53,7 +52,6 @@ public static class EntityTypeExtensions
             "Bomb" => EntityType.Bomb,
             "Door" => EntityType.Door,
             "Key" => EntityType.Key,
-            "CornerWall" => EntityType.CornerWall,
             "Pumpkin" => EntityType.Pumpkin,
             "Vine" => EntityType.Vine,
             _ => throw new FormatException($"Unknown entity type: {token}.")

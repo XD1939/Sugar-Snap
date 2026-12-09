@@ -38,7 +38,7 @@ public class EnemyMovementSystem
 
         foreach (Direction direction in directions)
         {
-            if (MovementSystem.TryMove(enemy, direction))
+            if (MovementSystem.TryMove(enemy, direction) && MovementSystem.FrontTileIsNotDeath(enemy, direction))
                 return true;
         }
 

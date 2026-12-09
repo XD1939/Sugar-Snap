@@ -3,33 +3,31 @@ using Scripts.Game;
 
 public class MovementSystem
 {
-    private readonly TileInteractionSystem _tileInteractionSystem;
-    private readonly MovementStepSystem _movementStepSystem;
-    private readonly SlidingSystem _slidingSystem;
-    private readonly HealthSystem _healthSystem;
+    private readonly TileInteractionSystem TileInteractionSystem;
+    private readonly MovementStepSystem MovementStepSystem;
+    private readonly SlidingSystem SlidingSystem;
+    private readonly HealthSystem HealthSystem;
 
     public MovementSystem(Level level, HealthSystem healthSystem)
     {
         EntityManager entityManager = level.EntityManager;
 
-        _healthSystem = healthSystem;
-        _tileInteractionSystem = new TileInteractionSystem(level.TileGrid);
+        HealthSystem = healthSystem;
+        TileInteractionSystem = new TileInteractionSystem(level.TileGrid);
 
-        PushSystem pushSystem = new PushSystem(
-            entityManager,
-            _tileInteractionSystem);
+        PushSystem pushSystem = new PushSystem(entityManager,TileInteractionSystem);
 
-        _movementStepSystem = new MovementStepSystem(
-            entityManager,
-            _tileInteractionSystem,
-            pushSystem);
+        MovementStepSystem = new MovementStepSystem(entityManager,TileInteractionSystem,pushSystem);
 
-        _slidingSystem = new SlidingSystem(
-            _movementStepSystem,
-            _tileInteractionSystem,
-            _healthSystem);
+        SlidingSystem = new SlidingSystem(MovementStepSystem,TileInteractionSystem,HealthSystem);
     }
-
+    public bool FrontTileIsNotDeath(Entity entity, Direction facing)
+    {
+        Transform transform = entity.Get<Transform>();
+        transform.Facing = facing;
+        Point destination = transform.Coord + facing.ToVector();
+        return TileInteractionSystem.GetInteraction(entity, destination) != TileInteractionResult.Death;
+    }
     public bool TryMove(Entity entity, Direction facing)
     {
         if (!entity.Has<Movable>() || entity.Has<Dead>())
@@ -40,7 +38,7 @@ public class MovementSystem
 
         Point destination = transform.Coord + facing.ToVector();
 
-        if (!_movementStepSystem.TryMoveStep(
+        if (!MovementStepSystem.TryMoveStep(
             entity,
             destination,
             facing,
@@ -50,11 +48,9 @@ public class MovementSystem
             return false;
         }
 
-        // Resolve the pushed entity first.
         if (pushedEntity != null)
             ResolveTileInteraction(pushedEntity, facing);
 
-        // Then resolve the entity that initiated movement.
         ResolveTileInteraction(entity, facing);
 
         return true;
@@ -68,16 +64,16 @@ public class MovementSystem
         Transform transform = entity.Get<Transform>();
 
         TileInteractionResult interaction =
-            _tileInteractionSystem.GetInteraction(entity, transform.Coord);
+            TileInteractionSystem.GetInteraction(entity, transform.Coord);
 
         switch (interaction)
         {
             case TileInteractionResult.Death:
-                _healthSystem.Kill(entity);
+                HealthSystem.Kill(entity);
                 break;
 
             case TileInteractionResult.Slide:
-                _slidingSystem.Slide(entity, facing);
+                SlidingSystem.Slide(entity, facing);
                 break;
         }
     }
