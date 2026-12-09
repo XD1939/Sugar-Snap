@@ -31,10 +31,7 @@ public class SnapSystem
 
         VineGrowthSystem = new VineGrowthSystem(TileGrid, EntityManager, entityFactory);
 
-        PumpkinGrowthSystem = new PumpkinGrowthSystem(
-    entityFactory,
-    EntityManager,
-    TileGrid);
+        PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory,EntityManager,TileGrid);
 
         BeamSystem = new BeamSystem(TileGrid, EntityManager, healthSystem);
         BugRotationSystem = new BugRotationSystem(EntityManager);
@@ -102,8 +99,6 @@ public class SnapSystem
                 BombSystem.TryExplode(bomb);
         }
 
-        // 8. Blue lizards attack.
-        // Blue lizards attack when player snaps.
         Entity[] blueLizards = EntityManager.GetAllEntities()
             .Where(entity => entity.EntityType == EntityType.BlueLizard)
             .ToArray();
