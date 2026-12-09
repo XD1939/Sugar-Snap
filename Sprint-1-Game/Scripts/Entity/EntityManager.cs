@@ -8,7 +8,7 @@ public class EntityManager
     private int Next = 0;
     public readonly Dictionary<int, Entity> Entities = new();
     private readonly Dictionary<Point, HashSet<int>> SpatialIndex = new();
-    
+
     public Entity CreateEntity()
     {
         Entity entity = new(Next++);

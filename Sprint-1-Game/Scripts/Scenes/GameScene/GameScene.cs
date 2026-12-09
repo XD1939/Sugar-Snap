@@ -18,8 +18,10 @@ public class GameScene : Scene
     private GameState GameState = GameState.Playing;
     private GameplayController GameplayController;
     private RenderController RenderController;
+    private LevelLayoutManager GameLayoutManager;
     private CommandHistory CommandHistory = new();
-    private Point GridSize = new Point(64,64);
+    private Point DefaultGridSize = new Point(64, 64);
+    private Point CurrentWindowSize => new Point(Core.GraphicsDevice.Viewport.Width, Core.GraphicsDevice.Viewport.Height);
     private int CurrentLevelIndex = 1;
     private const int TotalLevels = 11;
     public void LoadLevelFromCsv(string filePath)
@@ -41,15 +43,18 @@ public class GameScene : Scene
         UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
 
         LoadLevelFromCsv("Content/levels/Level1.csv");
+
         TextureAtlas atlas = TextureAtlas.FromFile(Content, "Images/image-def.xml");
+
+        GameLayoutManager = new LevelLayoutManager(CurrentWindowSize);
+        GameLayoutManager.Init(new Point(Level.TileGrid.Width, Level.TileGrid.Height), DefaultGridSize);
         RenderController = new RenderController(
             Level,
             atlas,
             fontAtlas,
-            GridSize.X,
-            GridSize.Y,
-            Vector2.Zero);
-
+            GameLayoutManager.TileWidth,
+            GameLayoutManager.TileHeight,
+            GameLayoutManager.GetLevelOffset());
     }
     private void SwitchLevel()
     {
@@ -64,11 +69,12 @@ public class GameScene : Scene
 
         LoadLevelFromCsv(filePath);
         CommandHistory.Clear();
+        GameLayoutManager.Init(new Point(Level.TileGrid.Width, Level.TileGrid.Height), DefaultGridSize);
         RenderController.SetLevel(
             Level,
-            GridSize.X,
-            GridSize.Y,
-            Vector2.Zero
+            GameLayoutManager.TileWidth,
+            GameLayoutManager.TileHeight,
+            GameLayoutManager.GetLevelOffset()
         );
     }
     public override void Update(GameTime gameTime)
@@ -92,7 +98,7 @@ public class GameScene : Scene
             SwitchLevel();
             return true;
         }
-         if (keyboard.WasKeyJustPressed(Keys.W))
+        if (keyboard.WasKeyJustPressed(Keys.W))
         {
             if (shiftHeld)
                 return GameplayController.SetFacing(Direction.North);

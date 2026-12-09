@@ -89,7 +89,7 @@ public class EnemyMovementSystem
                 if (!Level.TileGrid.IsValidCoord(next))
                     continue;
 
-                if (next != target &&Level.EntityManager.HasComponentAt<Blocking>(next))
+                if (next != target && Level.EntityManager.HasComponentAt<Blocking>(next))
                     continue;
 
                 previous.Add(next, current);
