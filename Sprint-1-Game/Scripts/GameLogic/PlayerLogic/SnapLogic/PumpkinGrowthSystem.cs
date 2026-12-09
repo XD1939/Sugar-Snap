@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 
+namespace Script.GameLogic.PlayerLogic.SnapLogic;
+
 public class PumpkinGrowthSystem
 {
     private readonly EntityFactory EntityFactory;

@@ -2,6 +2,7 @@ using System.Linq;
 using System.Net.Http.Headers;
 using Microsoft.Xna.Framework;
 using Scripts.Game;
+using Script.GameLogic.PlayerLogic.SnapLogic;
 
 public class SnapSystem
 {

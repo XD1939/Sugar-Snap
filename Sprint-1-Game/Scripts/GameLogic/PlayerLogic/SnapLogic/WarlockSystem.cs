@@ -1,5 +1,8 @@
 using Microsoft.Xna.Framework;
 
+namespace Script.GameLogic.PlayerLogic.SnapLogic;
+
+
 public class WarlockSystem
 {
     private readonly EntityManager EntityManager;

@@ -1,7 +1,9 @@
+
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
 
+namespace Script.GameLogic.PlayerLogic.SnapLogic;
 public class BombSystem
 {
     private readonly TileGrid TileGrid;
@@ -65,7 +67,6 @@ public class BombSystem
                         if (EntityManager.GetEntity(target.Id) == null)
                             continue;
 
-                        // Trigger another bomb instead of directly damaging it.
                         if (target.Has<Explosive>())
                         {
                             if (!processedBombIds.Contains(target.Id))

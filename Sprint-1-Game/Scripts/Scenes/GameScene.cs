@@ -15,7 +15,7 @@ namespace Refactor.Scenes;
 public class GameScene : Scene
 {
     private Level Level;
-    private GameState _gameState = GameState.Playing;
+    private GameState GameState = GameState.Playing;
     private GameplayController GameplayController;
     private RenderController RenderController;
     private CommandHistory CommandHistory = new();
@@ -47,7 +47,6 @@ public class GameScene : Scene
             64,
             64,
             Vector2.Zero);
-        //Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
 
     }
     public override void Update(GameTime gameTime)

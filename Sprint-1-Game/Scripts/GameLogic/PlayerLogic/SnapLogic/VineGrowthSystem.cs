@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
-using Scripts.Game;
+
+namespace Script.GameLogic.PlayerLogic.SnapLogic;
+
 
 public class VineGrowthSystem
 {
