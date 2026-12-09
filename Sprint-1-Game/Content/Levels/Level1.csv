@@ -13,10 +13,10 @@ _,_,_,_,_,_,_,_,_,_
 Wall,Wall,Wall,Wall,Door,Wall,Wall,Wall,Wall,Wall
 Wall,Player,_,_,_,_,_,Bomb,_,Wall
 Wall,VineSeed,_,_,_,Pumpkin,Rock,Bomb,Bomb,Wall
-Wall,_,_,_,_,_,_,_,_,Wall
+Wall,RedLizard,_,_,_,_,_,_,_,Wall
 Wall,_,_,_,_,_,_,_,_,Wall
 Wall,_,Bugs,_,_,_,Rock,_,_,Wall
 Wall,Zombie,_,_,_,_,_,_,_,Wall
 Wall,_,_,_,_,_,_,Pumpkin,Bomb,Wall
 Wall,Zombie,_,_,_,_,_,_,_,Wall
-Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,_
+Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall

@@ -56,11 +56,10 @@ public class HealthDamageSystem
             health.Current = 0;
         }
 
+        entity.Add(new Dead());
+
         if (entity.Has<Destructible>())
-        {
             EntityManager.RemoveEntity(entity.Id);
-            entity.Add(new Dead());
-        }
 
         EntityDied?.Invoke(entity);
     }

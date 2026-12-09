@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
@@ -10,7 +11,10 @@ public class BeamSystem
 
     public IReadOnlyList<Point> LastBeamPath { get; private set; } = new List<Point>();
 
-    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthDamageSystem healthDamageSystem)
+    public BeamSystem(
+        TileGrid tileGrid,
+        EntityManager entityManager,
+        HealthDamageSystem healthDamageSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;
@@ -34,8 +38,6 @@ public class BeamSystem
 
         while (TileGrid.IsValidCoord(coord))
         {
-            if (attack.Range > 0 && distance >= attack.Range)
-                break;
 
             beamPath.Add(coord);
 
@@ -48,10 +50,13 @@ public class BeamSystem
 
             foreach (Entity target in targets)
             {
-                if (target.Has<Blocking>())
-                    hitBlockingEntity = true;
+                if (target.Has<Dead>())
+                    continue;
 
                 HealthDamageSystem.ApplyDamage(shooter, target);
+
+                if (target.Has<Blocking>())
+                    hitBlockingEntity = true;
             }
 
             if (hitBlockingEntity)
@@ -65,43 +70,4 @@ public class BeamSystem
 
         return true;
     }
-
-    public bool TryShootRedLizard(Entity shooter)
-    {
-        if (shooter.EntityType != EntityType.RedLizard)
-            return false;
-
-        if (!shooter.Has<BeamShooter>() || !shooter.Has<Attack>())
-            return false;
-
-        Transform transform = shooter.Get<Transform>();
-
-        Point offset = transform.Facing.ToVector();
-        Point targetCoord = transform.Coord + offset;
-
-        if (!TileGrid.IsValidCoord(targetCoord))
-            return false;
-
-        Entity[] targets = EntityManager
-            .GetEntitiesAt(targetCoord)
-            .Where(entity => entity.Id != shooter.Id)
-            .ToArray();
-
-        bool hasDestructible = false;
-
-        foreach (Entity target in targets)
-        {
-            if (target.Has<Destructible>())
-            {
-                hasDestructible = true;
-                break;
-            }
-        }
-
-        if (!hasDestructible)
-            return false;
-
-        return TryShoot(shooter);
-    }
-
 }

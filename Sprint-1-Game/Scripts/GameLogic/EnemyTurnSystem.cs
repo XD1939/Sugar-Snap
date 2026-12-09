@@ -31,7 +31,7 @@ public class EnemyTurnSystem
         foreach (Entity lizard in redLizards)
         {
             if (EntityManager.GetEntity(lizard.Id) != null)
-                BeamSystem.TryShootRedLizard(lizard);
+                BeamSystem.TryShoot(lizard);
         }
 
         Entity[] enemies = EntityManager.GetAllEntities()

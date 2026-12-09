@@ -10,7 +10,7 @@ public class EnemyAttackSystem
         HealthDamageSystem = healthDamageSystem;
     }
 
-    public bool TryAttack(Entity enemy, Entity player)
+    public bool TryAttack(Entity enemy, Entity target)
     {
         Attack attack = enemy.Get<Attack>();
 
@@ -18,7 +18,7 @@ public class EnemyAttackSystem
             return false;
 
         Point enemyCoord = enemy.Get<Transform>().Coord;
-        Point playerCoord = player.Get<Transform>().Coord;
+        Point playerCoord = target.Get<Transform>().Coord;
 
         int distance =
             Math.Abs(enemyCoord.X - playerCoord.X) +
@@ -27,7 +27,7 @@ public class EnemyAttackSystem
         if (distance > attack.Range)
             return false;
 
-        HealthDamageSystem.ApplyDamage(enemy, player);
+        HealthDamageSystem.ApplyDamage(enemy, target);
 
         return true;
     }
