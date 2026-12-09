@@ -3,54 +3,24 @@ using Scripts.Game;
 
 public class PlayerTurnSystem
 {
-    private readonly EntityManager EntityManager;
-    private readonly EnemyAttackSystem EnemyAttackSystem;
-    private readonly EnemyMovementSystem EnemyMovementSystem;
+    private readonly InventorySystem InventorySystem;
+    private readonly SnapSystem SnapSystem;
 
-    public PlayerTurnSystem(Level level, HealthDamageSystem healthSystem)
+    public PlayerTurnSystem(Level level, HealthDamageSystem healthDamageSystem)
     {
-        EntityManager = level.EntityManager;
-
-        EnemyAttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
-        EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
+        InventorySystem = new InventorySystem(level);
+        SnapSystem = new SnapSystem(level, healthDamageSystem);
     }
-
-    public void TakeTurn(Entity player, bool wasSnap)
+    public bool TrySnap(Entity player)
     {
-        Entity[] enemies = EntityManager
-            .GetAllEntities()
-            .Where(entity => entity.Has<EnemyMoveAI>())
-            .ToArray();
-
-        foreach (Entity enemy in enemies)
-        {
-            if (EntityManager.GetEntity(enemy.Id) == null)
-                continue;
-
-            // Attack if the player is within range.
-            if (EnemyAttackSystem.TryAttack(enemy, player))
-                continue;
-
-            EnemyMoveAI ai = enemy.Get<EnemyMoveAI>();
-
-            bool canMove = false;
-
-            switch (ai.MovementBehavior)
-            {
-
-                case EnemyMovementBehavior.Random:
-                    canMove = true;
-                    break;
-
-                case EnemyMovementBehavior.RandomAfterSnap:
-                    canMove = wasSnap;
-                    break;
-            }
-
-            if (canMove)
-            {
-                EnemyMovementSystem.TryMoveRandom(enemy);
-            }
-        }
+        return SnapSystem.TrySnap(player);
+    }
+    public bool TryPickUp(Entity player)
+    {
+        return InventorySystem.TryPickUp(player);
+    }
+    public bool TryDrop(Entity player, int inventoryIdx)
+    {
+        return InventorySystem.TryDrop(player, inventoryIdx);
     }
 }

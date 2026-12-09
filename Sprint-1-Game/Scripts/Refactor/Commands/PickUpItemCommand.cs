@@ -2,16 +2,16 @@
 public class PickUpItemCommand : ICommand
 {
     private readonly Entity Player;
-    private readonly InventorySystem InventorySystem;
+    private readonly PlayerTurnSystem PlayerTurnSystem;
 
-    public PickUpItemCommand(Entity player, InventorySystem inventorySystem)
+    public PickUpItemCommand(Entity player, PlayerTurnSystem playerTurnSystem)
     {
         Player = player;
-        InventorySystem = inventorySystem;
+        PlayerTurnSystem = playerTurnSystem;
     }
 
     public bool Execute()
     {
-        return InventorySystem.TryPickUp(Player);
+        return PlayerTurnSystem.TryPickUp(Player);
     }
 }

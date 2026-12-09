@@ -6,15 +6,15 @@ public class BeamSystem
 {
     private readonly TileGrid TileGrid;
     private readonly EntityManager EntityManager;
-    private readonly DamageSystem DamageSystem;
+    private readonly HealthDamageSystem HealthDamageSystem;
 
     public IReadOnlyList<Point> LastBeamPath { get; private set; } = new List<Point>();
 
-    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthDamageSystem healthSystem)
+    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthDamageSystem healthDamageSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;
-        DamageSystem = new DamageSystem(healthSystem);
+        HealthDamageSystem = healthDamageSystem;
     }
 
     public bool TryShoot(Entity shooter)
@@ -51,7 +51,7 @@ public class BeamSystem
                 if (target.Has<Blocking>())
                     hitBlockingEntity = true;
 
-                DamageSystem.ApplyDamage(shooter, target);
+                HealthDamageSystem.ApplyDamage(shooter, target);
             }
 
             if (hitBlockingEntity)

@@ -2,18 +2,18 @@ using Microsoft.Xna.Framework;
 
 public class SlidingSystem
 {
-    private readonly MovementStepSystem _movementStepSystem;
-    private readonly TileInteractionSystem _tileInteractionSystem;
-    private readonly HealthDamageSystem _healthSystem;
+    private readonly MovementStepSystem MovementStepSystem;
+    private readonly TileInteractionSystem TileInteractionSystem;
+    private readonly HealthDamageSystem HealthDamageSystem;
 
     public SlidingSystem(
         MovementStepSystem movementStepSystem,
         TileInteractionSystem tileInteractionSystem,
-        HealthDamageSystem healthSystem)
+        HealthDamageSystem healthDamageSystem)
     {
-        _movementStepSystem = movementStepSystem;
-        _tileInteractionSystem = tileInteractionSystem;
-        _healthSystem = healthSystem;
+        MovementStepSystem = movementStepSystem;
+        TileInteractionSystem = tileInteractionSystem;
+        HealthDamageSystem = healthDamageSystem;
     }
 
     public void Slide(Entity entity, Direction facing)
@@ -27,7 +27,7 @@ public class SlidingSystem
             Point destination = transform.Coord + facing.ToVector();
 
             // Sliding does not push other entities.
-            if (!_movementStepSystem.TryMoveStep(
+            if (!MovementStepSystem.TryMoveStep(
                 entity,
                 destination,
                 facing,
@@ -38,11 +38,11 @@ public class SlidingSystem
             }
 
             TileInteractionResult interaction =
-                _tileInteractionSystem.GetInteraction(entity, destination);
+                TileInteractionSystem.GetInteraction(entity, destination);
 
             if (interaction == TileInteractionResult.Death)
             {
-                _healthSystem.Kill(entity);
+                HealthDamageSystem.Kill(entity);
                 return;
             }
 

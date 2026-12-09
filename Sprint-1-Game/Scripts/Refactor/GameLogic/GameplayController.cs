@@ -8,8 +8,6 @@ public class GameplayController
     private Level Level;
     private PlayerTurnSystem PlayerTurnSystem;
     private MovementSystem MovementSystem;
-    private InventorySystem InventorySystem;
-    private SnapSystem SnapSystem;
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
     public event Action PlayerDied;
@@ -30,8 +28,7 @@ public class GameplayController
         HealthSystem.EntityDied += OnEntityDied;
 
         MovementSystem = new MovementSystem(Level, HealthSystem);
-        InventorySystem = new InventorySystem(Level);
-        SnapSystem = new SnapSystem(Level, HealthSystem);
+        PlayerTurnSystem = new PlayerTurnSystem(Level, HealthSystem);
         EnemyTurnSystem = new EnemyTurnSystem(Level, HealthSystem);
     }
     private void OnEntityDied(Entity entity)
@@ -58,18 +55,18 @@ public class GameplayController
     public bool PickUp()
     {
 
-        PickUpItemCommand command = new(Level.Player, InventorySystem);
+        PickUpItemCommand command = new(Level.Player, PlayerTurnSystem);
         return Execute(command);
     }
 
     public bool Drop(int inventoryIdx)
     {
-        DropItemCommand command = new(Level.Player, inventoryIdx, InventorySystem);
+        DropItemCommand command = new(Level.Player, inventoryIdx, PlayerTurnSystem);
         return Execute(command);
     }
     public bool Snap()
     {
-        SnapCommand command = new(Level.Player, SnapSystem);
+        SnapCommand command = new(Level.Player, PlayerTurnSystem);
         return Execute(command, true);
     }
     public Level Undo()

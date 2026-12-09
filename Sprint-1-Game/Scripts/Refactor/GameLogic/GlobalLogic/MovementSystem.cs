@@ -6,20 +6,20 @@ public class MovementSystem
     private readonly TileInteractionSystem TileInteractionSystem;
     private readonly MovementStepSystem MovementStepSystem;
     private readonly SlidingSystem SlidingSystem;
-    private readonly HealthDamageSystem HealthSystem;
+    private readonly HealthDamageSystem HealthDamageSystem;
 
-    public MovementSystem(Level level, HealthDamageSystem healthSystem)
+    public MovementSystem(Level level, HealthDamageSystem healthDamageSystem)
     {
         EntityManager entityManager = level.EntityManager;
 
-        HealthSystem = healthSystem;
+        HealthDamageSystem = healthDamageSystem;
         TileInteractionSystem = new TileInteractionSystem(level.TileGrid);
 
         PushSystem pushSystem = new PushSystem(entityManager,TileInteractionSystem);
 
         MovementStepSystem = new MovementStepSystem(entityManager,TileInteractionSystem,pushSystem);
 
-        SlidingSystem = new SlidingSystem(MovementStepSystem,TileInteractionSystem,HealthSystem);
+        SlidingSystem = new SlidingSystem(MovementStepSystem,TileInteractionSystem,HealthDamageSystem);
     }
     public bool FrontTileIsNotDeath(Entity entity, Direction facing)
     {
@@ -69,7 +69,7 @@ public class MovementSystem
         switch (interaction)
         {
             case TileInteractionResult.Death:
-                HealthSystem.Kill(entity);
+                HealthDamageSystem.Kill(entity);
                 break;
 
             case TileInteractionResult.Slide:

@@ -3,17 +3,17 @@ public class DropItemCommand : ICommand
 {
     private readonly Entity Player;
     private readonly int InventoryIdx;
-    private readonly InventorySystem InventorySystem;
+    private readonly PlayerTurnSystem PlayerTurnSystem;
 
-    public DropItemCommand(Entity player, int inventoryIdx, InventorySystem inventorySystem)
+    public DropItemCommand(Entity player, int inventoryIdx, PlayerTurnSystem playerTurnSystem)
     {
         Player = player;
         InventoryIdx = inventoryIdx;
-        InventorySystem = inventorySystem;
+        PlayerTurnSystem = playerTurnSystem;
     }
 
     public bool Execute()
     {
-        return InventorySystem.TryDrop(Player, InventoryIdx);
+        return PlayerTurnSystem.TryDrop(Player, InventoryIdx);
     }
 }

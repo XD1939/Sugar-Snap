@@ -1,16 +1,16 @@
 public class SnapCommand : ICommand
 {
-    private readonly Entity _player;
-    private readonly SnapSystem _snapSystem;
+    private readonly Entity Player;
+    private readonly PlayerTurnSystem PlayerTurnSystem;
 
-    public SnapCommand(Entity player, SnapSystem snapSystem)
+    public SnapCommand(Entity player, PlayerTurnSystem playerTurnSystem)
     {
-        _player = player;
-        _snapSystem = snapSystem;
+        Player = player;
+        PlayerTurnSystem = playerTurnSystem;
     }
 
     public bool Execute()
     {
-        return _snapSystem.TrySnap(_player);
+        return PlayerTurnSystem.TrySnap(Player);
     }
 }
