@@ -149,17 +149,42 @@ public class TextRenderSystem
 
     private Color GetEntityColor(Entity entity)
     {
-        if (entity.Has<Movable>())
-            return Color.LimeGreen;
-
-        if (entity.Has<Pushable>())
-            return Color.Cyan;
-
-        if (entity.Has<Snapable>())
-            return Color.Orange;
-
-        if (entity.Has<Blocking>())
+        if (entity.EntityType == EntityType.Bugs)
+            return Color.Beige;
+        if (entity.EntityType == EntityType.VineSeed)
+            return Color.Coral;
+        if (entity.EntityType == EntityType.PumpkinSeed)
+            return Color.Wheat;
+        if (entity.EntityType == EntityType.Rock)
+            return Color.Yellow;
+        if (entity.EntityType == EntityType.Player)
+            return Color.Gold;
+        if (entity.EntityType == EntityType.BlueLizard)
+            return Color.Blue;
+        if (entity.EntityType == EntityType.RedLizard)
             return Color.Red;
+        if (entity.EntityType == EntityType.Skeleton)
+            return Color.White;
+        if (entity.EntityType == EntityType.Warlock)
+            return Color.Purple;
+        if (entity.EntityType == EntityType.Bat)
+            return Color.BlueViolet;
+        if (entity.EntityType == EntityType.Frog)
+            return Color.Azure;
+        if (entity.EntityType == EntityType.Zombie)
+            return Color.Olive;
+        if (entity.EntityType == EntityType.Wall)
+            return Color.DarkRed;
+        if (entity.EntityType == EntityType.Bomb)
+            return Color.Cyan;
+        if (entity.EntityType == EntityType.Door)
+            return Color.BlanchedAlmond;
+        if (entity.EntityType == EntityType.Key)
+            return Color.Gold;
+        if (entity.EntityType == EntityType.Pumpkin)
+            return Color.Orange;
+        if (entity.EntityType == EntityType.Vine)
+            return Color.Green;
 
         return Color.White;
     }
