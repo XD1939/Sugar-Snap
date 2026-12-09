@@ -153,9 +153,12 @@ public class GameScene : Scene
         if (keyboard.WasKeyJustPressed(Keys.Z))
         {
             Level = GameplayController.Undo();
-            RenderController.SetLevel(Level, 64,
-            64,
-            Vector2.Zero);
+            RenderController.SetLevel(
+                Level,
+                GameLayoutManager.TileWidth,
+                GameLayoutManager.TileHeight,
+                GameLayoutManager.GetLevelOffset()
+                );
             return true;
         }
         return false;
