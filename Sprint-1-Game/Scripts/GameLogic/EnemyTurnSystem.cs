@@ -16,10 +16,7 @@ public class EnemyTurnSystem
         EnemyAttackSystem = new EnemyAttackSystem(healthSystem);
         EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
 
-        BeamSystem = new BeamSystem(
-            level.TileGrid,
-            EntityManager,
-            healthSystem);
+        BeamSystem = new BeamSystem(level.TileGrid,EntityManager,healthSystem);
     }
 
     public void TakeTurn(Entity player, bool wasSnap)
@@ -27,7 +24,6 @@ public class EnemyTurnSystem
         if (player.Has<Dead>())
             return;
 
-        // Red lizards have their own beam attack.
         Entity[] redLizards = EntityManager.GetAllEntities()
             .Where(entity => entity.EntityType == EntityType.RedLizard)
             .ToArray();
@@ -38,10 +34,9 @@ public class EnemyTurnSystem
                 BeamSystem.TryShootRedLizard(lizard);
         }
 
-        // Select enemies that can attack.
         Entity[] enemies = EntityManager.GetAllEntities()
             .Where(entity =>
-                entity.Has<Attack>() &&
+                entity.Has<Hostile>() &&
                 entity.EntityType != EntityType.RedLizard &&
                 entity.EntityType != EntityType.BlueLizard)
             .ToArray();
@@ -51,11 +46,9 @@ public class EnemyTurnSystem
             if (EntityManager.GetEntity(enemy.Id) == null)
                 continue;
 
-            // Attack first.
             if (EnemyAttackSystem.TryAttack(enemy, player))
                 continue;
 
-            // Enemies without movement AI can still attack.
             if (!enemy.Has<EnemyMoveAI>())
                 continue;
 
