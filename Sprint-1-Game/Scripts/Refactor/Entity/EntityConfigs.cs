@@ -103,7 +103,7 @@ public static class EntityConfigs
         entity.Add(new Health(100));
         entity.Add(new Attack(100, 1));
         entity.Add(new Destructible());
-        entity.Add(new EnemyMoveAI(EnemyMovementBehavior.Random));
+        entity.Add(new EnemyMoveAI(EnemyMovementBehavior.ChaseTarget));
     }
 
     public static void ConfigureFrog(Entity entity)

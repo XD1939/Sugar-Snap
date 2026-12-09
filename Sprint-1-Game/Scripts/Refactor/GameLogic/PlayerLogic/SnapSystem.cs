@@ -57,7 +57,6 @@ public class SnapSystem
                 WarlockSystem.TrySwap(warlock, player);
         }
 
-        // 3. Bugs rotate.
         Entity[] bugs = EntityManager.GetAllEntities()
             .Where(entity => entity.Has<SnapRotation>())
             .ToArray();
@@ -68,7 +67,6 @@ public class SnapSystem
                 BugRotationSystem.TryRotate(bug);
         }
 
-        // 4. Seeds grow.
         Entity[] vineSeeds = EntityManager.GetAllEntities()
             .Where(entity => entity.Has<VineGrowth>())
             .ToArray();

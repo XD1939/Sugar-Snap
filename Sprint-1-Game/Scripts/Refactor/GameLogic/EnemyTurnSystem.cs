@@ -15,8 +15,11 @@ public class EnemyTurnSystem
         EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
     }
 
-    public void TakeTurn(Entity player, bool wasSnap)
+   public void TakeTurn(Entity player, bool wasSnap)
     {
+        if (player.Has<Dead>())
+            return;
+
         Entity[] enemies = EntityManager
             .GetAllEntities()
             .Where(entity => entity.Has<EnemyMoveAI>())
@@ -25,35 +28,28 @@ public class EnemyTurnSystem
         foreach (Entity enemy in enemies)
         {
             if (EntityManager.GetEntity(enemy.Id) == null)
-            {    
                 continue;
-            }
 
             // Attack if the player is within range.
             if (EnemyAttackSystem.TryAttack(enemy, player))
-            {    
                 continue;
-            }
 
             EnemyMoveAI ai = enemy.Get<EnemyMoveAI>();
 
-            bool canMove = false;
-
             switch (ai.MovementBehavior)
             {
-
                 case EnemyMovementBehavior.Random:
-                    canMove = true;
+                    EnemyMovementSystem.TryMoveRandom(enemy);
+                    break;
+
+                case EnemyMovementBehavior.ChaseTarget:
+                    EnemyMovementSystem.TryChaseTarget(enemy, player);
                     break;
 
                 case EnemyMovementBehavior.RandomAfterSnap:
-                    canMove = wasSnap;
+                    if (wasSnap)
+                        EnemyMovementSystem.TryMoveRandom(enemy);
                     break;
-            }
-
-            if (canMove)
-            {
-                EnemyMovementSystem.TryMoveRandom(enemy);
             }
         }
     }

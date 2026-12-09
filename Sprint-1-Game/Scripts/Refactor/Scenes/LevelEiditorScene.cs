@@ -20,9 +20,6 @@ public class LevelEiditorScene : Scene
     }
     public override void LoadContent()
     {
-        // Create the texture atlas from the XML configuration file.
-        //TextureAtlas atlas = TextureAtlas.FromFile(Core.Content, "images/atlas-definition.xml");
-
 
     }
     public override void Update(GameTime gameTime)
@@ -32,10 +29,8 @@ public class LevelEiditorScene : Scene
 
     private void CheckKeyboardInput()
     {
-        // Get a reference to the keyboard inof
         KeyboardInfo keyboard = Core.Input.Keyboard;
 
-        // If the escape key is pressed, return to the title screen.
         if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape))
         {
             Core.ChangeScene(new TitleScene());
