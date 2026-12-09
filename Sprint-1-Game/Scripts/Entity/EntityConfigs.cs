@@ -63,6 +63,7 @@ public static class EntityConfigs
     public static void ConfigureBugs(Entity entity)
     {
         entity.Add(new Rotatable());
+        entity.Add(new SnapRotation(false));
     }
     public static void ConfigureBomb(Entity entity)
     {
