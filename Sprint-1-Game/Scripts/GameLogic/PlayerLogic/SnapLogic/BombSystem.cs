@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 
 namespace Script.GameLogic.PlayerLogic.SnapLogic;
+
 public class BombSystem
 {
     private readonly TileGrid TileGrid;

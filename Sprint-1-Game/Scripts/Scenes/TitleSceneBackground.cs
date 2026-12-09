@@ -4,7 +4,7 @@ using MonoGameLibrary.Graphics;
 using Scripts.Game;
 using Scripts.GameComponents;
 
-public class TitleSceneBackground(TextureAtlas textureAtlas) 
+public class TitleSceneBackground(TextureAtlas textureAtlas)
 {
     private Sprite GameTitleSprite;
     private Sprite TitleSceneBackgroundSprite;
@@ -18,7 +18,7 @@ public class TitleSceneBackground(TextureAtlas textureAtlas)
     }
     public void Draw(SpriteBatch sb)
     {
-         TitleSceneBackgroundSprite.Scale = new Vector2(0.80f, 0.80f);
+        TitleSceneBackgroundSprite.Scale = new Vector2(0.80f, 0.80f);
 
         GameTitleSprite.CenterOrigin();
         GameTitleSprite.Scale = new Vector2(0.45f, 0.45f);

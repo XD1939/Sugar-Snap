@@ -24,16 +24,16 @@ public class EnemyTurnSystem
     {
         if (player.Has<Dead>())
             return;
-// Red lizards shoot destructible entities directly in front.
-Entity[] redLizards = EntityManager.GetAllEntities()
-    .Where(entity => entity.EntityType == EntityType.RedLizard)
-    .ToArray();
+        // Red lizards shoot destructible entities directly in front.
+        Entity[] redLizards = EntityManager.GetAllEntities()
+            .Where(entity => entity.EntityType == EntityType.RedLizard)
+            .ToArray();
 
-foreach (Entity lizard in redLizards)
-{
-    if (EntityManager.GetEntity(lizard.Id) != null)
-        BeamSystem.TryShootRedLizard(lizard);
-}
+        foreach (Entity lizard in redLizards)
+        {
+            if (EntityManager.GetEntity(lizard.Id) != null)
+                BeamSystem.TryShootRedLizard(lizard);
+        }
         Entity[] enemies = EntityManager
             .GetAllEntities()
             .Where(entity => entity.Has<EnemyMoveAI>())

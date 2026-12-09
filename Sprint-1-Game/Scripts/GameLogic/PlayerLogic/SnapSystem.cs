@@ -103,16 +103,16 @@ public class SnapSystem
         }
 
         // 8. Blue lizards attack.
-    // Blue lizards attack when player snaps.
-    Entity[] blueLizards = EntityManager.GetAllEntities()
-        .Where(entity => entity.EntityType == EntityType.BlueLizard)
-        .ToArray();
+        // Blue lizards attack when player snaps.
+        Entity[] blueLizards = EntityManager.GetAllEntities()
+            .Where(entity => entity.EntityType == EntityType.BlueLizard)
+            .ToArray();
 
-    foreach (Entity lizard in blueLizards)
-    {
-        if (EntityManager.GetEntity(lizard.Id) != null)
-            BeamSystem.TryShoot(lizard);
-    }
+        foreach (Entity lizard in blueLizards)
+        {
+            if (EntityManager.GetEntity(lizard.Id) != null)
+                BeamSystem.TryShoot(lizard);
+        }
 
         return true;
     }

@@ -14,7 +14,7 @@ public class TitleScene : Scene
     private UIFont Instruction;
     public override void Initialize()
     {
-        
+
         base.Initialize();
         Core.ExitOnEscape = false;
     }
@@ -22,7 +22,7 @@ public class TitleScene : Scene
     {
         UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
         Instruction = new UIFont(fontAtlas);
-        
+
 
         TextureAtlas textureAtlas = TextureAtlas.FromFile(Content, "Images/TitleScene-def.xml");
         TitleSceneBackground = new TitleSceneBackground(textureAtlas);
@@ -37,7 +37,7 @@ public class TitleScene : Scene
         {
             Core.ChangeScene(new GameScene());
         }
-        
+
     }
     public override void Draw(GameTime gameTime)
     {
@@ -47,13 +47,13 @@ public class TitleScene : Scene
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
         TitleSceneBackground.Draw(Core.SpriteBatch);
 
-        Instruction.Text ="Press Enter to Start";
+        Instruction.Text = "Press Enter to Start";
         Instruction.Scale = new Vector2(2f, 2f);
         Instruction.OriginEnum = UIFont.GenericOrigin.Center;
         Instruction.Pos = new Vector2(640, 400);
         Instruction.Color = Color.Gold;
-        Instruction.Draw( Core.SpriteBatch);
- 
+        Instruction.Draw(Core.SpriteBatch);
+
 
         // Always end the sprite batch when finished.
         Core.SpriteBatch.End();

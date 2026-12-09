@@ -14,8 +14,6 @@ public class Game1 : Core
     private static readonly int ScreenHeight = 720;
     private static readonly bool IsFullScreen = false;
     private static readonly Color BackgroundColor = Color.Black;
-    // private readonly Setup Setup;
-    // private SceneManager SceneManager;
 
     public Game1() : base(Name, ScreenWidth, ScreenHeight, IsFullScreen)
     {

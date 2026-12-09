@@ -89,9 +89,7 @@ public class EnemyMovementSystem
                 if (!Level.TileGrid.IsValidCoord(next))
                     continue;
 
-                // Allow the player coordinate to be the BFS destination.
-                if (next != target &&
-                    Level.EntityManager.HasComponentAt<Blocking>(next))
+                if (next != target &&Level.EntityManager.HasComponentAt<Blocking>(next))
                     continue;
 
                 previous.Add(next, current);

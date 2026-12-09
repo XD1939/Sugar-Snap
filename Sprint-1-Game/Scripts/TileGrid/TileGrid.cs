@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 
 public class TileGrid
 {
-    private readonly TileGridCell[,] _tileGridArray;
+    private readonly TileGridCell[,] TileGridArray;
 
     public int Width { get; }
     public int Height { get; }
@@ -16,7 +16,7 @@ public class TileGrid
         Width = width;
         Height = height;
 
-        _tileGridArray = new TileGridCell[Width, Height];
+        TileGridArray = new TileGridCell[Width, Height];
 
         for (int x = 0; x < Width; x++)
         {
@@ -24,7 +24,7 @@ public class TileGrid
             {
                 Point coord = new(x, y);
 
-                _tileGridArray[x, y] = new TileGridCell(
+                TileGridArray[x, y] = new TileGridCell(
                     coord,
                     TileType.Empty,
                     TileVisual.Default
@@ -44,7 +44,7 @@ public class TileGrid
         if (!IsValidCoord(coord))
             throw new ArgumentOutOfRangeException(nameof(coord));
 
-        return _tileGridArray[coord.X, coord.Y];
+        return TileGridArray[coord.X, coord.Y];
     }
 
     public void SetTileType(Point coord, TileType tileType)
@@ -64,8 +64,8 @@ public class TileGrid
         {
             for (int y = 0; y < Height; y++)
             {
-                clone._tileGridArray[x, y] =
-                    _tileGridArray[x, y].Clone();
+                clone.TileGridArray[x, y] =
+                    TileGridArray[x, y].Clone();
             }
         }
 

@@ -33,7 +33,6 @@ public class GameScene : Scene
 
     public override void Initialize()
     {
-        // LoadContent is called during base.Initialize().
         base.Initialize();
 
     }

@@ -39,30 +39,30 @@ public class TileRenderSystem
     }
 
     public void Draw(SpriteBatch spriteBatch)
-{
-    for (int y = 0; y < TileGrid.Height; y++)
     {
-        for (int x = 0; x < TileGrid.Width; x++)
+        for (int y = 0; y < TileGrid.Height; y++)
         {
-            TileGridCell cell = TileGrid.GetCell(new Point(x, y));
-            TileVisual visual = cell.TileVisual;
+            for (int x = 0; x < TileGrid.Width; x++)
+            {
+                TileGridCell cell = TileGrid.GetCell(new Point(x, y));
+                TileVisual visual = cell.TileVisual;
 
-            Sprite sprite = GetSprite(visual);
+                Sprite sprite = GetSprite(visual);
 
-            sprite.Scale = new Vector2(
-                (float)TileWidth / sprite.Region.Width,
-                (float)TileHeight / sprite.Region.Height
-            );
+                sprite.Scale = new Vector2(
+                    (float)TileWidth / sprite.Region.Width,
+                    (float)TileHeight / sprite.Region.Height
+                );
 
-            Vector2 position = Offset + new Vector2(
-                x * TileWidth,
-                y * TileHeight
-            );
+                Vector2 position = Offset + new Vector2(
+                    x * TileWidth,
+                    y * TileHeight
+                );
 
-            sprite.Draw(spriteBatch, position);
+                sprite.Draw(spriteBatch, position);
+            }
         }
     }
-}
 
     private Sprite GetSprite(TileVisual visual)
     {
