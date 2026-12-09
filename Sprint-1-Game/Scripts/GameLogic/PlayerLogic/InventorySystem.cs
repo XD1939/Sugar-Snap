@@ -62,7 +62,7 @@ public class InventorySystem
         Transform itemTransform = item.Get<Transform>();
 
         Point dropCoord = playerTransform.Coord +
-                          playerTransform.Facing.ToVector();
+                        playerTransform.Facing.ToVector();
 
         if (!TileGrid.IsValidCoord(dropCoord))
             return false;
