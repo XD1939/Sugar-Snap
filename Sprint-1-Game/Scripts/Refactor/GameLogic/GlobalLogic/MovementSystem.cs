@@ -13,7 +13,9 @@ public class MovementSystem
         EntityManager entityManager = level.EntityManager;
 
         HealthDamageSystem = healthDamageSystem;
-        TileInteractionSystem = new TileInteractionSystem(level.TileGrid);
+        TileInteractionSystem = new TileInteractionSystem(
+    level.TileGrid,
+    level.EntityManager);
 
         PushSystem pushSystem = new PushSystem(entityManager, TileInteractionSystem);
 

@@ -39,6 +39,21 @@ public static class EntityConfigs
         entity.Add(new Health(100));
         entity.Add(new Pushable());
         entity.Add(new Destructible());
+        entity.Add(new TerrainFiller(
+            TileVisual.WaterFilledRock,
+            TileVisual.PitFilledRock));
+    }
+
+    public static void ConfigurePumpkin(Entity entity)
+    {
+        entity.Add(new Movable());
+        entity.Add(new Blocking());
+        entity.Add(new Health(100));
+        entity.Add(new Pushable());
+        entity.Add(new Destructible());
+        entity.Add(new TerrainFiller(
+            TileVisual.WaterFilledPumpkin,
+            TileVisual.PitFilledPumpkin));
     }
     public static void ConfigureVine(Entity entity)
     {

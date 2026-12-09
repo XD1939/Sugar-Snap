@@ -1,4 +1,3 @@
-
 using System;
 using TexturePackerMonoGameDefinitions;
 
@@ -6,87 +5,53 @@ public static class TileVisualExtensions
 {
     public static TileVisual FromCsvToken(string token)
     {
-        switch (token)
+        return token switch
         {
-            case "Default":
-                return TileVisual.Default;
-            case "Dirt":
-                return TileVisual.Dirt;
-            case "Grass":
-                return TileVisual.Grass;
-            case "Brick":
-                return TileVisual.Brick;
-            case "MossyBrick":
-                return TileVisual.MossyBrick;
-            case "Pit":
-                return TileVisual.Pit;
-            case "Lava":
-                return TileVisual.Lava;
-            case "Water":
-                return TileVisual.Water;
-            case "Ice":
-                return TileVisual.Ice;
-            case "WaterFilledRock":
-                return TileVisual.WaterFilledRock;
-            case "WaterFilledPumpkin":
-                return TileVisual.WaterFilledPumpkin;
-            case "LavaFilledRock":
-                return TileVisual.LavaFilledRock;
-            case "LavaFilledPumpkin":
-                return TileVisual.LavaFilledPumpkin;
-
-            default:
-                throw new FormatException(
-                    $"Unknown tile visual token: {token}");
-        }
+            "Default" => TileVisual.Default,
+            "Dirt" => TileVisual.Dirt,
+            "Grass" => TileVisual.Grass,
+            "Brick" => TileVisual.Brick,
+            "MossyBrick" => TileVisual.MossyBrick,
+            "Pit" => TileVisual.Pit,
+            "Lava" => TileVisual.Lava,
+            "Water" => TileVisual.Water,
+            "Ice" => TileVisual.Ice,
+            "WaterFilledRock" => TileVisual.WaterFilledRock,
+            "WaterFilledPumpkin" => TileVisual.WaterFilledPumpkin,
+            "LavaFilledRock" => TileVisual.LavaFilledRock,
+            "LavaFilledPumpkin" => TileVisual.LavaFilledPumpkin,
+            "PitFilledRock" => TileVisual.PitFilledRock,
+            "PitFilledPumpkin" => TileVisual.PitFilledPumpkin,
+            _ => throw new FormatException($"Unknown tile visual token: {token}")
+        };
     }
 
     public static string ToSpriteKey(this TileVisual visual)
     {
-        switch (visual)
+        return visual switch
         {
-            case TileVisual.Default:
-            case TileVisual.Dirt:
-                return RegionName.Tile_dirt;
-
-            case TileVisual.Brick:
-                return RegionName.Tile_brick;
-
-            case TileVisual.MossyBrick:
-                return RegionName.Tile_mossyBrick;
-
-            case TileVisual.Pit:
-                return RegionName.Tile_pit;
-
-            case TileVisual.Ice:
-                return RegionName.Tile_ice;
-
-            default:
-                return null;
-        }
+            TileVisual.Default => RegionName.Tile_dirt,
+            TileVisual.Dirt => RegionName.Tile_dirt,
+            TileVisual.Brick => RegionName.Tile_brick,
+            TileVisual.MossyBrick => RegionName.Tile_mossyBrick,
+            TileVisual.Pit => RegionName.Tile_pit,
+            TileVisual.Ice => RegionName.Tile_ice,
+            TileVisual.PitFilledRock => RegionName.Tile_stoneInPit,
+            TileVisual.PitFilledPumpkin => RegionName.Tile_pumpkinInPit,
+            _ => null
+        };
     }
 
     public static string ToAnimationKey(this TileVisual visual)
     {
-        switch (visual)
+        return visual switch
         {
-            case TileVisual.Grass:
-                return "Grass-animation";
-
-            case TileVisual.Lava:
-                return "Lava-animation";
-
-            case TileVisual.Water:
-                return "Water-animation";
-
-            case TileVisual.WaterFilledRock:
-                return "StoneInWater-animation";
-
-            case TileVisual.WaterFilledPumpkin:
-                return "PumpkinInWater-animation";
-
-            default:
-                return null;
-        }
+            TileVisual.Grass => "Grass-animation",
+            TileVisual.Lava => "Lava-animation",
+            TileVisual.Water => "Water-animation",
+            TileVisual.WaterFilledRock => "StoneInWater-animation",
+            TileVisual.WaterFilledPumpkin => "PumpkinInWater-animation",
+            _ => null
+        };
     }
 }

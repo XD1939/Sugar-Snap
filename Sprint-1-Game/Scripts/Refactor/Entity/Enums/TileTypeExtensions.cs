@@ -15,6 +15,9 @@ public static class TileTypeExtensions
             TileType.Lava => "Lava",
             TileType.Water => "Water",
             TileType.Ice => "Ice",
+            TileType.WaterFilled => "WaterFilled",
+            TileType.LavaFilled => "LavaFilled",
+            TileType.PitFilled => "PitFilled",
             _ => throw new ArgumentOutOfRangeException(nameof(tileType))
         };
     }
@@ -32,6 +35,9 @@ public static class TileTypeExtensions
             "Lava" => TileType.Lava,
             "Water" => TileType.Water,
             "Ice" => TileType.Ice,
+            "WaterFilled" => TileType.WaterFilled,
+            "LavaFilled" => TileType.LavaFilled,
+            "PitFilled" => TileType.PitFilled,
             _ => throw new ArgumentException(
                 $"Unknown tile type: {value}", nameof(value))
         };

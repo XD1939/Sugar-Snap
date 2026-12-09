@@ -90,7 +90,7 @@ public class EntityFactory
                 EntityConfigs.ConfigureBugs(entity);
                 break;
             case EntityType.Pumpkin:
-                EntityConfigs.ConfigureRock(entity);
+                EntityConfigs.ConfigurePumpkin(entity);
                 break;
             case EntityType.Vine:
                 EntityConfigs.ConfigureVine(entity);

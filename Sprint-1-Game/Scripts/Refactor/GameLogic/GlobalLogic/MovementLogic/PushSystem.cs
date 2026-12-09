@@ -1,16 +1,17 @@
+using System.Linq;
 using Microsoft.Xna.Framework;
 
 public class PushSystem
 {
-    private readonly EntityManager _entityManager;
-    private readonly TileInteractionSystem _tileInteractionSystem;
+    private readonly EntityManager EntityManager;
+    private readonly TileInteractionSystem TileInteractionSystem;
 
     public PushSystem(
         EntityManager entityManager,
         TileInteractionSystem tileInteractionSystem)
     {
-        _entityManager = entityManager;
-        _tileInteractionSystem = tileInteractionSystem;
+        EntityManager = entityManager;
+        TileInteractionSystem = tileInteractionSystem;
     }
 
     public bool TryPush(Entity entity, Direction facing)
@@ -21,10 +22,10 @@ public class PushSystem
         Transform transform = entity.Get<Transform>();
         Point destination = transform.Coord + facing.ToVector();
 
-        if (!_tileInteractionSystem.CanEnter(entity, destination))
+        if (!TileInteractionSystem.CanPushInto(entity, destination))
             return false;
 
-        foreach (Entity other in _entityManager.GetEntitiesAt(destination))
+        foreach (Entity other in EntityManager.GetEntitiesAt(destination).ToArray())
         {
             if (other.Id == entity.Id)
                 continue;
@@ -33,7 +34,17 @@ public class PushSystem
                 return false;
         }
 
-        _entityManager.UpdateCoord(entity, destination);
+        TileType destinationType = TileInteractionSystem.GetTileType(destination);
+
+        if (destinationType == TileType.Water ||
+            destinationType == TileType.Pit)
+        {
+            TileInteractionSystem.FillTile(entity, destination);
+            EntityManager.RemoveEntity(entity.Id);
+            return true;
+        }
+
+        EntityManager.UpdateCoord(entity, destination);
         return true;
     }
 }

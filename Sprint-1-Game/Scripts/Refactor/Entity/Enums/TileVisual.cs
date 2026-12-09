@@ -12,5 +12,7 @@ public enum TileVisual
     WaterFilledRock,
     WaterFilledPumpkin,
     LavaFilledRock,
-    LavaFilledPumpkin
+    LavaFilledPumpkin,
+    PitFilledRock,
+    PitFilledPumpkin
 }

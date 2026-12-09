@@ -1,4 +1,3 @@
-
 using Microsoft.Xna.Framework;
 using Scripts.Game;
 
@@ -21,39 +20,49 @@ public class VineGrowthSystem
     public bool TryGrow(Entity seed)
     {
         Transform transform = seed.Get<Transform>();
-
         Point coord = transform.Coord;
-        Point offset = transform.Facing.ToVector();
+
+        if (!TileGrid.IsValidCoord(coord))
+            return false;
+
+        if (TileGrid.GetCell(coord).TileType != TileType.Dirt)
+            return false;
+
+        Direction facing = transform.Facing;
+        Point offset = facing.ToVector();
 
         EntityManager.RemoveEntity(seed.Id);
-
-        CreateVine(coord, transform.Facing);
+        CreateVine(coord, facing);
 
         Point nextCoord = coord + offset;
-        bool grew = false;
 
         while (TileGrid.IsValidCoord(nextCoord))
         {
             if (EntityManager.HasComponentAt<Blocking>(nextCoord))
                 break;
 
-            CreateVine(nextCoord, transform.Facing);
+            TileGridCell cell = TileGrid.GetCell(nextCoord);
 
-            grew = true;
+            if (cell.TileType == TileType.Ice)
+            {
+                cell.TileType = TileType.Dirt;
+                cell.TileVisual = TileVisual.Dirt;
+                break;
+            }
+
+            if (!EntityManager.HasComponentAt<VineGrowth>(nextCoord))
+                CreateVine(nextCoord, facing);
+
             nextCoord += offset;
         }
+        CreateVine(nextCoord, facing);
 
-        return grew;
+        return true;
     }
 
     private void CreateVine(Point coord, Direction facing)
     {
-        EntityData vineData = new(
-            EntityType.Vine,
-            coord,
-            facing
-        );
-
+        EntityData vineData = new(EntityType.Vine, coord, facing);
         EntityFactory.CreateEntity(vineData);
     }
 }

@@ -30,7 +30,10 @@ public class SnapSystem
 
         VineGrowthSystem = new VineGrowthSystem(TileGrid, EntityManager, entityFactory);
 
-        PumpkinGrowthSystem = new PumpkinGrowthSystem(entityFactory, EntityManager);
+        PumpkinGrowthSystem = new PumpkinGrowthSystem(
+    entityFactory,
+    EntityManager,
+    TileGrid);
 
         BeamSystem = new BeamSystem(TileGrid, EntityManager, healthSystem);
         BugRotationSystem = new BugRotationSystem(EntityManager);
