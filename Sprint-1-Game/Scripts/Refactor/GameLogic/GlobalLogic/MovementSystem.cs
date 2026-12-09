@@ -6,9 +6,9 @@ public class MovementSystem
     private readonly TileInteractionSystem TileInteractionSystem;
     private readonly MovementStepSystem MovementStepSystem;
     private readonly SlidingSystem SlidingSystem;
-    private readonly HealthSystem HealthSystem;
+    private readonly HealthDamageSystem HealthSystem;
 
-    public MovementSystem(Level level, HealthSystem healthSystem)
+    public MovementSystem(Level level, HealthDamageSystem healthSystem)
     {
         EntityManager entityManager = level.EntityManager;
 

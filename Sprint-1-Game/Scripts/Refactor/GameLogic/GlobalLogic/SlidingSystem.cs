@@ -4,12 +4,12 @@ public class SlidingSystem
 {
     private readonly MovementStepSystem _movementStepSystem;
     private readonly TileInteractionSystem _tileInteractionSystem;
-    private readonly HealthSystem _healthSystem;
+    private readonly HealthDamageSystem _healthSystem;
 
     public SlidingSystem(
         MovementStepSystem movementStepSystem,
         TileInteractionSystem tileInteractionSystem,
-        HealthSystem healthSystem)
+        HealthDamageSystem healthSystem)
     {
         _movementStepSystem = movementStepSystem;
         _tileInteractionSystem = tileInteractionSystem;

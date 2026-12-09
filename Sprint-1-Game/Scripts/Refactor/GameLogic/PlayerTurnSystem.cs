@@ -7,7 +7,7 @@ public class PlayerTurnSystem
     private readonly EnemyAttackSystem EnemyAttackSystem;
     private readonly EnemyMovementSystem EnemyMovementSystem;
 
-    public PlayerTurnSystem(Level level, HealthSystem healthSystem)
+    public PlayerTurnSystem(Level level, HealthDamageSystem healthSystem)
     {
         EntityManager = level.EntityManager;
 

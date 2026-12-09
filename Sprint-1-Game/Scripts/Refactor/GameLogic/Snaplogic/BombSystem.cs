@@ -6,13 +6,13 @@ public class BombSystem
 {
     private readonly TileGrid TileGrid;
     private readonly EntityManager EntityManager;
-    private readonly DamageSystem DamageSystem;
+    private readonly HealthDamageSystem HealthDamageSystem;
 
-    public BombSystem(TileGrid tileGrid, EntityManager entityManager, HealthSystem healthSystem)
+    public BombSystem(TileGrid tileGrid, EntityManager entityManager, HealthDamageSystem healthDamageSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;
-        DamageSystem = new DamageSystem(healthSystem);
+        HealthDamageSystem = healthDamageSystem;
     }
 
     public bool TryExplode(Entity bomb)
@@ -72,7 +72,7 @@ public class BombSystem
                             continue;
                         }
 
-                        DamageSystem.ApplyDamage(currentBomb, target);
+                        HealthDamageSystem.ApplyDamage(currentBomb, target);
                     }
                 }
             }

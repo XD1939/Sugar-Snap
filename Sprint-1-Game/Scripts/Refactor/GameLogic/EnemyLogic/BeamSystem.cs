@@ -10,7 +10,7 @@ public class BeamSystem
 
     public IReadOnlyList<Point> LastBeamPath { get; private set; } = new List<Point>();
 
-    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthSystem healthSystem)
+    public BeamSystem(TileGrid tileGrid, EntityManager entityManager, HealthDamageSystem healthSystem)
     {
         TileGrid = tileGrid;
         EntityManager = entityManager;

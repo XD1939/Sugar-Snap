@@ -3,11 +3,11 @@ using Microsoft.Xna.Framework;
 
 public class EnemyAttackSystem
 {
-    private readonly DamageSystem DamageSystem;
+    private readonly HealthDamageSystem HealthDamageSystem;
 
-    public EnemyAttackSystem(EntityManager entityManager, HealthSystem healthSystem)
+    public EnemyAttackSystem(EntityManager entityManager, HealthDamageSystem healthDamageSystem)
     {
-        DamageSystem = new DamageSystem(healthSystem);
+        HealthDamageSystem = healthDamageSystem;
     }
 
     public bool TryAttack(Entity enemy, Entity player)
@@ -27,7 +27,7 @@ public class EnemyAttackSystem
         if (distance > attack.Range)
             return false;
 
-        DamageSystem.ApplyDamage(enemy, player);
+        HealthDamageSystem.ApplyDamage(enemy, player);
 
         return true;
     }

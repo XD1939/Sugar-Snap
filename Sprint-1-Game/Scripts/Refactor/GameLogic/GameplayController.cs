@@ -6,14 +6,14 @@ using Scripts.Game;
 public class GameplayController
 {
     private Level Level;
+    private PlayerTurnSystem PlayerTurnSystem;
     private MovementSystem MovementSystem;
     private InventorySystem InventorySystem;
     private SnapSystem SnapSystem;
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
     public event Action PlayerDied;
-    private HealthSystem _healthSystem;
-    private DamageSystem _damageSystem;
+    private HealthDamageSystem HealthSystem;
     public GameplayController(Level level, CommandHistory commandHistory)
     {
         CommandHistory = commandHistory;
@@ -22,17 +22,17 @@ public class GameplayController
 
     public void SetLevel(Level level)
     {
-         if (_healthSystem != null)
-        _healthSystem.EntityDied -= OnEntityDied;
+         if (HealthSystem != null)
+        HealthSystem.EntityDied -= OnEntityDied;
 
         Level = level;
-        _healthSystem = new HealthSystem(Level.EntityManager);
-        _healthSystem.EntityDied += OnEntityDied;
+        HealthSystem = new HealthDamageSystem(Level.EntityManager);
+        HealthSystem.EntityDied += OnEntityDied;
 
-        MovementSystem = new MovementSystem(Level, _healthSystem);
+        MovementSystem = new MovementSystem(Level, HealthSystem);
         InventorySystem = new InventorySystem(Level);
-        SnapSystem = new SnapSystem(Level, _healthSystem);
-        EnemyTurnSystem = new EnemyTurnSystem(Level, _healthSystem);
+        SnapSystem = new SnapSystem(Level, HealthSystem);
+        EnemyTurnSystem = new EnemyTurnSystem(Level, HealthSystem);
     }
     private void OnEntityDied(Entity entity)
     {

@@ -14,7 +14,7 @@ public class EnemyMovementSystem
         Direction.West
     };
 
-    public EnemyMovementSystem(Level level, HealthSystem healthSystem)
+    public EnemyMovementSystem(Level level, HealthDamageSystem healthSystem)
     {
         MovementSystem = new MovementSystem(level, healthSystem);
     }

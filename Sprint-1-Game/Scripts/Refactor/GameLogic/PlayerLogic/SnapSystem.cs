@@ -15,7 +15,7 @@ public class SnapSystem
     private readonly BeamSystem BeamSystem;
     private readonly BugRotationSystem BugRotationSystem;
 
-    public SnapSystem(Level level, HealthSystem healthSystem)
+    public SnapSystem(Level level, HealthDamageSystem healthSystem)
     {
         TileGrid = level.TileGrid;
         EntityManager = level.EntityManager;
