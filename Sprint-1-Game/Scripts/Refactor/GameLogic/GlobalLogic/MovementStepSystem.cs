@@ -2,18 +2,18 @@ using Microsoft.Xna.Framework;
 
 public class MovementStepSystem
 {
-    private readonly EntityManager _entityManager;
-    private readonly TileInteractionSystem _tileInteractionSystem;
-    private readonly PushSystem _pushSystem;
+    private readonly EntityManager EntityManager;
+    private readonly TileInteractionSystem TileInteractionSystem;
+    private readonly PushSystem PushSystem;
 
     public MovementStepSystem(
         EntityManager entityManager,
         TileInteractionSystem tileInteractionSystem,
         PushSystem pushSystem)
     {
-        _entityManager = entityManager;
-        _tileInteractionSystem = tileInteractionSystem;
-        _pushSystem = pushSystem;
+        EntityManager = entityManager;
+        TileInteractionSystem = tileInteractionSystem;
+        PushSystem = pushSystem;
     }
 
     public bool TryMoveStep(
@@ -25,10 +25,10 @@ public class MovementStepSystem
     {
         pushedEntity = null;
 
-        if (!_tileInteractionSystem.CanEnter(entity, destination))
+        if (!TileInteractionSystem.CanEnter(entity, destination))
             return false;
 
-        foreach (Entity other in _entityManager.GetEntitiesAt(destination))
+        foreach (Entity other in EntityManager.GetEntitiesAt(destination))
         {
             if (other.Id == entity.Id || !other.Has<Blocking>())
                 continue;
@@ -36,13 +36,13 @@ public class MovementStepSystem
             if (!allowPush || !other.Has<Pushable>())
                 return false;
 
-            if (!_pushSystem.TryPush(other, facing))
+            if (!PushSystem.TryPush(other, facing))
                 return false;
 
             pushedEntity = other;
         }
 
-        _entityManager.UpdateCoord(entity, destination);
+        EntityManager.UpdateCoord(entity, destination);
         return true;
     }
 }
