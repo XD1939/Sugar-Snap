@@ -32,6 +32,7 @@ public class TileInteractionSystem
         return true;
     }
 
+
     public bool CanPushInto(Entity entity, Point coord)
     {
         if (!TileGrid.IsValidCoord(coord))
@@ -39,14 +40,14 @@ public class TileInteractionSystem
 
         TileType tileType = TileGrid.GetCell(coord).TileType;
 
-        if (tileType == TileType.Lava)
-            return false;
-
-        if (tileType == TileType.Water || tileType == TileType.Pit)
-            return entity.Has<TerrainFiller>();
+        if (tileType == TileType.Lava ||
+            tileType == TileType.Water ||
+            tileType == TileType.Pit)
+            return true;
 
         return CanEnter(entity, coord);
     }
+
 
     public void FillTile(Entity entity, Point coord)
     {

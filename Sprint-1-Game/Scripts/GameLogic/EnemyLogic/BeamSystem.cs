@@ -65,4 +65,43 @@ public class BeamSystem
 
         return true;
     }
+
+public bool TryShootRedLizard(Entity shooter)
+{
+    if (shooter.EntityType != EntityType.RedLizard)
+        return false;
+
+    if (!shooter.Has<BeamShooter>() || !shooter.Has<Attack>())
+        return false;
+
+    Transform transform = shooter.Get<Transform>();
+
+    Point offset = transform.Facing.ToVector();
+    Point targetCoord = transform.Coord + offset;
+
+    if (!TileGrid.IsValidCoord(targetCoord))
+        return false;
+
+    Entity[] targets = EntityManager
+        .GetEntitiesAt(targetCoord)
+        .Where(entity => entity.Id != shooter.Id)
+        .ToArray();
+
+    bool hasDestructible = false;
+
+    foreach (Entity target in targets)
+    {
+        if (target.Has<Destructible>())
+        {
+            hasDestructible = true;
+            break;
+        }
+    }
+
+    if (!hasDestructible)
+        return false;
+
+    return TryShoot(shooter);
+}
+
 }

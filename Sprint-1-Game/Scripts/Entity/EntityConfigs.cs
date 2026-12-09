@@ -101,6 +101,7 @@ public static class EntityConfigs
         entity.Add(new Attack(100));
         entity.Add(new Health(100));
         entity.Add(new Destructible());
+        entity.Add(new Pushable());
         entity.Add(new BeamShooter());
     }
     public static void ConfigureRedLizard(Entity entity)
@@ -110,6 +111,7 @@ public static class EntityConfigs
         entity.Add(new Attack(100));
         entity.Add(new Health(100));
         entity.Add(new Destructible());
+        entity.Add(new Pushable());
         entity.Add(new BeamShooter());
     }
     public static void ConfigureBat(Entity entity)

@@ -37,7 +37,8 @@ public class PushSystem
         TileType destinationType = TileInteractionSystem.GetTileType(destination);
 
         if (destinationType == TileType.Water ||
-            destinationType == TileType.Pit)
+            destinationType == TileType.Pit ||
+            destinationType == TileType.Lava)
         {
             TileInteractionSystem.FillTile(entity, destination);
             EntityManager.RemoveEntity(entity.Id);

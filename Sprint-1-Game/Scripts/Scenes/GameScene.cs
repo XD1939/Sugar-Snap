@@ -47,8 +47,8 @@ public class GameScene : Scene
             Level,
             atlas,
             fontAtlas,
-            GridSize.X+10,
-            GridSize.Y+10,
+            GridSize.X,
+            GridSize.Y,
             Vector2.Zero);
 
     }

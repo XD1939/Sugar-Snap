@@ -6,6 +6,7 @@ public class EnemyTurnSystem
     private readonly EntityManager EntityManager;
     private readonly EnemyAttackSystem EnemyAttackSystem;
     private readonly EnemyMovementSystem EnemyMovementSystem;
+    private readonly BeamSystem BeamSystem;
 
     public EnemyTurnSystem(Level level, HealthDamageSystem healthSystem)
     {
@@ -13,13 +14,26 @@ public class EnemyTurnSystem
 
         EnemyAttackSystem = new EnemyAttackSystem(EntityManager, healthSystem);
         EnemyMovementSystem = new EnemyMovementSystem(level, healthSystem);
+        BeamSystem = new BeamSystem(
+    level.TileGrid,
+    EntityManager,
+    healthSystem);
     }
 
     public void TakeTurn(Entity player, bool wasSnap)
     {
         if (player.Has<Dead>())
             return;
+// Red lizards shoot destructible entities directly in front.
+Entity[] redLizards = EntityManager.GetAllEntities()
+    .Where(entity => entity.EntityType == EntityType.RedLizard)
+    .ToArray();
 
+foreach (Entity lizard in redLizards)
+{
+    if (EntityManager.GetEntity(lizard.Id) != null)
+        BeamSystem.TryShootRedLizard(lizard);
+}
         Entity[] enemies = EntityManager
             .GetAllEntities()
             .Where(entity => entity.Has<EnemyMoveAI>())
