@@ -19,6 +19,7 @@ public class GameScene : Scene
     private GameplayController GameplayController;
     private RenderController RenderController;
     private CommandHistory CommandHistory = new();
+    private Point GridSize = new Point(64,64);
     public void LoadLevelFromCsv(string filePath)
     {
         LevelFileParser parser = new();
@@ -44,8 +45,8 @@ public class GameScene : Scene
             Level,
             atlas,
             fontAtlas,
-            64,
-            64,
+            GridSize.X,
+            GridSize.Y,
             Vector2.Zero);
 
     }
@@ -54,10 +55,6 @@ public class GameScene : Scene
         bool inputReceived = CheckKeyboardInput();
         RenderController.Update(gameTime);
 
-        // if (inputReceived)
-        // {
-        //     Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height));
-        // }
     }
 
     private bool CheckKeyboardInput()

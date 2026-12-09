@@ -2,28 +2,33 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGameLibrary;
+using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Scenes;
+using Scripts.GameComponents;
 
 namespace Refactor.Scenes;
 
 public class TitleScene : Scene
 {
+    private TitleSceneBackground TitleSceneBackground;
+    private UIFont Instruction;
     public override void Initialize()
     {
-        // LoadContent is called during base.Initialize().
+        
         base.Initialize();
-
-        // While on the title screen, we can enable exit on escape so the player
-        // can close the game by pressing the escape key.
         Core.ExitOnEscape = false;
     }
     public override void LoadContent()
     {
-        // Load the font for the standard text.
-        // _font = Core.Content.Load<SpriteFont>("fonts/04B_30");
+        UIFontAtlas fontAtlas = UIFontAtlas.FromFile(Content, "DungeonFont", "Font/DungeonDepths-owJWV");
+        Instruction = new UIFont(fontAtlas);
+        
 
-        // // Load the font for the title text.
-        // _font5x = Content.Load<SpriteFont>("fonts/04B_30_5x");
+        TextureAtlas textureAtlas = TextureAtlas.FromFile(Content, "Images/TitleScene-def.xml");
+        TitleSceneBackground = new TitleSceneBackground(textureAtlas);
+        TitleSceneBackground.init(
+        new Point(Core.GraphicsDevice.Viewport.Width,
+                  Core.GraphicsDevice.Viewport.Height));
     }
     public override void Update(GameTime gameTime)
     {
@@ -32,10 +37,7 @@ public class TitleScene : Scene
         {
             Core.ChangeScene(new GameScene());
         }
-        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.L))
-        {
-            Core.ChangeScene(new LevelEiditorScene());
-        }
+        
     }
     public override void Draw(GameTime gameTime)
     {
@@ -43,12 +45,15 @@ public class TitleScene : Scene
 
         // Begin the sprite batch to prepare for rendering.
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        TitleSceneBackground.Draw(Core.SpriteBatch);
 
-        // The color to use for the drop shadow text.
-        Color dropShadowColor = Color.Black * 0.5f;
-
-        // Draw the Dungeon text slightly offset from it is original position and
-        // with a transparent color to give it a drop shadow.
+        Instruction.Text ="Press Enter to Start";
+        Instruction.Scale = new Vector2(2f, 2f);
+        Instruction.OriginEnum = UIFont.GenericOrigin.Center;
+        Instruction.Pos = new Vector2(640, 400);
+        Instruction.Color = Color.Gold;
+        Instruction.Draw( Core.SpriteBatch);
+ 
 
         // Always end the sprite batch when finished.
         Core.SpriteBatch.End();

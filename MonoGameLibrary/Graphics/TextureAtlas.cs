@@ -103,7 +103,7 @@ public class TextureAtlas
                     }
                 }
 
-                var animationElements = root.Element("Animations").Elements("Animation");
+                var animationElements = root.Element("Animations")?.Elements("Animation");
 
                 if (animationElements != null)
                 {

@@ -1,0 +1,19 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas>
+    <Texture>images/TitleScene</Texture>
+
+    <Regions>
+        <Region name="GameTitle" x="1672" y="0" width="2172" height="720" />
+        <Region name="TitleSceneBackground" x="0" y="0" width="1672" height="941" />
+    </Regions>
+
+    <Animations>
+        <Animation name="GameTitle" delay="200">
+            <Frame region="GameTitle" />
+        </Animation>
+
+        <Animation name="TitleSceneBackground" delay="200">
+            <Frame region="TitleSceneBackground" />
+        </Animation>
+    </Animations>
+</TextureAtlas>
