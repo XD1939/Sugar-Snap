@@ -13,7 +13,7 @@ public class TileInteractionSystem
 
     public bool HasVineAt(Point coord)
     {
-        return EntityManager.HasComponentAt<VineGrowth>(coord);
+        return EntityManager.HasComponentAt<Vine>(coord);
     }
 
     public bool CanEnter(Entity entity, Point coord)
@@ -74,7 +74,6 @@ public class TileInteractionSystem
         if (!TileGrid.IsValidCoord(coord))
             return TileInteractionResult.Death;
 
-        // Vine makes dangerous terrain safe to walk on.
         if (HasVineAt(coord))
             return TileInteractionResult.None;
 

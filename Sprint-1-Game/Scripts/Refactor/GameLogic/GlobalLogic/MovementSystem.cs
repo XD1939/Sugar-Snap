@@ -77,6 +77,8 @@ public class MovementSystem
             case TileInteractionResult.Slide:
                 SlidingSystem.Slide(entity, facing);
                 break;
+            case TileInteractionResult.None:
+                break;
         }
     }
 }

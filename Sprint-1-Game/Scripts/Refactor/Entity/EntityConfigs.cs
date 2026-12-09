@@ -57,7 +57,7 @@ public static class EntityConfigs
     }
     public static void ConfigureVine(Entity entity)
     {
-
+        entity.Add(new Vine());
     }
 
     public static void ConfigureBugs(Entity entity)

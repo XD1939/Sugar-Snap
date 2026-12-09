@@ -37,8 +37,7 @@ public class SlidingSystem
                 return;
             }
 
-            TileInteractionResult interaction =
-                TileInteractionSystem.GetInteraction(entity, destination);
+            TileInteractionResult interaction = TileInteractionSystem.GetInteraction(entity, destination);
 
             if (interaction == TileInteractionResult.Death)
             {
