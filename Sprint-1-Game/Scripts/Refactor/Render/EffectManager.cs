@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary.Graphics;
 
 public class EffectManager
@@ -55,7 +56,7 @@ public class EffectManager
         Effects.RemoveAll(effect =>effect.Elapsed >= effect.Duration);
     }
 
-    public void Draw(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch)
     {
         foreach (VisualEffect effect in Effects)
         {

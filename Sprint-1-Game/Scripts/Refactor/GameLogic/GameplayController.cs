@@ -7,11 +7,12 @@ public class GameplayController
 {
     private Level Level;
     private PlayerTurnSystem PlayerTurnSystem;
+    private TileInteractionSystem TileInteractionSystem;
     private MovementSystem MovementSystem;
     private EnemyTurnSystem EnemyTurnSystem;
     private readonly CommandHistory CommandHistory;
     public event Action PlayerDied;
-    private HealthDamageSystem HealthSystem;
+    private HealthDamageSystem HealthDamageSystem;
     public GameplayController(Level level, CommandHistory commandHistory)
     {
         CommandHistory = commandHistory;
@@ -20,16 +21,16 @@ public class GameplayController
 
     public void SetLevel(Level level)
     {
-         if (HealthSystem != null)
-        HealthSystem.EntityDied -= OnEntityDied;
+         if (HealthDamageSystem != null)
+        HealthDamageSystem.EntityDied -= OnEntityDied;
 
         Level = level;
-        HealthSystem = new HealthDamageSystem(Level.EntityManager);
-        HealthSystem.EntityDied += OnEntityDied;
-
-        MovementSystem = new MovementSystem(Level, HealthSystem);
-        PlayerTurnSystem = new PlayerTurnSystem(Level, HealthSystem);
-        EnemyTurnSystem = new EnemyTurnSystem(Level, HealthSystem);
+        HealthDamageSystem = new HealthDamageSystem(Level.EntityManager);
+        HealthDamageSystem.EntityDied += OnEntityDied;
+        TileInteractionSystem = new TileInteractionSystem(Level.TileGrid);
+        MovementSystem = new MovementSystem(Level, HealthDamageSystem);
+        PlayerTurnSystem = new PlayerTurnSystem(Level, HealthDamageSystem, TileInteractionSystem);
+        EnemyTurnSystem = new EnemyTurnSystem(Level, HealthDamageSystem);
     }
     private void OnEntityDied(Entity entity)
     {

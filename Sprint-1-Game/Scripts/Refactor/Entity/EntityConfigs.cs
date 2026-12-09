@@ -55,6 +55,7 @@ public static class EntityConfigs
         entity.Add(new Blocking());
         entity.Add(new Attack(100));
         entity.Add(new Explosive());
+        entity.Add(new Pushable());
         entity.Add(new Pickable());
     }
 

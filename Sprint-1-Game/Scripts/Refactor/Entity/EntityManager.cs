@@ -66,7 +66,16 @@ public class EntityManager
 
         return entityIds.Select(id => Entities[id]);
     }
+    public bool HasComponentAt<T>(Point position) where T : class, IComponent
+    {
+        foreach (Entity entity in GetEntitiesAt(position))
+        {
+            if (entity.Has<T>())
+                return true;
+        }
 
+        return false;
+    }
     public void AddToSpatialIndex(Entity entity)
     {
         Point Coord = entity.Get<Transform>().Coord;

@@ -8,11 +8,11 @@ public class InventorySystem
     private readonly TileGrid TileGrid;
     private readonly EntityManager EntityManager;
     private readonly TileInteractionSystem TileInteractionSystem;
-    public InventorySystem(Level level)
+    public InventorySystem(Level level, TileInteractionSystem tileInteractionSystem)
     {
         TileGrid = level.TileGrid;
         EntityManager = level.EntityManager;
-       // _tileInteractionSystem = tileInteractionSystem;
+        TileInteractionSystem = tileInteractionSystem;
     }
 
     public bool TryPickUp(Entity player)
@@ -58,10 +58,11 @@ public class InventorySystem
         Transform itemTransform = item.Get<Transform>();
 
         Point dropCoord = playerTransform.Coord + playerTransform.Facing.ToVector();
-
+        if(EntityManager.HasComponentAt<Blocking>(dropCoord)) return false;
         if (!TileGrid.IsValidCoord(dropCoord)) return false;
         if (!TileInteractionSystem.CanEnter(item, dropCoord))
             return false;
+        
         inventory.EmptySlot(inventoryIdx);
 
         itemTransform.Facing = playerTransform.Facing;

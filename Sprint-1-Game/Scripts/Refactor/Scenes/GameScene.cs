@@ -47,7 +47,7 @@ public class GameScene : Scene
             64,
             64,
             Vector2.Zero);
-        Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
+        //Console.WriteLine($"{Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height)}");
 
     }
     public override void Update(GameTime gameTime)
@@ -55,10 +55,10 @@ public class GameScene : Scene
         bool inputReceived = CheckKeyboardInput();
         RenderController.Update(gameTime);
 
-        if (inputReceived)
-        {
-            Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height));
-        }
+        // if (inputReceived)
+        // {
+        //     Console.WriteLine(Level.EntityManager.ToString(Level.TileGrid.Width, Level.TileGrid.Height));
+        // }
     }
 
     private bool CheckKeyboardInput()
