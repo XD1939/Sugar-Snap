@@ -14,13 +14,15 @@ public class Game1 : Core
     private static readonly int ScreenHeight = 720;
     private static readonly bool IsFullScreen = false;
     private static readonly Color BackgroundColor = Color.Black;
-
+    Gum.GumService GumUI => Gum.GumService.Default;
     public Game1() : base(Name, ScreenWidth, ScreenHeight, IsFullScreen)
     {
     }
 
     protected override void Initialize()
     {
+        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
+
         ChangeScene(new TitleScene());
         base.Initialize();
     }
@@ -33,7 +35,7 @@ public class Game1 : Core
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(BackgroundColor);
-
+        Gum.GumService.Default.Draw();
         SpriteBatch.Begin(SpriteSortMode.FrontToBack);
 
         SpriteBatch.End();

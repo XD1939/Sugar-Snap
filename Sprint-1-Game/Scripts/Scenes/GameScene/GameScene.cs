@@ -7,8 +7,12 @@ using MonoGameLibrary;
 using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
+using Gum.Wireframe;
 using Scripts.Game;
 using Scripts.GameComponents;
+using Gum;
+using GUMProject.Screens;
+using Gum.Managers;
 
 namespace Refactor.Scenes;
 
@@ -24,6 +28,7 @@ public class GameScene : Scene
     private Point CurrentWindowSize => new Point(Core.GraphicsDevice.Viewport.Width, Core.GraphicsDevice.Viewport.Height);
     private int CurrentLevelIndex = 1;
     private const int TotalLevels = 11;
+    private GraphicalUiElement Screen;
     public void LoadLevelFromCsv(string filePath)
     {
         LevelFileParser parser = new();
@@ -35,6 +40,9 @@ public class GameScene : Scene
 
     public override void Initialize()
     {
+        GumService.Default.Root.Children.Clear();
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
         base.Initialize();
 
     }
@@ -81,7 +89,16 @@ public class GameScene : Scene
     {
         bool inputReceived = CheckKeyboardInput();
         RenderController.Update(gameTime);
-
+        foreach(var item in GumService.Default.Root.Children)
+        {
+            if(item is InteractiveGue asInteractiveGue)
+            {
+                (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
+                //(asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(gameClock);
+                (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(gameTime);
+                
+            }
+        }
     }
 
     private bool CheckKeyboardInput()
