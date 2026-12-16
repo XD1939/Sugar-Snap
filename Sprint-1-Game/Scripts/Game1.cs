@@ -21,14 +21,16 @@ public class Game1 : Core
 
     protected override void Initialize()
     {
-        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
+        
 
         ChangeScene(new TitleScene());
+        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
         base.Initialize();
     }
 
     protected override void Update(GameTime gameTime)
     {
+        GumUI.Update(gameTime);
         base.Update(gameTime);
     }
 
