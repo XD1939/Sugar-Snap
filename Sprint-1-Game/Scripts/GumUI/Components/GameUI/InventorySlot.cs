@@ -22,5 +22,9 @@ namespace GUMProject.Components.GameUI
             this.IconLeft = (int)itemSpriteDef.X;
             this.IconTop = (int)itemSpriteDef.Y;
         }
+        public void SetSlotToEmpty()
+        {
+            this.HasItemState = HasItem.False;
+        }
     }
 }

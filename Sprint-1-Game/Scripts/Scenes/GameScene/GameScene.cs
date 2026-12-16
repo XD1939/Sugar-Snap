@@ -29,6 +29,7 @@ public class GameScene : Scene
     private int CurrentLevelIndex = 1;
     private const int TotalLevels = 11;
     private GraphicalUiElement Screen;
+    private GameClock GameClock = new();
     public void LoadLevelFromCsv(string filePath)
     {
         LevelFileParser parser = new();
@@ -89,12 +90,13 @@ public class GameScene : Scene
     {
         bool inputReceived = CheckKeyboardInput();
         RenderController.Update(gameTime);
+        GameClock.Update(gameTime);
         foreach(var item in GumService.Default.Root.Children)
         {
             if(item is InteractiveGue asInteractiveGue)
             {
                 (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
-                //(asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(gameClock);
+                (asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(GameClock);
                 (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(gameTime);
                 
             }
@@ -107,7 +109,9 @@ public class GameScene : Scene
         bool shiftHeld = keyboard.IsKeyDown(Keys.LeftShift) || keyboard.IsKeyDown(Keys.RightShift);
         if (keyboard.WasKeyJustPressed(Keys.Escape))
         {
+            GumService.Default.Root.Children.Clear();
             Core.ChangeScene(new TitleScene());
+
             return false;
         }
         if (keyboard.WasKeyJustPressed(Keys.B))

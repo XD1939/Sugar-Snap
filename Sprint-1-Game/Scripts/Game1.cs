@@ -22,27 +22,26 @@ public class Game1 : Core
     protected override void Initialize()
     {
         
+        base.Initialize();
+        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
 
         ChangeScene(new TitleScene());
-        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
-        base.Initialize();
     }
 
     protected override void Update(GameTime gameTime)
     {
-        GumUI.Update(gameTime);
         base.Update(gameTime);
+        GumUI.Update(gameTime);
+
     }
 
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(BackgroundColor);
-        Gum.GumService.Default.Draw();
-        SpriteBatch.Begin(SpriteSortMode.FrontToBack);
-
-        SpriteBatch.End();
 
         base.Draw(gameTime);
+        GumUI.Draw();
+
     }
 
 }

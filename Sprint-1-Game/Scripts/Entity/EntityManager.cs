@@ -115,6 +115,16 @@ public class EntityManager
         }
     }
 
+    public int EnemyCount()
+    {
+        int enemyCount = 0;
+        foreach (Entity entity in GetAllEntities())
+        {
+            if (entity.Has<Hostile>())
+                enemyCount ++;
+        }
+        return enemyCount;
+    }
     public EntityManager Clone()
     {
         EntityManager clone = new();

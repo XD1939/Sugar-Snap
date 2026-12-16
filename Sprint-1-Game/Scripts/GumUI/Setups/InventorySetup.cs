@@ -13,8 +13,8 @@ namespace GUMProject.Setups
 
         private void SetupItemIconPositions()
         {
-            AddItemDef("VSeed", new Vector2(0, 64));
-            AddItemDef("PSeed", new Vector2(64 * 1, 64));
+            AddItemDef("VineSeed", new Vector2(0, 64));
+            AddItemDef("PumpkinSeed", new Vector2(64 * 1, 64));
             AddItemDef("Bomb", new Vector2(64 * 2, 64));
             AddItemDef("Empty", new Vector2(64 * 3, 64));
         }
