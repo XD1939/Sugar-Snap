@@ -12,6 +12,6 @@ public class PickUpItemCommand : ICommand
 
     public bool Execute()
     {
-        return PlayerTurnSystem.TryPickUp(Player);
+        return PlayerTurnSystem.TryPickUp(Player) && false;
     }
 }

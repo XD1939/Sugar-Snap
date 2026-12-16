@@ -29,8 +29,8 @@ public class GameplayController
         HealthDamageSystem.EntityDied += OnEntityDied;
 
         TileInteractionSystem = new TileInteractionSystem(
-    level.TileGrid,
-    level.EntityManager);
+            level.TileGrid,
+            level.EntityManager);
         MovementSystem = new MovementSystem(Level, HealthDamageSystem);
         PlayerTurnSystem = new PlayerTurnSystem(Level, HealthDamageSystem, TileInteractionSystem);
         EnemyTurnSystem = new EnemyTurnSystem(Level, HealthDamageSystem);

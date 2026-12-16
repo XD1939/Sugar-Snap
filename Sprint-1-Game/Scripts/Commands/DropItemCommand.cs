@@ -14,6 +14,6 @@ public class DropItemCommand : ICommand
 
     public bool Execute()
     {
-        return PlayerTurnSystem.TryDrop(Player, InventoryIdx);
+        return PlayerTurnSystem.TryDrop(Player, InventoryIdx)&& false;
     }
 }
